@@ -959,3 +959,33 @@ body.bk-menu-open .sidebar {
   .bk-related-card { flex-direction: row; align-items: center; }
   .bk-related-card img { width: 96px; height: 96px; aspect-ratio: auto; flex-shrink: 0; }
 }
+
+// ---- Notifications: read and unread clearly different (all lists: page, bell menu, app)
+// Unread: warm cream card, gold left bar, gold dot, darker bold text.
+// Read: plain white card, no dot, softer grey-brown text.
+// (Touching a card no longer turns it cream, which made read ones look unread on phones.)
+.notification-box {
+  background: #FFFFFF !important;
+  transition: background 0.2s, opacity 0.2s;
+}
+.notification-box:not(.notification-unread),
+.notification-box:not(.notification-unread):hover {
+  background: #FFFFFF !important;
+  border-left: 1px solid #EFE6D2 !important;
+}
+.notification-box:not(.notification-unread) {
+  .bk-notif-text, .flex-fill { color: #8A7B68 !important; font-weight: 400 !important; }
+  a { color: #B9975A !important; font-weight: 600 !important; }
+  .notification-bullet { background: transparent !important; }
+}
+.notification-box.notification-unread,
+.notification-box.notification-unread:hover {
+  background: #FFF4D6 !important;
+  border: 1px solid #F6D27A !important;
+  border-left: 5px solid #FFB627 !important;
+}
+.notification-box.notification-unread {
+  .bk-notif-text, .flex-fill { color: #2E1A02 !important; font-weight: 600 !important; }
+  .notification-bullet { background: #F59E0B !important; width: 10px !important; height: 10px !important; }
+}
+.notification-box:active { opacity: 0.85; }
