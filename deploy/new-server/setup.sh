@@ -12,7 +12,7 @@ SHARED=$APP_ROOT/shared
 CURRENT=$APP_ROOT/current
 REPO_URL=git@github.com:Sharahamid/Bolo-Kobul.git
 
-RUBY_VERSION=3.4.6
+RUBY_VERSION=3.4.13
 # The prebuilt Ruby only works from the folder it was built for, so it lives there.
 # /opt/rubies/ruby-<version> and /opt/rubies/current (used by the services and PATH)
 # are shortcuts to it; switching Ruby versions only moves /opt/rubies/current.
