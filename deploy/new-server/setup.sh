@@ -19,8 +19,8 @@ RUBY_VERSION=3.4.13
 RUBY_HOME=/opt/hostedtoolcache/Ruby/$RUBY_VERSION/x64
 RUBY_PREFIX=/opt/rubies/ruby-$RUBY_VERSION
 RUBY_CURRENT=/opt/rubies/current
-RUBY_URL=https://github.com/ruby/ruby-builder/releases/download/toolcache/ruby-$RUBY_VERSION-ubuntu-24.04.tar.gz
-RUBY_SHA256=18bd7bfa7841672e0cfe54cbf62a3414bf3ca4c5c0479f959b8c4ea01087630e
+RUBY_URL=https://github.com/ruby/ruby-builder/releases/download/ruby-$RUBY_VERSION/ruby-$RUBY_VERSION-ubuntu-24.04-x64.tar.gz
+RUBY_SHA256=8e750fa27c5a8c6522a29e77b09f51dbde1853871d6e79d7f9b92419f1c6924b
 BUNDLER_VERSION=2.6.9
 
 NODE_VERSION=16.20.2
