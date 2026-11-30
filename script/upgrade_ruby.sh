@@ -21,16 +21,28 @@ echo "Ruby now: $OLD   ->   new: $NEW"
 if [ "$OLD" = "$NEW" ]; then echo "Already on Ruby $NEW. Nothing to do."; exit 0; fi
 
 NEW_HOME=/opt/hostedtoolcache/Ruby/$NEW/x64
-NAME=ruby-$NEW-ubuntu-24.04.tar.gz
+# Ready-made Rubies are published one release per version (e.g. release "ruby-3.4.13",
+# file "ruby-3.4.13-ubuntu-24.04-x64.tar.gz"); older ones are in the "toolcache" release.
+TAG=ruby-$NEW
+NAME=ruby-$NEW-ubuntu-24.04-x64.tar.gz
 if [ ! -x "$NEW_HOME/bin/ruby" ]; then
   echo "Downloading Ruby $NEW..."
-  DIGEST=$(curl -fsSL https://api.github.com/repos/ruby/ruby-builder/releases/tags/toolcache |
+  DIGEST=$( (curl -fsSL "https://api.github.com/repos/ruby/ruby-builder/releases/tags/$TAG" || echo '{"assets":[]}') |
     python3 -c "import json,sys; a=[x for x in json.load(sys.stdin)['assets'] if x['name']=='$NAME']; print((a[0].get('digest') or '').replace('sha256:','') if a else 'MISSING')")
+  # Checksum checked by Claude when the script was written (used if GitHub gives none)
+  case "$NEW" in
+    3.4.13) KNOWN=8e750fa27c5a8c6522a29e77b09f51dbde1853871d6e79d7f9b92419f1c6924b ;;
+    *) KNOWN="" ;;
+  esac
+  [ -z "$DIGEST" ] || [ "$DIGEST" = "MISSING" ] && [ -n "$KNOWN" ] && DIGEST=$KNOWN
   if [ "$DIGEST" = "MISSING" ] || [ -z "$DIGEST" ]; then
     echo "Ruby $NEW is not available as a ready-made download yet. Nothing changed - please tell Claude."; exit 1
   fi
+  if [ -n "$KNOWN" ] && [ "$DIGEST" != "$KNOWN" ]; then
+    echo "GitHub's checksum differs from the one Claude checked. Nothing changed - please tell Claude."; exit 1
+  fi
   tmp=$(mktemp -d)
-  curl -fsSL -o "$tmp/ruby.tar.gz" "https://github.com/ruby/ruby-builder/releases/download/toolcache/$NAME" || { echo "Download failed. Nothing changed."; exit 1; }
+  curl -fsSL -o "$tmp/ruby.tar.gz" "https://github.com/ruby/ruby-builder/releases/download/$TAG/$NAME" || { echo "Download failed. Nothing changed."; exit 1; }
   echo "$DIGEST  $tmp/ruby.tar.gz" | sha256sum -c - || { echo "The download did not match GitHub's checksum. Nothing changed."; rm -rf "$tmp"; exit 1; }
   sudo mkdir -p "$(dirname "$NEW_HOME")"
   sudo tar -xzf "$tmp/ruby.tar.gz" -C "$(dirname "$NEW_HOME")"
