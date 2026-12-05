@@ -7,6 +7,12 @@ class ProfileReportsController < ApplicationController
   rate_limit to: 10, within: 1.hour, only: :create, by: -> { current_user.id },
              with: -> { redirect_back fallback_location: root_path, warning: I18n.t('report.flash.too_many') }
 
+  # "My Reports": the reports this member made (from any of their profiles) and where each stands
+  def index
+    @reports = ProfileReport.where(reporter_profile_id: current_user.marriage_profiles.select(:id))
+                            .includes(:reported_profile).order(created_at: :desc).limit(100)
+  end
+
   def create
     reported = MarriageProfile.friendly.find(params[:profile_id])
     if current_user.marriage_profiles.exists?(reported.id)

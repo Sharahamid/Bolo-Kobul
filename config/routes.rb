@@ -105,7 +105,7 @@ Rails.application.routes.draw do
   resources :partner_preferences do
   end
 
-  resources :profile_reports, only: :create
+  resources :profile_reports, only: %i[index create]
   resources :saved_searches, only: [:create, :destroy] do
     get :run, on: :member
   end

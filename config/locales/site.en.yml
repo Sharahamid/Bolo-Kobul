@@ -373,6 +373,18 @@ en:
       notice:
         reloaded: Permissions reloaded.
         state_changed: "Permission %{state}."
+  my_reports:
+    title: My Reports
+    intro: Profiles you have reported and where each report stands. Reports are confidential; the member never knows who reported them.
+    none: You haven't reported any profiles.
+    removed: Profile no longer on Bolo Kobul
+    sent: Sent
+    reviewed: Reviewed
+    status:
+      open: Received
+      reviewing: Under review
+      action_taken: Action taken
+      dismissed: Reviewed, no action needed
   social_signup:
     title: Almost there
     lead_html: You're signing up with %{provider} as %{email}.

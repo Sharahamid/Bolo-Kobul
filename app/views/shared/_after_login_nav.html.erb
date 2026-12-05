@@ -223,6 +223,18 @@
           </div>
         </div>
       <% end %>
+      <%= link_to profile_reports_path, class: 'dropdown-item' do %>
+        <div class="col-12 p-1">
+          <div class="row">
+            <div class="col-2 p-0">
+              <i class="fa fa-flag"></i>
+            </div>
+            <div class="col-10 p-0">
+              <%= t('my_reports.title') %>
+            </div>
+          </div>
+        </div>
+      <% end %>
       <% end %>
       <%= link_to customer_supports_path, class: 'dropdown-item' do %>
         <div class="col-12 p-1">

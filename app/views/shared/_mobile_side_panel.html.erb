@@ -66,6 +66,12 @@
             <%= t('nav.blocked_profiles') %>
           </div>
         </a>
+        <a href="<%= profile_reports_path %>" class="bk-active">
+          <div class="">
+            <i class="fa fa-flag"></i>
+            <%= t('my_reports.title') %>
+          </div>
+        </a>
         <% end %>
         <a href="<%=
           (current_user.present? && current_active_profile.present?) ?

@@ -4,7 +4,7 @@
       <span style="font-size:13px; font-weight:700; color:#633806;"><%= t('settings.account_settings') %></span>
     </div>
     <%= link_to privacy_settings_path,
-                style: "display:block; padding:12px 16px; font-size:13px; color:#555; text-decoration:none; border-bottom:0.5px solid #f0f0f0; background:#{params[:action] == 'index' ? '#FFF3CC' : '#fff'};" do %>
+                style: "display:block; padding:12px 16px; font-size:13px; color:#555; text-decoration:none; border-bottom:0.5px solid #f0f0f0; background:#{params[:action] == 'index' && controller_name == 'privacy_settings' ? '#FFF3CC' : '#fff'};" do %>
       <i class="fa fa-cog" style="color:#FFB627; margin-right:8px;"></i> <%= t('settings.account_settings') %>
     <% end %>
     <%= link_to refferel_code_marriage_profiles_path,
@@ -18,6 +18,10 @@
     <%= link_to blocked_profiles_marriage_profiles_path,
                 style: "display:block; padding:12px 16px; font-size:13px; color:#555; text-decoration:none; background:#{params[:action] == 'blocked_profiles' ? '#FFF3CC' : '#fff'};" do %>
       <i class="fa fa-ban" style="color:#FFB627; margin-right:8px;"></i> <%= t('settings.block_list') %>
+    <% end %>
+    <%= link_to profile_reports_path,
+                style: "display:block; padding:12px 16px; font-size:13px; color:#555; text-decoration:none; border-top:0.5px solid #f0f0f0; background:#{controller_name == 'profile_reports' ? '#FFF3CC' : '#fff'};" do %>
+      <i class="fa fa-flag" style="color:#FFB627; margin-right:8px;"></i> <%= t('my_reports.title') %>
     <% end %>
   </div>
 </div>

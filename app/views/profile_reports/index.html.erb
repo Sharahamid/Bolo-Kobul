@@ -1,0 +1,42 @@
+<% content_for :title, t('my_reports.title') %>
+<div class="container-fluid p-0 ">
+  <div class="dashboard">
+    <div class="container">
+      <div class="d-sm-flex flex-sm-row privacy-settings">
+        <%= render 'privacy_settings/privacy_left_sidebar' %>
+        <div class="right-section">
+          <div class="mb-4">
+            <div style="border:0.5px solid #FAC775; border-radius:14px; overflow:hidden; box-shadow:1px 3px 9px rgba(0,0,0,0.07);">
+              <div style="background:linear-gradient(135deg,#FFB627,#ffca5e); padding:14px 18px; display:flex; align-items:center; gap:8px;">
+                <i class="fas fa-flag" style="color:#412402; font-size:15px;"></i>
+                <span style="font-size:15px; font-weight:700; color:#412402;"><%= t('my_reports.title') %></span>
+              </div>
+              <div style="padding:14px; background:#fffaf0;">
+                <p style="font-size:13px; color:#7a6a55; margin:0 0 12px;"><%= t('my_reports.intro') %></p>
+                <% if @reports.any? %>
+                  <% @reports.each do |r| %>
+                    <% colors = { 'open' => ['#FFF3CC', '#8a5a00'], 'reviewing' => ['#E8F0FE', '#1d4ed8'],
+                                  'action_taken' => ['#E6F6EC', '#15803d'], 'dismissed' => ['#F1F1F1', '#555'] }[r.status] || ['#F1F1F1', '#555'] %>
+                    <div style="border:0.5px solid #FAC775; border-radius:10px; background:#fff; padding:12px 14px; margin-bottom:10px;">
+                      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <span style="font-size:14px; font-weight:700; color:#633806;"><%= r.reported_profile&.unique_id || t('my_reports.removed') %></span>
+                        <span style="background:<%= colors[0] %>; color:<%= colors[1] %>; font-size:12px; font-weight:600; padding:3px 10px; border-radius:20px;"><%= t("my_reports.status.#{r.status}") %></span>
+                      </div>
+                      <div style="font-size:13px; color:#555; margin-top:6px;"><%= t("report.reasons.#{r.reason}", default: r.reason.to_s.humanize) %></div>
+                      <div style="font-size:12px; color:#a8977c; margin-top:4px;">
+                        <%= t('my_reports.sent') %> <%= local_time_tag(r.created_at, :full) %>
+                        <% if r.reviewed_at %> · <%= t('my_reports.reviewed') %> <%= local_time_tag(r.reviewed_at, :full) %><% end %>
+                      </div>
+                    </div>
+                  <% end %>
+                <% else %>
+                  <p style="font-size:13px; color:#555; margin:0;"><%= t('my_reports.none') %></p>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
