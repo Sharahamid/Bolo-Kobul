@@ -15,7 +15,6 @@ Rails.application.routes.draw do
       sessions: 'users/sessions',
       registrations: 'users/registrations',
       passwords: 'users/passwords',
-      confirmations: 'users/confirmations',
       omniauth_callbacks: 'users/omniauth_callbacks'
   }
   get  'users/social-signup', to: 'users/social_signups#new', as: :new_social_signup
