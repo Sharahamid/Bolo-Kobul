@@ -22,11 +22,6 @@ module ApplicationHelper
     Ad.active.about_us_page.first&.image&.attached?
   end
 
-  def show_organization_name(id)
-    org = Organization.find_by(id: id)
-    org.name if org.present?
-  end
-
   def get_date_format(date)
     date = date.localtime
     return local_date(date) if I18n.locale == :bn

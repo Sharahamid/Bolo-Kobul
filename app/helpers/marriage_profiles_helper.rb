@@ -59,11 +59,6 @@ module MarriageProfilesHelper
     nil
   end
 
-  def mutual_match?(profile)
-    ensure_match_details(profile)
-    profile&.mutual_match ? true : false
-  end
-
   # "Why this match": the most important things that fit, and what doesn't quite
   # Returns [good_items, [[item, how], ...]] - how is :near, :unknown or :no
   def match_reasons(profile)
