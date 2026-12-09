@@ -51,7 +51,15 @@ class OrdersController < ApplicationController
 
     if @order.save! && @order.update(status: "pending",
                                      txn_no: "TRAN_#{Time.now.to_i}#{SecureRandom.hex(4)}")
-      res_body = JSON.parse(PaymentService.call @order.id)
+      begin
+        res_body = JSON.parse(PaymentService.call(@order.id))
+      rescue *PaymentService::NETWORK_ERRORS, JSON::ParserError, TypeError => e
+        # AamarPay did not answer: say so kindly (no money was taken) instead of an error page
+        Rails.logger.warn "[payment] AamarPay not reachable for order #{@order.id}: #{e.class} #{e.message}"
+        @order.update_column(:status, Order.statuses['failed'])
+        flash["danger"] = t('payment.gateway_down')
+        return redirect_to(orders_path)
+      end
       if res_body && res_body["result"] == 'true'
         uri = URI(res_body["payment_url"])
         # uri.query = {payment_id: res_body["data"]["payment_id"]}.to_query

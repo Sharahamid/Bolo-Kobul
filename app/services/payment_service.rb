@@ -44,6 +44,10 @@ class PaymentService
     }
   end
 
+  # AamarPay could not be reached (down, slow or network problem)
+  NETWORK_ERRORS = [Net::OpenTimeout, Net::ReadTimeout, SocketError, Errno::ECONNREFUSED,
+                    Errno::ECONNRESET, Errno::EHOSTUNREACH, Errno::ENETUNREACH, OpenSSL::SSL::SSLError].freeze
+
   def self.call(order_id)
     order = Order.find order_id
 
@@ -51,15 +55,17 @@ class PaymentService
       uri = URI.parse(SECRETES.dig('aamarpay', 'payment_url'))
       header = {'Content-Type': 'application/json'}
 
-      # Create the HTTP objects
+      # Create the HTTP objects. Short waits: if AamarPay does not answer, the member is
+      # told straight away instead of waiting a minute for an error page.
       http = Net::HTTP.new(uri.host, uri.port)
       http.use_ssl = true
+      http.open_timeout = 10
+      http.read_timeout = 20
       request = Net::HTTP::Post.new(uri.request_uri, header)
       request.body = data(order).to_json
 
       # Send the request
       response = http.request(request)
-      puts response.body
       response.body
     else
       nil
@@ -76,9 +82,9 @@ class PaymentService
     }
     uri.query = URI.encode_www_form(params)
 
-    # Send the request
-    response = Net::HTTP.get(uri)
-    puts response
-    response
+    # Send the request (short waits, as above)
+    Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 20) do |http|
+      http.request(Net::HTTP::Get.new(uri.request_uri)).body
+    end
   end
 end

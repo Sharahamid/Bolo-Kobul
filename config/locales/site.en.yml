@@ -385,6 +385,8 @@ en:
       reviewing: Under review
       action_taken: Action taken
       dismissed: Reviewed, no action needed
+  payment:
+    gateway_down: "The payment service (AamarPay) isn't responding right now. No money was taken. Please try again in a few minutes."
   social_signup:
     title: Almost there
     lead_html: You're signing up with %{provider} as %{email}.
