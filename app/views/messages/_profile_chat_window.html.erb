@@ -23,7 +23,8 @@
   var mb = document.getElementById("messageBody");
   if (mb) mb.scrollTop = mb.scrollHeight;
   // On phones, bring the message box into view (just above the bottom bar) when a chat opens
-  if (window.matchMedia && window.matchMedia('(max-width: 575.98px)').matches) {
+  // (not on the Chats list page, where no chat is opened on phones)
+  if (<%= local_assigns[:auto_scroll] == false ? 'false' : 'true' %> && window.matchMedia && window.matchMedia('(max-width: 575.98px)').matches) {
     setTimeout(function () {
       var compose = document.querySelector('.bk-chat-compose');
       if (!compose) return;

@@ -1,4 +1,7 @@
 <%= render 'messages/chat_page_styles' %>
+<style>
+  @media (max-width: 575.98px) { .bk-chat-container .bk-chat-index-window { display: none !important; } }
+</style>
 <div class="container-fluid p-0">
   <div class="dashboard p-0">
     <div class="containerx">
@@ -9,13 +12,16 @@
           </div>
           <div class="right-section message-right-sidebar p-0">
             <%= render 'home/dashboard/dashboard_tabs', marriage_profile: current_active_profile %>
-            <div class="profile-chat-window">
+            <%# Phones: the Chats tab shows the list only; tapping a chat opens it.
+                Computers: the latest chat opens beside the list as before %>
+            <div class="profile-chat-window bk-chat-index-window">
               <% open_room = @chat_rooms.to_a.reverse.find { |room| room.connected_profile(current_active_profile) } %>
               <% if open_room %>
                 <%= render 'profile_chat_window',
                            profile: open_room.connected_profile(current_active_profile),
                            chat_room: open_room,
-                           message: @message %>
+                           message: @message,
+                           auto_scroll: false %>
               <% end %>
             </div>
           </div>
