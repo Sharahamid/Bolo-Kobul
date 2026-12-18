@@ -5,7 +5,7 @@
 # - Kobuls waiting for their answer (1st and 2nd Kobuls received): shown first, up to 5
 # - matches found: up to 5 matches, plus a nudge to reach 80% if the profile is below it
 #   (Kobuls can only be sent from 80%)
-# - no matches and profile under 80%: finish the profile
+# - nothing to suggest and nobody waiting: no email and no notification
 # Members can turn the email off with the unsubscribe link in it.
 class WeeklyReminderService
   include LocaleHelper
@@ -102,8 +102,8 @@ class WeeklyReminderService
     skip = waiting.map { |w| w[:profile].id } +
            @user.marriage_profiles.flat_map { |p| RecommendationService.build_excluded_ids(p, []) }
     matches = profile.partner_preference ? RecommendationService.daily_recommendations(profile).to_a.reject { |m| skip.include?(m.id) }.first(MATCHES_PER_EMAIL) : []
+    # Nothing new to show (no fresh matches, nobody waiting): nothing is sent
     return matches_found(profile, matches, waiting) if matches.any? || waiting.any?
-    return incomplete_profile(profile) unless profile.ready_for_kobul?
 
     nil
   end
