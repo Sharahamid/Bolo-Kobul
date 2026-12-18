@@ -208,9 +208,14 @@
             launchButterfly(rect.left + rect.width/2, rect.top + rect.height/2);
           }
         }
+        // Send it now. data-bk-done stops the butterfly-button script from delaying the
+        // click by 1.2s and then re-clicking it - by then data-confirm is back, so the
+        // question popped up again and the request was never sent.
         el.removeAttribute('data-confirm');
+        el.setAttribute('data-bk-done', 'true');
         el.click();
         el.setAttribute('data-confirm', msgEl.textContent);
+        setTimeout(function() { el.removeAttribute('data-bk-done'); }, 500);
       }
     });
 
@@ -229,6 +234,7 @@
     document.addEventListener('click', function(e) {
       var el = e.target.closest('[data-confirm]');
       if (!el) return;
+      if (el.getAttribute('data-bk-done')) return; // already confirmed
       e.preventDefault();
       e.stopImmediatePropagation();
       showModal(el.getAttribute('data-confirm'), el);
