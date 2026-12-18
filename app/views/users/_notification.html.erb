@@ -2,7 +2,7 @@
      data-mark-url="<%= mark_notification_read_users_path(notification_id: notification.id) %>"
      data-notification-id="<%= notification.id %>"
      data-pinned="<%= local_assigns[:pinned] ? 'true' : 'false' %>"
-     onclick="markNotificationRead(this)">
+     onclick="markNotificationRead(this); bkNotifOpen(this, event)">
   <div class="content d-flex align-items-start p-2">
     <span class="notification-bullet"></span>
     <div class="flex-fill">
@@ -50,5 +50,18 @@
         });
       }
     }
+  }
+</script>
+<script>
+  // Tapping anywhere on a notification opens the page its link leads to (it is marked
+  // read first). A tap on the link itself, or on a notification without a link, works as before.
+  if (typeof window.bkNotifOpen === 'undefined') {
+    window.bkNotifOpen = function(el, event) {
+      if (event && event.target.closest && event.target.closest('a, button')) return;
+      var link = el.querySelector('a[href]');
+      var href = link && link.getAttribute('href');
+      if (!href || href === '#' || href.indexOf('javascript:') === 0) return;
+      if (link.target === '_blank') { window.open(link.href, '_blank'); } else { window.location.href = link.href; }
+    };
   }
 </script>
