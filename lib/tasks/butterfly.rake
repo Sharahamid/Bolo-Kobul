@@ -127,8 +127,13 @@ namespace :butterfly do
 
   desc "Clean up old notifications"
   task clean_notifications: :environment do
-    deleted = Notification.where('is_read = true AND created_at < ?', 1.month.ago).delete_all
-    deleted += Notification.where('is_read = false AND created_at < ?', 3.months.ago).delete_all
+    # Each member always keeps their newest 30, however old, so the notifications
+    # page can show at least 30
+    ranked = Notification.select('id, ROW_NUMBER() OVER (PARTITION BY recipient_id ORDER BY created_at DESC) AS rn')
+    keep_ids = Notification.unscoped.from(ranked, :ranked).where('rn <= 30').select('ranked.id')
+    old = Notification.where.not(id: keep_ids)
+    deleted = old.where('is_read = true AND created_at < ?', 1.month.ago).delete_all
+    deleted += old.where('is_read = false AND created_at < ?', 3.months.ago).delete_all
     puts "Deleted #{deleted} old notifications"
   end
 

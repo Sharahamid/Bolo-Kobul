@@ -56,20 +56,17 @@
 </script>
 
 <%
-  recent_14 = @notifications
-    .where('(is_read = false AND created_at >= ?) OR (is_read = true AND created_at >= ?)', 3.months.ago, 1.month.ago)
-    .order(created_at: :desc).limit(14)
+  # Everything from the last 30 days; if that is fewer than 30, the newest 30 in all
+  # (older ones included). Capped at 300 so the page stays quick.
+  newest_first = @notifications.order(created_at: :desc)
+  notif_collection = newest_first.where('created_at >= ?', 30.days.ago).limit(300).to_a
+  notif_collection = newest_first.limit(30).to_a if notif_collection.size < 30
+  # An older unread one that is not in the list is pinned at the end, as before
   oldest_unread = @notifications
     .where(is_read: false)
-    .where.not(id: recent_14.map(&:id))
+    .where.not(id: notif_collection.map(&:id))
     .order(created_at: :asc).first
-  if oldest_unread.present?
-    notif_collection = recent_14.to_a + [oldest_unread]
-  else
-    notif_collection = @notifications
-      .where('(is_read = false AND created_at >= ?) OR (is_read = true AND created_at >= ?)', 3.months.ago, 1.month.ago)
-      .order(created_at: :desc).limit(15).to_a
-  end
+  notif_collection << oldest_unread if oldest_unread.present?
 %>
 <%= render 'shared/push_settings' %>
 <% if current_user.notifications.unread.exists? %>
