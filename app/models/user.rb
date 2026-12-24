@@ -64,7 +64,9 @@ class User < ApplicationRecord
   #
   # enum, constant & attr
   include UserConcern
-  enum :created_for, %i[self parents sibling relative friend colleague children other_as_matchmaker]
+  # validate: true - an unknown value (e.g. a bot typing the label "Created For*") shows a
+  # normal form error instead of crashing the sign-up page
+  enum :created_for, %i[self parents sibling relative friend colleague children other_as_matchmaker], validate: true
   enum :text_alert, %i[off on]
   enum :advanced_search, %i[disabled enabled]
 
