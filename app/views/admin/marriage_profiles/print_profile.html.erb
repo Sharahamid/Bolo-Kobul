@@ -4,57 +4,94 @@
   <meta charset="UTF-8">
   <title>Bolo Kobul — Profile: <%= @profile.name %></title>
   <style>
+    @page { size: A4; margin: 10mm; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; font-size: 13px; color: #333; background: #fff; }
-    .page { max-width: 800px; margin: 0 auto; padding: 30px; }
-    .print-btn { text-align: center; margin-bottom: 20px; }
-    .print-btn button { background: #FFB627; color: #fff; border: none; padding: 10px 30px; border-radius: 6px; font-size: 14px; cursor: pointer; }
-    @media print { .print-btn { display: none; } }
-    .header { display: flex; align-items: center; gap: 20px; padding-bottom: 20px; border-bottom: 2px solid #FFB627; margin-bottom: 20px; }
-    .header-logo { font-size: 20px; font-weight: bold; color: #FFB627; }
-    .header-tagline { font-size: 11px; color: #888; letter-spacing: 1px; text-transform: uppercase; }
-    .profile-id { background: #FFF3CC; color: #856404; padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; }
-    .photos { display: flex; gap: 12px; margin-bottom: 20px; }
-    .photos img { width: 120px; height: 120px; object-fit: cover; border-radius: 6px; border: 1px solid #eee; }
-    .section { margin-bottom: 20px; }
-    .section-title { font-size: 12px; font-weight: 700; color: #FFB627; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #FFE082; padding-bottom: 4px; margin-bottom: 10px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .field { padding: 4px 0; }
-    .field-label { font-size: 11px; color: #888; margin-bottom: 1px; }
-    .field-value { font-size: 13px; color: #333; font-weight: 500; }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 11px; color: #2b2b2b; background: #fff;
+           -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { max-width: 794px; margin: 0 auto; padding: 18px 22px; }
+    @media print { .page { padding: 0; max-width: none; } .print-btn { display: none; } }
+    .print-btn { text-align: center; margin-bottom: 12px; }
+    .print-btn button { background: #FFB627; color: #fff; border: none; padding: 8px 26px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+
+    /* Header: photo, name and key facts on the left, logo on the right */
+    .header { display: flex; gap: 14px; align-items: stretch; padding-bottom: 10px; border-bottom: 2px solid #FFB627; }
+    .photo-main { width: 96px; height: 116px; object-fit: cover; border-radius: 6px; border: 1px solid #eee; flex: none; }
+    .photo-more { display: flex; flex-direction: column; gap: 6px; flex: none; }
+    .photo-more img { width: 55px; height: 55px; object-fit: cover; border-radius: 5px; border: 1px solid #eee; }
+    .head-main { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+    .head-name { font-size: 19px; font-weight: 700; color: #3a2a00; line-height: 1.2; }
+    .profile-id { display: inline-block; margin-top: 4px; background: #FFF3CC; color: #856404; padding: 2px 9px; border-radius: 10px; font-size: 10px; font-weight: 700; }
+    .facts { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 4px; }
+    .facts span { background: #faf6ec; border: 1px solid #f0e4c4; color: #5a4a20; border-radius: 4px; padding: 2px 7px; font-size: 10px; }
+    .head-brand { text-align: right; flex: none; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
+    .head-tagline { font-size: 9px; color: #999; letter-spacing: .6px; text-transform: uppercase; margin-top: 3px; }
+    .head-date { font-size: 9.5px; color: #999; }
+
+    .about { margin-top: 10px; background: #fffaf0; border-left: 3px solid #FFB627; padding: 7px 10px; font-size: 11px; line-height: 1.5; color: #444; }
+    .about b { display: block; font-size: 9px; color: #9a6b00; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 2px; }
+
+    /* Sections flow in two columns to avoid empty space */
+    .cols { column-count: 2; column-gap: 16px; margin-top: 12px; }
+    .section { break-inside: avoid; page-break-inside: avoid; margin-bottom: 10px; border: 1px solid #f1e7cf; border-radius: 6px; overflow: hidden; display: inline-block; width: 100%; }
+    .section-title { background: #FFF6DD; color: #8a5f00; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; padding: 4px 8px; border-bottom: 1px solid #f1e7cf; }
+    .section-body, .section > .grid { padding: 6px 8px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+    .field { padding: 1px 0; min-width: 0; }
+    .field-label { font-size: 8.5px; color: #998; text-transform: uppercase; letter-spacing: .3px; }
+    .field-value { font-size: 11px; color: #2b2b2b; font-weight: 600; overflow-wrap: anywhere; line-height: 1.35; }
     .full-width { grid-column: 1 / -1; }
-    .footer { margin-top: 30px; padding-top: 10px; border-top: 1px solid #eee; text-align: center; font-size: 11px; color: #888; }
+    .list-item { padding: 3px 8px; border-top: 1px solid #f7f0de; font-size: 10.5px; }
+    .list-item:first-of-type { border-top: 0; }
+    .muted { color: #777; font-size: 10px; }
+    .footer { margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee; text-align: center; font-size: 9px; color: #999; }
   </style>
 </head>
 <body>
 <div class="page">
 
   <div class="print-btn">
-    <button onclick="window.print()">🖨 Biodata</button>
-  </div>
-
-  <div class="header">
-    <div>
-      <div class="header-logo">BOLO KOBUL</div>
-      <div class="header-tagline">Marriages are made in heaven</div>
-    </div>
-    <div style="flex:1"></div>
-    <div style="text-align:right;">
-      <%= image_tag 'bk_logo.png', width: 70, style: 'display:block; margin-left:auto; margin-bottom:6px;' %>
-      <div class="profile-id"><%= @profile.unique_id %></div>
-      <div style="font-size:11px; color:#888; margin-top:4px;">Generated: <%= Date.today.strftime("%d %b %Y") %></div>
-    </div>
+    <button onclick="window.print()">🖨 Print / Save as PDF</button>
   </div>
 
   <% photos = [@profile.photo_1, @profile.photo_2, @profile.photo_3].compact.select { |p| p.present? && p.url.present? } %>
-  <% if photos.any? %>
-    <div class="photos">
-      <% photos.each do |photo| %>
-        <img src="<%= photo.url %>" alt="Profile Photo">
+  <div class="header">
+    <% if photos.any? %>
+      <img class="photo-main" src="<%= photos.first.url %>" alt="Profile photo">
+      <% if photos.size > 1 %>
+        <div class="photo-more">
+          <% photos.drop(1).each do |photo| %><img src="<%= photo.url %>" alt="Profile photo"><% end %>
+        </div>
+      <% end %>
+    <% end %>
+    <div class="head-main">
+      <div class="head-name"><%= @profile.name %></div>
+      <div><span class="profile-id"><%= @profile.unique_id %></span></div>
+      <%
+        facts = []
+        facts << "#{@profile.age} years" if @profile.respond_to?(:age) && @profile.date_of_birth.present? && @profile.age.present?
+        facts << "#{@profile.height_ft}' #{@profile.height_inch}\"" if @profile.height_ft.present?
+        facts << Array(@profile.marital_status).map(&:to_s).map(&:titleize).join(', ') if @profile.marital_status.present?
+        facts << @profile.highest_education_level.titleize if @profile.highest_education_level.present?
+        facts << @profile.present_location if @profile.present_location.present?
+      %>
+      <% if facts.any? %>
+        <div class="facts"><% facts.each do |f| %><span><%= f %></span><% end %></div>
       <% end %>
     </div>
+    <div class="head-brand">
+      <div>
+        <%= image_tag 'bk_logo.png', width: 62, style: 'display:block; margin-left:auto;' %>
+        <div class="head-tagline">Marriages are made in heaven</div>
+      </div>
+      <div class="head-date">Generated <%= Date.today.strftime("%d %b %Y") %></div>
+    </div>
+  </div>
+
+  <% if @profile.about_my_self.present? %>
+    <div class="about"><b>About</b><%= @profile.about_my_self %></div>
   <% end %>
 
+  <div class="cols">
   <div class="section">
     <div class="section-title">Personal Information</div>
     <div class="grid">
@@ -90,9 +127,6 @@
       <% end %>
       <% if @profile.present_location.present? %>
         <div class="field full-width"><div class="field-label">Present Location</div><div class="field-value"><%= @profile.present_location %></div></div>
-      <% end %>
-      <% if @profile.about_my_self.present? %>
-        <div class="field full-width"><div class="field-label">About</div><div class="field-value"><%= @profile.about_my_self %></div></div>
       <% end %>
     </div>
   </div>
@@ -132,10 +166,10 @@
         <% end %>
       </div>
       <% if @profile.family_members.any? %>
-        <div style="margin-top:10px;">
-          <div class="field-label" style="margin-bottom:6px;">Family Members</div>
+        <div style="padding:0 0 4px;">
+          <div class="field-label" style="padding:2px 8px;">Family Members</div>
           <% @profile.family_members.each do |fm| %>
-            <div style="padding:4px 0; border-bottom:1px solid #f5f5f5; font-size:12px;">
+            <div class="list-item">
               <strong><%= fm.relation&.titleize %></strong><%= fm.name.present? ? " — #{fm.name}" : '' %>
             </div>
           <% end %>
@@ -168,11 +202,11 @@
     <div class="section">
       <div class="section-title">Education</div>
       <% @profile.academic_informations.each do |ai| %>
-        <div style="padding:6px 0; border-bottom:1px solid #f5f5f5;">
+        <div class="list-item">
           <% if ai.degree.present? %>
             <div style="font-weight:600;"><%= ai.degree %></div>
           <% end %>
-          <div style="font-size:12px; color:#666;">
+          <div class="muted">
             <%= ai.institution.presence %>
             <%= ai.passing_year.present? ? "(#{ai.passing_year})" : '' %>
           </div>
@@ -185,7 +219,7 @@
     <div class="section">
       <div class="section-title">Occupation</div>
       <% @profile.occupations.each do |occ| %>
-        <div style="padding:8px 0; border-bottom:1px solid #f5f5f5; margin-bottom:8px;">
+        <div class="list-item" style="padding:5px 8px;">
           <div class="grid">
             <% if occ.name.present? %>
               <div class="field"><div class="field-label">Occupation Type</div><div class="field-value"><%= Occupation::OCCUPATION_LABELS[occ.name.to_s] || occ.name.to_s.titleize %></div></div>
@@ -396,6 +430,8 @@
       </div>
     </div>
   <% end %>
+
+  </div><!-- /cols -->
 
   <div class="footer">
     Bolo Kobul &nbsp;|&nbsp; bolokobul.com &nbsp;|&nbsp; support@bolokobul.com &nbsp;|&nbsp;
