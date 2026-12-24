@@ -83,5 +83,10 @@
   .bk-chat-container .profile-chat-window,
   .bk-chat-container .profile-chat-window > div,
   .bk-chat-container .message-right-sidebar > .dashboard-tab { flex: none; overflow: visible; display: block; }
+  /* Same order as every other page: the menu (Dashboard, Profile, Messages...) first,
+     then the chats */
+  .bk-chat-container .message-page { display: flex; flex-direction: column; }
+  .bk-chat-container .message-right-sidebar { order: 1; width: 100%; }
+  .bk-chat-container .message-left-sidebar { order: 2; width: 100%; }
 }
 </style>

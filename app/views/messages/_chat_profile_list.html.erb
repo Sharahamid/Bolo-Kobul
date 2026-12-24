@@ -3,7 +3,7 @@
     <i class="fas fa-comments" style="color:#412402; font-size:15px;"></i>
     <span style="font-size:14px; font-weight:700; color:#412402;"><%= t('dashboard.chats') %></span>
   </div>
-  <div style="max-height:200px; overflow-y:auto;">
+  <div class="bk-chat-list-scroll" style="max-height:200px; overflow-y:auto;">
     <% chat_rooms&.each do |chat_room| %>
       <% profile = chat_room.connected_profile(current_active_profile) %>
       <% next unless profile %>
