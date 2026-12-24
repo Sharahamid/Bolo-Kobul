@@ -7,6 +7,7 @@
     <span class="notification-bullet"></span>
     <div class="flex-fill">
       <%= safe_html(notification_text(notification.content)) %>
+      <div style="margin-top:4px; font-size:11px; color:#a8977c;"><%= local_time_tag(notification.created_at, :full) %></div>
     </div>
   </div>
 </div>

@@ -5,6 +5,7 @@ bn:
     bangla: বাংলা
     label: ভাষা
   nav:
+    see_all_notifications: সব নোটিফিকেশন দেখুন
     about_us: আমাদের কথা
     wedding_shopping: বিয়ের কেনাকাটা
     assisted_services: সহায়ক সেবা
