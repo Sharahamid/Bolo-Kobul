@@ -10,16 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_11_13_130000) do
-
+ActiveRecord::Schema[8.1].define(version: 2026_12_20_040000) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension "pg_catalog.plpgsql"
 
   create_table "abouts", force: :cascade do |t|
     t.text "content"
     t.string "content_type"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "display_order", default: 0
     t.string "content_type_bn"
     t.text "content_bn"
@@ -29,8 +28,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "marriage_profile_id"
     t.integer "result"
     t.datetime "start_date"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.datetime "end_date"
     t.string "passing_year"
     t.string "institution"
@@ -45,8 +44,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.bigint "resource_id"
     t.string "author_type"
     t.bigint "author_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["author_type", "author_id"], name: "index_active_admin_comments_on_author_type_and_author_id"
     t.index ["namespace"], name: "index_active_admin_comments_on_namespace"
     t.index ["resource_type", "resource_id"], name: "index_active_admin_comments_on_resource_type_and_resource_id"
@@ -56,8 +55,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "class_name", null: false
     t.string "action", null: false
     t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["class_name", "action", "name"], name: "active_admin_managed_resources_index", unique: true
   end
 
@@ -65,8 +64,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "managed_resource_id", null: false
     t.integer "role", limit: 2, default: 0, null: false
     t.integer "state", limit: 2, default: 0, null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["managed_resource_id", "role"], name: "active_admin_permissions_index", unique: true
   end
 
@@ -100,8 +99,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
 
   create_table "ad_locations", force: :cascade do |t|
     t.integer "location"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "admin_known_devices", force: :cascade do |t|
@@ -122,8 +121,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "reset_password_token"
     t.datetime "reset_password_sent_at"
     t.datetime "remember_created_at"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "role", limit: 2, default: 0, null: false
     t.index ["email"], name: "index_admin_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_admin_users_on_reset_password_token", unique: true
@@ -134,8 +133,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "location", default: 0
     t.string "title"
     t.string "url"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "status", default: 0
     t.integer "price", default: 0
     t.string "advertiser"
@@ -147,8 +146,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "email"
     t.string "company_name"
     t.integer "total_earning"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "appearances", force: :cascade do |t|
@@ -156,8 +155,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.decimal "weight"
     t.integer "body_type"
     t.integer "complexion"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "body_art"
     t.integer "is_hijab"
     t.integer "is_niqab"
@@ -172,8 +171,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
   create_table "assisted_services", force: :cascade do |t|
     t.string "page_title"
     t.text "page_content"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "display_order", default: 0
     t.string "name"
     t.decimal "price", default: "0.0"
@@ -195,8 +194,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "phone"
     t.string "attempt_type"
     t.string "ip_address"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "blogs", force: :cascade do |t|
@@ -207,8 +206,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "partner"
     t.datetime "started_at"
     t.text "story"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "slug"
     t.integer "story_type", default: 0
     t.string "married_life_duration"
@@ -219,8 +218,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "profile_view_butterflies", default: 0
     t.integer "chat_butterflies", default: 0
     t.float "butterfly_price", default: 0.0
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "num_of_free_butterfly", default: 0
     t.integer "text_alert_butterflies", default: 0
     t.boolean "butterfly_animation", default: false
@@ -232,37 +231,38 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.float "bk_plus_price", default: 0.0
     t.integer "bk_plus_days", default: 30
     t.integer "bk_plus_butterflies", default: 5
+    t.integer "kobul1_expiry_days", default: 7, null: false
   end
 
   create_table "chat_friendships", force: :cascade do |t|
     t.integer "marriage_profile_id"
     t.integer "chat_friend_id"
     t.integer "status"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "chat_room_users", force: :cascade do |t|
     t.integer "marriage_profile_id"
     t.integer "chat_room_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.datetime "last_read_at"
     t.datetime "last_delivered_at"
   end
 
   create_table "chat_rooms", force: :cascade do |t|
     t.integer "chat_type"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.boolean "is_private", default: false
   end
 
   create_table "contacts", force: :cascade do |t|
     t.text "content"
     t.string "address"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "heading"
     t.string "contact"
     t.string "heading_bn"
@@ -271,8 +271,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
 
   create_table "countries", force: :cascade do |t|
     t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "cultural_values", force: :cascade do |t|
@@ -283,8 +283,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "religion"
     t.integer "resident_type"
     t.text "political_view"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "attend_religious_event"
     t.integer "willing_to_relocate"
     t.string "nationality"
@@ -298,8 +298,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "repliable_type"
     t.integer "repliable_id"
     t.string "message"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["customer_support_id"], name: "index_customer_support_replies_on_customer_support_id"
   end
 
@@ -308,29 +308,29 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "email"
     t.string "issue_type"
     t.text "description"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "status", default: 0
   end
 
   create_table "designations", force: :cascade do |t|
     t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "districts", force: :cascade do |t|
     t.string "name"
     t.integer "division_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "divisions", force: :cascade do |t|
     t.integer "country_id"
     t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "family_members", force: :cascade do |t|
@@ -338,8 +338,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "relation"
     t.string "name"
     t.integer "residence_type"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "marital_status"
     t.integer "occupation"
     t.string "permanent_address"
@@ -352,8 +352,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
   create_table "faqs", force: :cascade do |t|
     t.string "title"
     t.text "content"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "display_order", default: 0
     t.string "title_bn"
     t.text "content_bn"
@@ -361,8 +361,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
 
   create_table "favourites", force: :cascade do |t|
     t.integer "marriage_profile_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "favourite_profile_id"
   end
 
@@ -389,6 +389,17 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.index ["friendable_id", "friend_id"], name: "index_friendships_on_friendable_id_and_friend_id", unique: true
   end
 
+  create_table "held_messages", force: :cascade do |t|
+    t.string "channel", null: false
+    t.integer "user_id"
+    t.string "phone"
+    t.string "kind"
+    t.text "body"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_held_messages_on_created_at"
+  end
+
   create_table "hobbies_and_interests", force: :cascade do |t|
     t.integer "marriage_profile_id"
     t.text "hobby"
@@ -399,8 +410,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.text "fitness_activity"
     t.text "cuisine"
     t.text "travel"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.text "music_type"
     t.text "reading_type"
     t.string "specific_entertainment"
@@ -412,15 +423,15 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
 
   create_table "issue_types", force: :cascade do |t|
     t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "life_styles", force: :cascade do |t|
     t.integer "marriage_profile_id"
     t.integer "food_habits"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "dress_style"
     t.string "living_with"
     t.integer "drinker"
@@ -430,8 +441,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
 
   create_table "market_place_types", force: :cascade do |t|
     t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "display_order", default: 100, null: false
   end
 
@@ -444,19 +455,26 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.text "policy"
     t.text "experience"
     t.text "about"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "service_coverage"
     t.string "location"
     t.integer "market_place_type_id"
     t.string "link"
+    t.string "contact_name"
+    t.string "contact_phone"
+    t.string "contact_email"
+    t.boolean "submitted_online", default: false, null: false
+    t.datetime "paid_at"
+    t.datetime "listed_until"
+    t.datetime "reminder_sent_at"
   end
 
   create_table "marriage_informations", force: :cascade do |t|
     t.integer "marriage_profile_id"
     t.integer "no_of_childrens"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.boolean "have_children"
     t.boolean "want_more_child"
   end
@@ -474,8 +492,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "blood_group"
     t.integer "relation"
     t.integer "profile_completeness", default: 0
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "nid_or_passport"
     t.integer "height_inch"
     t.text "about_my_self"
@@ -502,6 +520,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "hometown_city"
     t.string "present_location_country"
     t.string "present_location_city"
+    t.string "biodata_document"
+    t.jsonb "biodata_data", default: {}, null: false
     t.index ["slug"], name: "index_marriage_profiles_on_slug", unique: true
   end
 
@@ -510,6 +530,16 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "kind"
     t.datetime "created_at", null: false
     t.index ["channel", "created_at"], name: "index_message_logs_on_channel_and_created_at"
+  end
+
+  create_table "message_reactions", force: :cascade do |t|
+    t.integer "message_id", null: false
+    t.integer "marriage_profile_id", null: false
+    t.string "emoji", limit: 16, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["message_id", "marriage_profile_id"], name: "index_message_reactions_on_message_id_and_marriage_profile_id", unique: true
+    t.index ["updated_at"], name: "index_message_reactions_on_updated_at"
   end
 
   create_table "message_settings", force: :cascade do |t|
@@ -536,8 +566,10 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "chat_room_id"
     t.text "body"
     t.integer "status"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "reply_to_id"
+    t.index ["reply_to_id"], name: "index_messages_on_reply_to_id"
   end
 
   create_table "notifications", force: :cascade do |t|
@@ -546,8 +578,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.boolean "is_read", default: false
     t.integer "recipient_id"
     t.integer "sender_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.text "content"
     t.integer "category", default: 0
     t.boolean "will_email", default: true
@@ -559,8 +591,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "organization"
     t.integer "employment_status"
     t.datetime "start_date"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.boolean "working_currently"
     t.datetime "end_date"
     t.integer "name"
@@ -580,8 +612,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "promo_code"
     t.decimal "discount_amount"
     t.decimal "total_amount"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "txn_no"
     t.integer "product", default: 0
     t.string "customer_name"
@@ -590,16 +622,18 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.bigint "assisted_service_id"
     t.boolean "bk_plus_applied", default: false, null: false
     t.integer "bk_plus_plan_id"
-    t.index ["assisted_service_id"], name: "index_orders_on_assisted_service_id"
     t.string "fulfilment_status", default: "to_do", null: false
     t.text "fulfilment_note"
     t.datetime "fulfilled_at"
+    t.bigint "market_place_id"
+    t.index ["assisted_service_id"], name: "index_orders_on_assisted_service_id"
+    t.index ["market_place_id"], name: "index_orders_on_market_place_id"
   end
 
   create_table "organizations", force: :cascade do |t|
     t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "partner_preferences", force: :cascade do |t|
@@ -613,8 +647,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "family_type"
     t.integer "family_status"
     t.text "blood_group"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "religion"
     t.integer "physical_status"
     t.integer "min_height"
@@ -641,8 +675,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "blocker_id"
     t.integer "request_type"
     t.integer "status"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "permanent_addresses", force: :cascade do |t|
@@ -653,16 +687,16 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "thana"
     t.integer "union"
     t.string "address_details"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "precautionary_measures", force: :cascade do |t|
     t.string "title"
     t.text "content"
     t.integer "display_order", default: 0
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "title_bn"
     t.text "content_bn"
   end
@@ -675,15 +709,15 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "thana"
     t.integer "union"
     t.string "address_details"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "privacy_policies", force: :cascade do |t|
     t.string "title"
     t.text "content"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "display_order", default: 0
     t.string "title_bn"
     t.text "content_bn"
@@ -694,8 +728,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "gender", default: 0
     t.integer "date_of_birth", default: 1
     t.integer "highest_education_level", default: 1
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "height_ft", default: 1
     t.integer "physical_status", default: 1
     t.integer "family_values", default: 1
@@ -708,9 +742,18 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "title"
     t.text "content"
     t.integer "display_order", default: 0
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "title_bn"
+  end
+
+  create_table "profile_hides", force: :cascade do |t|
+    t.bigint "marriage_profile_id", null: false
+    t.bigint "hidden_profile_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["hidden_profile_id"], name: "index_profile_hides_on_hidden_profile_id"
+    t.index ["marriage_profile_id", "hidden_profile_id"], name: "idx_on_marriage_profile_id_hidden_profile_id_1be886f0a3", unique: true
   end
 
   create_table "profile_passes", force: :cascade do |t|
@@ -728,12 +771,12 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.text "details"
     t.string "status", default: "open", null: false
     t.text "admin_note"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "reviewed_at"
     t.index ["reported_profile_id"], name: "index_profile_reports_on_reported_profile_id"
     t.index ["reporter_profile_id"], name: "index_profile_reports_on_reporter_profile_id"
     t.index ["status"], name: "index_profile_reports_on_status"
-    t.datetime "reviewed_at"
   end
 
   create_table "profile_views", force: :cascade do |t|
@@ -753,8 +796,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "p256dh", null: false
     t.string "auth", null: false
     t.string "user_agent"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["endpoint"], name: "index_push_subscriptions_on_endpoint", unique: true
     t.index ["user_id"], name: "index_push_subscriptions_on_user_id"
   end
@@ -764,31 +807,37 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "name", null: false
     t.jsonb "criteria", default: {}, null: false
     t.datetime "last_run_at"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["marriage_profile_id"], name: "index_saved_searches_on_marriage_profile_id"
+  end
+
+  create_table "site_stats", force: :cascade do |t|
+    t.integer "marriages_count", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "success_stories", force: :cascade do |t|
     t.string "title"
     t.text "body"
     t.string "facebook_url"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "suggested_profiles", force: :cascade do |t|
     t.integer "marriage_profile_id"
     t.integer "matching_percent"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "terms_of_uses", force: :cascade do |t|
     t.string "title"
     t.text "content"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "display_order", default: 0
     t.string "title_bn"
     t.text "content_bn"
@@ -797,8 +846,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
   create_table "thanas", force: :cascade do |t|
     t.string "name"
     t.integer "district_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "transactions", force: :cascade do |t|
@@ -814,15 +863,15 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.string "bank_tran_id"
     t.string "card_issuer"
     t.string "transaction_by"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "unions", force: :cascade do |t|
     t.string "name"
     t.integer "thana_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "users", force: :cascade do |t|
@@ -848,8 +897,8 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "failed_attempts", default: 0, null: false
     t.string "unlock_token"
     t.datetime "locked_at"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "provider"
     t.string "uid"
     t.string "slug"
@@ -875,6 +924,11 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.datetime "welcome_seen_at"
     t.boolean "nudges_enabled", default: true, null: false
     t.datetime "last_nudge_at"
+    t.text "admin_message"
+    t.string "admin_message_action"
+    t.datetime "admin_message_sent_at"
+    t.datetime "admin_message_seen_at"
+    t.datetime "candidate_consent_at"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["deletion_requested_at"], name: "index_users_on_deletion_requested_at"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -887,7 +941,7 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "admin_known_devices", "admin_users"
   add_foreign_key "customer_support_replies", "customer_supports"
-  add_foreign_key "push_subscriptions", "users"
   add_foreign_key "profile_reports", "marriage_profiles", column: "reported_profile_id", on_delete: :cascade
   add_foreign_key "profile_reports", "marriage_profiles", column: "reporter_profile_id", on_delete: :nullify
+  add_foreign_key "push_subscriptions", "users"
 end
