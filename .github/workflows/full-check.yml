@@ -75,7 +75,7 @@ jobs:
       - name: Script libraries
         run: yarn install --frozen-lockfile --silent
       - name: Database
-        run: bin/rails db:schema:load
+        run: mkdir -p log tmp && bin/rails db:schema:load
       - name: Build the scripts
         run: bin/rails webpacker:compile
       - name: Start stand-in services and the site

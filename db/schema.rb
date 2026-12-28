@@ -718,7 +718,7 @@ ActiveRecord::Schema.define(version: 2026_11_13_130000) do
     t.integer "passed_profile_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["marriage_profile_id", "passed_profile_id"], name: "index_profile_passes_on_marriage_profile_id_and_passed_profile_id", unique: true
+    t.index ["marriage_profile_id", "passed_profile_id"], name: "index_profile_passes_on_profile_and_passed_profile", unique: true
   end
 
   create_table "profile_reports", force: :cascade do |t|

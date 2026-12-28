@@ -12,6 +12,6 @@ class AddSmarterMatching < ActiveRecord::Migration[8.1]
       t.integer :passed_profile_id, null: false
       t.timestamps
     end
-    add_index :profile_passes, %i[marriage_profile_id passed_profile_id], unique: true
+    add_index :profile_passes, %i[marriage_profile_id passed_profile_id], unique: true, name: 'index_profile_passes_on_profile_and_passed_profile'
   end
 end
