@@ -244,5 +244,9 @@ class UsersController < ApplicationController
 
   def set_user
     @user = User.find_by(slug: params[:id])
+    # An old or mistyped code link (e.g. the sign-up was started again, or the account was
+    # removed): go back to the home page instead of showing an error page
+    return if @user
+    redirect_to root_path, notice: 'This sign-up link is no longer valid. Please sign up again or log in.'
   end
 end

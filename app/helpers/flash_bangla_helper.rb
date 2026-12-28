@@ -88,6 +88,7 @@ module FlashBanglaHelper
     'Academic information failed to delete. Try again' => 'শিক্ষাগত তথ্য মোছা যায়নি। আবার চেষ্টা করুন',
     "Your account is created, but we couldn't send your verification code just now. Please tap Resend Code in a minute." =>
       'আপনার অ্যাকাউন্ট তৈরি হয়েছে, কিন্তু এই মুহূর্তে যাচাই কোড পাঠানো যায়নি। এক মিনিট পর "আবার কোড পাঠান" চাপুন।',
+    'This sign-up link is no longer valid. Please sign up again or log in.' => 'এই সাইন-আপ লিংকটি আর কাজ করছে না। আবার সাইন আপ করুন অথবা লগ ইন করুন।',
     'Thanks for sharing your precious story with us!' => 'আপনার মূল্যবান গল্পটি আমাদের সঙ্গে শেয়ার করার জন্য ধন্যবাদ!'
   }.freeze
 

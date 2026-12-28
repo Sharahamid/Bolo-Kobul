@@ -77,3 +77,9 @@ test.describe('Signing up again', () => {
     await expect(page).not.toHaveURL(/show_verify/);
   });
 });
+
+test('an old or unknown code-page link goes to the home page, not an error page', async ({ page }) => {
+  const response = await page.goto('/users/no-such-member/show_verify');
+  expect(response.status()).toBe(200);
+  await expect(page.getByText('This sign-up link is no longer valid')).toBeVisible();
+});
