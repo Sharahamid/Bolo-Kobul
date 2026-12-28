@@ -348,9 +348,6 @@ class MarriageProfilesController < ApplicationController
     @pending_profiles = current_active_profile.pending_friends
   end
 
-  def accepted_profiles
-    @accepted_profiles = current_active_profile.accepted_friends.where.not(status: :declined)
-  end
 
   def blocked_profiles
     @blocked_profiles = current_active_profile.profiles_i_blocked

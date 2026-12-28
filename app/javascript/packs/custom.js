@@ -67,13 +67,19 @@ window.markNotificationRead = function(el) {
   if (!el.classList.contains('notification-unread')) return;
   var token = document.querySelector('meta[name="csrf-token"]');
   if (!token) return;
+  el.classList.remove('notification-unread');
   fetch(el.dataset.markUrl, {
     method: 'POST',
     keepalive: true, // still saved when the tap opens a link
     headers: {
       'X-CSRF-Token': token.content,
-      'X-Requested-With': 'XMLHttpRequest'
+      'X-Requested-With': 'XMLHttpRequest',
+      'Accept': 'application/json'
     }
-  });
-  el.classList.remove('notification-unread');
+  }).then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
+        if (!d) return;
+        document.querySelectorAll('.notification-counter').forEach(function(c) {
+          c.textContent = d.count > 0 ? (d.count > 99 ? '99+' : d.count) : '';
+        });
+      });
 }

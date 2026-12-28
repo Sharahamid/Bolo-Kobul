@@ -30,14 +30,13 @@
     fetch(el.dataset.markUrl, {
       method: 'POST',
       keepalive: true, // still saved when the tap opens a link
-      headers: { 'X-CSRF-Token': token.content, 'X-Requested-With': 'XMLHttpRequest' }
-    }).then(function() {
-      var counter = document.querySelector('.notification-counter');
-      if (counter) {
-        var count = parseInt(counter.textContent) - 1;
-        counter.textContent = count > 0 ? (count > 99 ? '99+' : count) : '';
-      }
-    });
+      headers: { 'X-CSRF-Token': token.content, 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
+    }).then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
+        if (!d) return;
+        document.querySelectorAll('.notification-counter').forEach(function(c) {
+          c.textContent = d.count > 0 ? (d.count > 99 ? '99+' : d.count) : '';
+        });
+      });
     if (el.dataset.pinned === 'true') {
       var allIds = Array.from(document.querySelectorAll('[data-notification-id]'))
                        .map(function(n) { return n.dataset.notificationId; }).join(',');

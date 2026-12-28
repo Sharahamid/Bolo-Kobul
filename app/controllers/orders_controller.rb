@@ -74,10 +74,6 @@ class OrdersController < ApplicationController
     end
   end
 
-  def ipn
-    # callback from payment gateway
-    # we have to verify payment in here
-  end
 
   def success
     return finish_listing_payment if @order&.directory_listing?

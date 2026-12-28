@@ -67,9 +67,6 @@ class UsersController < ApplicationController
     @notifications = current_user.notifications
   end
 
-  def mobile_notifications
-    @notifications = current_user.notifications
-  end
 
   def mark_notification_read
     @notification = current_user.notifications.find_by(id: params[:notification_id])
@@ -77,6 +74,12 @@ class UsersController < ApplicationController
     @notification && @notification.mark_read
     @notifications = current_user.notifications.order(:is_read, created_at: :desc)
     @count = @notifications.unread.count > 0 ? @notifications.unread.count : nil
+    respond_to do |format|
+      # The page sets every bell counter from this real number
+      format.json { render json: { count: @notifications.unread.count } }
+      format.js
+      format.html { head :ok }
+    end
   end
 
   # "Mark all as read" button on the notifications page. Opening the page no longer
