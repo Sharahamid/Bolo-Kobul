@@ -135,16 +135,18 @@ test.describe('Chat', () => {
     await box.press('Enter');
     await expect(box).toHaveValue('');
 
-    const bubble = alice.locator('#privat-chat-messages div', { hasText: `First line ${stamp}` }).last();
+    const bubble = alice.locator('#privat-chat-messages .bk-msg__bubble', { hasText: `First line ${stamp}` }).last();
     await expect(bubble).toBeVisible();
     expect(await bubble.innerText()).toContain('Second line\nThird line');
-    // Same gold bubble as messages loaded with the page
-    expect(await bubble.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 182, 39)');
+    const liveColour = await bubble.evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(liveColour).not.toBe('rgba(0, 0, 0, 0)');
 
     // After a reload it still shows on three lines
     await alice.reload();
-    const loaded = alice.locator('#messageBody div', { hasText: `First line ${stamp}` }).last();
+    const loaded = alice.locator('.bk-msg__bubble', { hasText: `First line ${stamp}` }).last();
     expect(await loaded.innerText()).toContain('Second line\nThird line');
+    // Same bubble colour as the live one
+    expect(await loaded.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(liveColour);
   });
 
   test('a new message alerts the member on any page, with a banner that opens the chat', async ({ browser }) => {

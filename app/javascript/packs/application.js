@@ -7,7 +7,6 @@ require("@rails/ujs").start();
 require("@rails/activestorage").start();
 require("channels");
 // require('packs/custom');
-// require("turbolinks").start();
 
 // import $ from 'jquery';
 import 'bootstrap';
@@ -16,7 +15,6 @@ import 'bootstrap/js/dist/popover';
 import 'slick-carousel';
 import 'bootstrap-slider';
 import 'bootstrap-select';
-import 'cropper';
 import $ from 'jquery';
 window.$ = window.jquery = window.jQuery = $; // one jQuery everywhere (with Bootstrap, slider and dropdown add-ons)
 

@@ -20,7 +20,7 @@ test.describe('Profile completeness and Kobuls', () => {
     await expect(todo).not.toContainText('%');
     // A link opens that section's form on the profile page
     await todo.locator('.bk-todo-link', { hasText: 'Occupation' }).click();
-    await expect(page).toHaveURL(/profile_info#update-occupation$/);
+    await expect(page).toHaveURL(/profile_info/); // the #update-occupation part is removed once the form opens
     await expect(page.locator('#global_update_modal_sm')).toBeVisible();
     await page.goto(`/marriage_profiles/${members.dave}/dashboard`);
 

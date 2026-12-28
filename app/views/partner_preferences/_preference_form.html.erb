@@ -67,7 +67,7 @@
                    multiple: true,
                    class: 'form-control sign_up-input-field selectpicker',
                    id: 'pref_hometown_select',
-                   placeholder: t('preference.hometown') %>
+                   title: t('preference.nothing_selected') %>
       <small class="d-block text-muted" style="font-size:11px; margin-top:3px;"><%= t('preference.choose_many') %></small>
       <small class="text-danger">
         <%= f.object.errors[:hometown].present? ? f.object.errors.full_messages_for(:hometown).first : '' %>
@@ -91,7 +91,7 @@
                    multiple: true,
                    class: 'form-control sign_up-input-field selectpicker',
                    id: 'pref_except_hometown_select',
-                   placeholder: t('preference.except_hometown') %>
+                   title: t('preference.except_hometown') %>
       <small class="d-block text-muted" style="font-size:11px; margin-top:3px;"><%= t('preference.choose_many') %></small>
     </div>
     <div id="pref_except_hometown_abroad_fields" class="mb-3" style="display:none;">

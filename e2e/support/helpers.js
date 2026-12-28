@@ -52,7 +52,7 @@ async function registerNewMember(page, { name = 'Test Member', createdFor = 'sel
   await form.locator('input[name="user[password]"]').fill(member.password);
   await form.locator('input[name="user[password_confirmation]"]').fill(member.password);
   await form.locator('select[name="user[created_for]"]').selectOption(createdFor);
-  await form.locator('input[type="checkbox"][required]').check();
+  for (const box of await form.locator('input[type="checkbox"][required]').all()) await box.check();
   await Promise.all([page.waitForNavigation(), form.locator('input[type="submit"]').click()]);
   await expect(page).toHaveURL(/show_verify/);
   member.verifyUrl = page.url();
@@ -68,7 +68,7 @@ async function latestCode(request, member) {
 
 async function submitCode(page, code) {
   await page.locator('input[name="token"]').fill(code);
-  await Promise.all([page.waitForNavigation(), page.locator('button[type="submit"]', { hasText: 'Verify' }).click()]);
+  await Promise.all([page.waitForNavigation(), page.locator('form[action$="/verify"] button[type="submit"]:not([formaction])').first().click()]);
 }
 
 module.exports = { FAKE_SERVICES, seed, login, csrfToken, trackPageErrors, smsLog, registerNewMember, latestCode, submitCode };

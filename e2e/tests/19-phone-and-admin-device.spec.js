@@ -22,7 +22,7 @@ test.describe('Phone numbers in any format', () => {
     await form.locator('input[name="user[password]"]').fill('Dhaka@2024');
     await form.locator('input[name="user[password_confirmation]"]').fill('Dhaka@2024');
     await form.locator('select[name="user[created_for]"]').selectOption('self');
-    await form.locator('input[type="checkbox"][required]').check();
+    for (const box of await form.locator('input[type="checkbox"][required]').all()) await box.check();
     await form.locator('input[type="submit"]').click();
     await expect(otherPage.locator('body')).toContainText(/already been taken/i);
     await expect(otherPage).not.toHaveURL(/show_verify/);

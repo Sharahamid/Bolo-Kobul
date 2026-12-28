@@ -27,6 +27,7 @@ jobs:
       REDIS_URL: redis://localhost:6379/1
       E2E_FAKE_SERVICES_URL: https://127.0.0.1:4599
       SIGNUP_MIN_SECONDS: '0'
+      E2E_SOCIAL_LOGIN: '1'
     steps:
       - uses: actions/checkout@v5
       - uses: ruby/setup-ruby@v1
@@ -75,7 +76,7 @@ jobs:
       - name: Script libraries
         run: yarn install --frozen-lockfile --silent
       - name: Database
-        run: rm -f log storage && mkdir -p log tmp storage public/uploads && bin/rails db:schema:load && bin/rails db:migrate
+        run: rm -f log storage && mkdir -p log tmp storage public/uploads && bin/rails db:schema:load && bin/rails db:migrate && bin/rails db:seed >/dev/null && bin/rails push:setup_keys
       - name: Build the scripts
         run: bin/rails webpacker:compile
       - name: Start stand-in services and the site
@@ -99,6 +100,7 @@ jobs:
       - name: Site errors seen during the run
         if: always()
         run: |
+          echo "===== SCHEMA START ====="; cat db/schema.rb; echo "===== SCHEMA END ====="
           grep -n -E "Error|Exception|FATAL" log/development.log | grep -v -i "deprecat\|RoutingError.*favicon" | sort | uniq -c | sort -rn | head -80 || true
           tail -40 /tmp/puma.log
       - name: Keep the reports

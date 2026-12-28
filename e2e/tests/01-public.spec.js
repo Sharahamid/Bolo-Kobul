@@ -5,7 +5,7 @@ test.describe('Public pages', () => {
   test('home page loads with sign-up and login forms and no JavaScript errors', async ({ page }) => {
     const errors = trackPageErrors(page);
     await page.goto('/');
-    await expect(page).toHaveTitle(/Bolokobul/);
+    await expect(page).toHaveTitle(/Bolo Kobul/);
     await expect(page.locator('form#new_user input[name="user[name]"]').first()).toBeVisible();
     await expect(page.locator('form[action="/users/sign_in"] input[name="user[login]"]')).toHaveCount(1);
     expect(errors).toEqual([]);
@@ -35,7 +35,8 @@ test.describe('Public pages', () => {
     await request.get(`${FAKE_SERVICES}/_sms_down?down=1`);
     try {
       await registerNewMember(page);
-      await expect(page.getByText("we couldn't send your verification code just now")).toBeVisible();
+      // The code goes by email instead when texting fails, or the member is told to resend
+      await expect(page.getByText(/couldn't (send your verification code|text your code) just now/)).toBeVisible();
     } finally {
       await request.get(`${FAKE_SERVICES}/_sms_down?down=0`);
     }

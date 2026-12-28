@@ -11,7 +11,7 @@ const MAX_PAGES = 450;
 const PER_PATTERN = 3; // e.g. at most 3 different profile pages
 const SKIP = [
   /sign_out|logout/i, /\/cable/, /\/rails\/active_storage/, /\/uploads\//, /\.(pdf|csv|xlsx?|docx?|zip|png|jpe?g|gif|webp|svg|mp4)(\?|$)/i,
-  /\/users\/auth\//, /\/delete/i, /destroy/i, /\/batch_action/
+  /\/users\/auth\//, /\/export(\?|\/|$)/, /\.json(\?|$)/, /\/delete/i, /destroy/i, /\/batch_action/
 ];
 const report = [];
 

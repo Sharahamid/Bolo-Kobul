@@ -7,16 +7,6 @@ class RecommendationService
   AGE_STRETCH = 2
   HIGH_MATCH_THRESHOLD = 75
 
-  def self.with_preference(current_profile, max_level=5, matched_ids=[])
-    return [] unless current_profile
-    filtered_profile_ids = build_excluded_ids(current_profile, matched_ids)
-    @matches = MarriageProfile.where.not(id: filtered_profile_ids)
-    @matches = apply_age_gender_filter(@matches, current_profile)
-    preference = current_profile.partner_preference
-    apply_filters(@matches, preference, max_level)
-    @matches.order(Arel.sql("RANDOM()")).last(MIN_RECOMMENDATIONS - matched_ids.count)
-  end
-
   def self.daily_recommendations(current_profile)
     return [] unless current_profile
     key = cache_key(current_profile)
@@ -153,25 +143,6 @@ class RecommendationService
       ProfileHide.hidden_ids_for(current_profile) +
       Friendship.where('(friendable_id = ? OR friend_id = ?) AND status = ?', current_profile.id, current_profile.id, 1)
                 .map { |f| f.friendable_id == current_profile.id ? f.friend_id : f.friendable_id }
-  end
-
-  def self.marital_status_compatible?(seeker, candidate)
-    seeker_pref = seeker.partner_preference
-    candidate_pref = candidate.partner_preference
-
-    # Step 1: candidate's marital status must be in seeker's preference (or seeker has no preference)
-    if seeker_pref&.marital_status.present?
-      seeker_accepts_candidate = seeker_pref.marital_status.to_a.map(&:to_s).include?(candidate.marital_status.to_s)
-      return false unless seeker_accepts_candidate
-    end
-
-    # Step 2: seeker's marital status must be in candidate's preference (or candidate has no preference = open to all)
-    if candidate_pref&.marital_status.present?
-      candidate_accepts_seeker = candidate_pref.marital_status.to_a.map(&:to_s).include?(seeker.marital_status.to_s)
-      return false unless candidate_accepts_seeker
-    end
-
-    true
   end
 
   # No separate bride/groom age rule: age is judged only by the member's own age range

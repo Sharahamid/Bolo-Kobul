@@ -12,7 +12,6 @@
  *
  *= require bootstrap-slider
  *= require bootstrap-select
- *= require cropper
  *= require_tree .
  *= stub 'active_admin'
  *= require_self

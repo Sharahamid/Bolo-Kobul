@@ -20,7 +20,7 @@ async function fillSignUp(page, { name, email, phone, password = 'Dhaka@2024', c
   await form.locator('input[name="user[password]"]').fill(password);
   await form.locator('input[name="user[password_confirmation]"]').fill(password);
   await form.locator('select[name="user[created_for]"]').selectOption('self');
-  await form.locator('input[type="checkbox"][required]').check();
+  for (const box of await form.locator('input[type="checkbox"][required]').all()) await box.check();
   await Promise.all([page.waitForNavigation(), form.locator('input[type="submit"]').click()]);
 }
 

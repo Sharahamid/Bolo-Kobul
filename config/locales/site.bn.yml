@@ -870,9 +870,6 @@ bn:
     previous: ← আগের
     next: 'পরবর্তী: %{title} →'
     end: আমাদের সম্পর্কে — শেষ
-  crop:
-    title: ছবির মাপ ঠিক করুন
-    close: বন্ধ করুন
   no_data: কোনো তথ্য নেই
   preference:
     back_to_basics: মৌলিক তথ্যে ফিরে যান

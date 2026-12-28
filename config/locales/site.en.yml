@@ -678,9 +678,6 @@ en:
     previous: ← Previous
     next: 'Next: %{title} →'
     end: End of About Us
-  crop:
-    title: Resize image
-    close: Close
   no_data: No Data Found
   preference:
     back_to_basics: Back to Basics
