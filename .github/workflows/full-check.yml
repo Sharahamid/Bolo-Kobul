@@ -1,0 +1,113 @@
+# Full site check: runs a private copy of Bolo Kobul on GitHub with made-up members,
+# then runs every browser test and visits every page (visitor, member, phone/app, admin).
+# Never touches the live site or its data. Start it from GitHub: Actions → Full site check → Run.
+name: Full site check
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: bk
+          POSTGRES_PASSWORD: bk
+          POSTGRES_DB: bolokobul_development
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 15
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+    env:
+      RAILS_ENV: development
+      DATABASE_URL: postgres://bk:bk@localhost:5432/bolokobul_development
+      REDIS_URL: redis://localhost:6379/1
+      E2E_FAKE_SERVICES_URL: https://127.0.0.1:4599
+      SIGNUP_MIN_SECONDS: '0'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '16'
+      - name: System tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick libpq-dev >/dev/null
+      - name: Test settings (made-up values only)
+        run: |
+          mkdir -p /tmp/e2e-certs && cd /tmp/e2e-certs
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout fake.key -out fake.crt -days 5 \
+            -subj "/CN=127.0.0.1" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" 2>/dev/null
+          cat /etc/ssl/certs/ca-certificates.crt fake.crt > ca-bundle-with-fake.pem
+          cd "$GITHUB_WORKSPACE"
+          cp config/example_database.yml config/database.yml
+          KEY=$(openssl rand -hex 64)
+          cat > config/secrets.yml <<EOF
+          development:
+            secret_key_base: $KEY
+            sms:
+              url: https://127.0.0.1:4599/sms
+              username: test
+              password: test
+            aamarpay:
+              payment_url: https://127.0.0.1:4599/aamarpay/payment
+              trxcheck_url: https://127.0.0.1:4599/aamarpay/trxcheck
+              store_id: test
+              signature_key: test
+              callback_url: http://127.0.0.1:3000
+          EOF
+          cat > config/application.yml <<EOF
+          development:
+            SECRET_KEY_BASE: "$KEY"
+            ADMIN_EMAIL: "admin@example.com"
+            EXCEPTION_EMAILS: "admin@example.com"
+            GOOGLE_CLIENT_ID: "test"
+            GOOGLE_CLIENT_SECRET: "test"
+            FACEBOOK_APP_ID: "test"
+            FACEBOOK_APP_SECRET: "test"
+            ANDROID_PACKAGE_NAME: "com.bolokobul.app"
+            ANDROID_SHA256_FINGERPRINTS: "AA:BB"
+          EOF
+      - name: Script libraries
+        run: yarn install --frozen-lockfile --silent
+      - name: Database
+        run: bin/rails db:schema:load
+      - name: Build the scripts
+        run: bin/rails webpacker:compile
+      - name: Start stand-in services and the site
+        run: |
+          FAKE_SERVICES_CERT=/tmp/e2e-certs/fake.crt FAKE_SERVICES_KEY=/tmp/e2e-certs/fake.key \
+            nohup node e2e/support/fake_services.js > /tmp/fake.log 2>&1 &
+          SSL_CERT_FILE=/tmp/e2e-certs/ca-bundle-with-fake.pem \
+            nohup bundle exec puma -C /dev/null -w 0 -t 5:5 -b tcp://127.0.0.1:3000 -e development config.ru > /tmp/puma.log 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:3000/ && break; sleep 3; done
+          # first request compiles the scripts; warm it up
+          curl -s -o /dev/null -w "home page: %{http_code}\n" --max-time 600 http://127.0.0.1:3000/
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Browser tools
+        working-directory: e2e
+        run: npm ci --silent || npm install --silent; npx playwright install --with-deps chromium >/dev/null
+      - name: All browser tests and every-page visit
+        working-directory: e2e
+        run: npx playwright test --reporter=list
+      - name: Site errors seen during the run
+        if: always()
+        run: |
+          grep -n -E "Error|Exception|FATAL" log/development.log | grep -v -i "deprecat\|RoutingError.*favicon" | sort | uniq -c | sort -rn | head -80 || true
+          tail -40 /tmp/puma.log
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: full-check-report
+          path: |
+            e2e/test-results/
+            e2e/playwright-report/
+            log/development.log
+          retention-days: 7
