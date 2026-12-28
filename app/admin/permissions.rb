@@ -24,13 +24,13 @@ ActiveAdmin.register ::ActiveAdmin::Permission, as: "Permission" do
     batch_action state do |ids|
       resource_class.clear_cache
       resource_class.where(id: ids).update_all(state: resource_class.states[state])
-      redirect_back fallback_location: admin_root_url, notice: t("views.permission.notice.state_changed", state: state)
+      redirect_back fallback_location: shaheer10inara20_root_url, notice: t("views.permission.notice.state_changed", state: state)
     end
   end
 
   collection_action :reload, method: :post do
     ::ActiveAdmin::ManagedResource.reload
-    redirect_back(fallback_location: admin_root_url, notice: t("views.permission.notice.reloaded"))
+    redirect_back(fallback_location: shaheer10inara20_root_url, notice: t("views.permission.notice.reloaded"))
   end
 
   action_item :reload do

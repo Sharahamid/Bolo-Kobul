@@ -137,7 +137,7 @@ ActiveAdmin.register User do
     else
       flash[:alert] = "No document uploaded"
     end
-    redirect_to admin_users_path
+    redirect_to shaheer10inara20_users_path
   end
 
   member_action :verify_doc, method: :patch do

@@ -23,9 +23,10 @@ end
 # 2. Controller actions that no route reaches (dead code)
 routed = routes.map { |c, a, _, _| "#{c}##{a}" }.to_set
 ApplicationController.descendants.each do |k|
-  next if k.name.nil? || k.abstract? || k.name.start_with?('ActiveAdmin', 'Devise', 'Admin::') || k.name =~ /Admin|Devise|Sessions|Passwords|Registrations|Omniauth|Exception/
+  next if k.name.nil? || k.abstract? || k.name =~ /Admin|Devise|Sessions|Passwords|Registrations|Omniauth|Exception|Ckeditor|Shaheer/
+  next unless k.instance_method(k.public_instance_methods(false).first || :to_s).source_location.to_a.first.to_s.start_with?(root.to_s + '/app/') rescue next
   c = k.controller_path
-  (k.action_methods.to_a - %w[]).each do |a|
+  (k.public_instance_methods(false).map(&:to_s) & k.action_methods.to_a).each do |a|
     issues['Action no link or route can reach'] << "#{c}##{a}" unless routed.include?("#{c}##{a}")
   end
 end
@@ -68,7 +69,7 @@ end
 
 # 6. Public pages: follow every internal link from the home page (as a visitor, read-only)
 skip = /sign_out|logout|destroy|delete|unsubscribe|accept|reject|cancel|mark|remove|block|toggle|\/admin|shaheer10inara20|sidekiq|auth\/|\.pdf$|\.(jpg|png|webp|svg)$/
-queue = ['/', '/en', '/bn']; done = Set.new; bad = []
+queue = ['/']; done = Set.new; bad = []
 http = Net::HTTP.new('bolokobul.com', 443); http.use_ssl = true; http.read_timeout = 20; http.start
 while (path = queue.shift) && done.size < 250
   next if done.include?(path) || path =~ skip

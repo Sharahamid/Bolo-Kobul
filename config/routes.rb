@@ -59,7 +59,7 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :users, shallow: true do
+  resources :users, shallow: true, only: %i[index show] do
     collection do
       get :notifications
       post :mark_notification_read
@@ -101,7 +101,7 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :partner_preferences do
+  resources :partner_preferences, only: %i[index show new create edit update] do
   end
 
   resources :profile_reports, only: %i[index create]
@@ -111,7 +111,7 @@ Rails.application.routes.draw do
   get  'weekly-email/unsubscribe', to: 'weekly_emails#unsubscribe', as: :weekly_email_unsubscribe
   post 'weekly-email/unsubscribe', to: 'weekly_emails#unsubscribe'
   post 'weekly-email/resubscribe', to: 'weekly_emails#resubscribe', as: :weekly_email_resubscribe
-  resources :marriage_profiles do
+  resources :marriage_profiles, only: %i[index show new create edit update] do
     collection do
       get :blocked_profiles
       get :pending_profiles
@@ -139,16 +139,16 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :advertiser_profiles
-  resources :occupations
-  resources :appearances
-  resources :family_members
-  resources :marriage_informations
-  resources :life_styles
-  resources :hobbies_and_interests
-  resources :cultural_values
-  resources :academic_informations
-  resources :favourites do
+  resources :advertiser_profiles, only: %i[show new create]
+  resources :occupations, only: %i[new create edit update destroy]
+  resources :appearances, only: %i[new create edit update]
+  resources :family_members, only: %i[new create edit update destroy]
+  resources :marriage_informations, only: %i[new create edit update]
+  resources :life_styles, only: %i[new create edit update]
+  resources :hobbies_and_interests, only: %i[new create edit update]
+  resources :cultural_values, only: %i[new create edit update]
+  resources :academic_informations, only: %i[new create edit update destroy]
+  resources :favourites, only: %i[index create] do
     collection do
       delete :remove
     end
@@ -157,23 +157,23 @@ Rails.application.routes.draw do
   resources :blogs, only: %i[index show create]
   get 'blogs/new', to: redirect('/blogs') # old links
   resources :market_places, only: %i[index show]
-  resources :terms_of_uses
-  resources :privacy_policies
-  resources :faqs
+  resources :terms_of_uses, only: %i[index]
+  resources :privacy_policies, only: %i[index]
+  resources :faqs, only: %i[index]
   resources :assisted_services, only: %i[show]
   get 'assisted_services', to: redirect('/') # the list lives in the Assisted Services menu
-  resources :precautionary_measures
-  resources :process_flows, as: :how_it_works, path: :how_it_works
-  resources :customer_supports do
+  resources :precautionary_measures, only: %i[index]
+  resources :process_flows, as: :how_it_works, path: :how_it_works, only: %i[index]
+  resources :customer_supports, only: %i[index new create] do
     resources :customer_support_replies, only: [:create], path: "replies"
   end
-  resources :privacy_settings do
+  resources :privacy_settings, only: %i[index show] do
     member do
       put :toggle_update
     end
   end
 
-  resources :chat_friendships do 
+  resources :chat_friendships, only: [] do
     collection do
       get :pending_chat_profiles
     end
