@@ -112,7 +112,7 @@ GEM
     bindex (0.8.1)
     bitmask_attributes (1.0.0)
       activerecord (>= 3.1)
-    bootsnap (1.26.0)
+    bootsnap (1.27.1)
       msgpack (~> 1.5)
     builder (3.3.0)
     cancancan (3.6.1)
@@ -271,7 +271,7 @@ GEM
     net-smtp (0.5.2)
       net-protocol
     nio4r (2.7.5)
-    nokogiri (1.19.6-x86_64-linux-gnu)
+    nokogiri (1.20.0-x86_64-linux-gnu)
       racc (~> 1.4)
     oauth2 (2.1.0)
       anonymous_loader (~> 0.1, >= 0.1.5)
@@ -377,7 +377,7 @@ GEM
       logger
       prism (>= 1.6.0)
       tsort
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
