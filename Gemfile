@@ -42,8 +42,6 @@ end
 
 group :development do
   gem 'listen'
-  gem 'pry'
-  gem 'rubocop-rails', require: false
   gem 'web-console'
 end
 
