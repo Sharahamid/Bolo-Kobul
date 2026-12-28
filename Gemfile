@@ -29,7 +29,6 @@ gem 'redis', '~> 5.4'
 gem 'sidekiq', '~> 7.3'
 # connection_pool 3 changed an API that Sidekiq 7 still uses
 gem 'connection_pool', '~> 2.5'
-gem 'turbolinks', '~> 5'
 gem 'tzinfo-data', platforms: [:windows, :jruby] # Windows does not include zoneinfo files
 gem 'webpacker', '~> 5.4'
 gem 'whenever', '~> 1.0', require: false
@@ -37,7 +36,6 @@ gem 'will_paginate', '~> 4.0'
 
 group :development, :test do
   gem 'debug', platforms: [:mri, :windows]
-  gem 'rspec-rails'
 end
 
 group :development do
