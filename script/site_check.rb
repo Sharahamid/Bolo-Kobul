@@ -81,7 +81,7 @@ while (path = queue.shift) && done.size < 250
   code = res.code.to_i
   bad << "#{path} -> #{code}" if code >= 400
   next unless code == 200 && res['content-type'].to_s.include?('html')
-  res.body.scan(/href=["'](\/[^"'#?]*)/).flatten.uniq.each { |l| queue << l.chomp('/').presence || '/' unless done.include?(l) }
+  res.body.scan(/href=["'](\/[^"'#?]*)/).flatten.uniq.each { |l| queue << (l.chomp('/').presence || '/') unless done.include?(l) }
 end
 http.finish
 issues['Public page not working'] = bad
