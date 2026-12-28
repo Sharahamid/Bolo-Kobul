@@ -6,7 +6,6 @@ gem 'rails', '~> 8.1.4'
 
 gem 'activeadmin', '~> 3.5'
 gem 'active_admin_role', '~> 0.2.2'
-gem 'active_storage_validations', '~> 3.0'
 gem 'benchmark' # no longer built into Ruby 3.5; mini_magick needs it
 gem 'bootsnap', require: false
 gem 'bitmask_attributes', require: false # loaded in config/initializers/bitmask_attributes.rb
@@ -32,7 +31,6 @@ gem 'sidekiq', '~> 7.3'
 # connection_pool 3 changed an API that Sidekiq 7 still uses
 gem 'connection_pool', '~> 2.5'
 gem 'turbolinks', '~> 5'
-gem 'twilio-ruby', '~> 7.10'
 gem 'tzinfo-data', platforms: [:windows, :jruby] # Windows does not include zoneinfo files
 gem 'webpacker', '~> 5.4'
 gem 'whenever', '~> 1.0', require: false

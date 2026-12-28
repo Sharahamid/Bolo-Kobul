@@ -51,12 +51,6 @@ GEM
       activeadmin (>= 1.2.0)
       cancancan (>= 1.15.0)
       railties (>= 5.0.0)
-    active_storage_validations (3.0.6)
-      activejob (>= 6.1.4)
-      activemodel (>= 6.1.4)
-      activestorage (>= 6.1.4)
-      activesupport (>= 6.1.4)
-      marcel (>= 1.0.3)
     activeadmin (3.5.2)
       arbre (~> 1.2, >= 1.2.1)
       csv
@@ -469,10 +463,6 @@ GEM
     turbolinks (5.2.1)
       turbolinks-source (~> 5.2)
     turbolinks-source (5.2.0)
-    twilio-ruby (7.11.3)
-      faraday (>= 2.0, < 3.0)
-      jwt (>= 1.5, < 4.0)
-      nokogiri (>= 1.6, < 2.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
     unicode-display_width (3.3.0)
@@ -509,7 +499,6 @@ PLATFORMS
 
 DEPENDENCIES
   active_admin_role (~> 0.2.2)
-  active_storage_validations (~> 3.0)
   activeadmin (~> 3.5)
   benchmark
   bitmask_attributes
@@ -542,7 +531,6 @@ DEPENDENCIES
   selenium-webdriver
   sidekiq (~> 7.3)
   turbolinks (~> 5)
-  twilio-ruby (~> 7.10)
   tzinfo-data
   web-console
   webpacker (~> 5.4)
