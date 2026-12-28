@@ -20,7 +20,7 @@ test.describe('Account deletion', () => {
     await expect(box).toContainText('Delete my account permanently');
 
     // Right password: scheduled in 30 days, banner on every page
-    await box.locator('input[name="password"]').fill('Test1234pass');
+    await box.locator('input[name="password"]').fill('Test1234pass!');
     await box.locator('input[name="confirm_deletion"]').check();
     await box.locator('button[type="submit"]').click();
     // The site's own confirmation box

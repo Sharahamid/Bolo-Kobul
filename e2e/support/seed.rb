@@ -2,7 +2,7 @@
 # Usage: bin/rails runner e2e/support/seed.rb
 abort('Refusing to seed test members into production') if Rails.env.production?
 
-PASSWORD = 'Test1234pass'.freeze
+PASSWORD = 'Test1234pass!'.freeze
 FIXTURES = Rails.root.join('e2e', 'fixtures')
 
 # Start clean: remove previous test members (all use @example.com addresses)

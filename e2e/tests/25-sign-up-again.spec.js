@@ -4,7 +4,7 @@ const path = require('path');
 const { registerNewMember, latestCode, submitCode, smsLog } = require('../support/helpers');
 
 // country: a name to pick in the country list first (Bangladesh is chosen to start with)
-async function fillSignUp(page, { name, email, phone, password = 'dhaka2024', country }) {
+async function fillSignUp(page, { name, email, phone, password = 'Dhaka@2024', country }) {
   await page.goto('/?locale=en');
   const form = page.locator('form#new_user').first();
   await form.locator('input[name="user[name]"]').fill(name);

@@ -42,7 +42,7 @@ async function smsLog(request) {
 // Ends on the "enter your verification code" page.
 async function registerNewMember(page, { name = 'Test Member', createdFor = 'self' } = {}) {
   const unique = `${Date.now()}`.slice(-7);
-  const member = { name, unique, email: `new${unique}@example.com`, phone: `+880171${unique}`, password: 'dhaka2024' };
+  const member = { name, unique, email: `new${unique}@example.com`, phone: `+880171${unique}`, password: 'Dhaka@2024' };
   await page.goto('/');
   const form = page.locator('form#new_user').first();
   await form.locator('input[name="user[name]"]').fill(member.name);

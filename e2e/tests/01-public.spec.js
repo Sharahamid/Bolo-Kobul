@@ -47,7 +47,7 @@ test.describe('Public pages', () => {
     const password = form.locator('input[name="user[password]"]');
     await password.fill('short');
     expect(await password.evaluate((input) => input.checkValidity())).toBe(false);
-    await password.fill('dhaka2024');
+    await password.fill('Dhaka@2024');
     expect(await password.evaluate((input) => input.checkValidity())).toBe(true);
   });
 });
