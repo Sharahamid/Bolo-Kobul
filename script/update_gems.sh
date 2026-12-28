@@ -29,10 +29,20 @@ echo "Installing..."
 bundle install --quiet || restore
 
 sudo systemctl restart bolokobul-puma
-sleep 8
-CODE=$(curl -s -o /dev/null -w '%{http_code}' https://bolokobul.com/about)
+# The first start after an update can take a while (start-up caches are rebuilt),
+# so keep checking for up to 90 seconds before deciding something is wrong
+echo "Waiting for the site to start..."
+CODE=000
+for i in $(seq 1 18); do
+  sleep 5
+  CODE=$(curl -s -o /dev/null -w '%{http_code}' https://bolokobul.com/about)
+  [ "$CODE" = "200" ] && break
+done
 if [ "$CODE" != "200" ]; then
   echo "The site answered $CODE after the update - putting the old versions back..."
+  echo "----- Last lines of the website's log (for Claude) -----"
+  sudo journalctl -u bolokobul-puma -n 25 --no-pager -o cat | cut -c1-220
+  echo "--------------------------------------------------------"
   cp "$BACKUP" Gemfile.lock
   bundle install --quiet
   sudo systemctl restart bolokobul-puma
