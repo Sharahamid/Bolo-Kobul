@@ -38,6 +38,8 @@ test('a visitor previews matches, registers step by step, and the profile form i
   await expect(wz.locator('.bk-wz-n')).toHaveText('Step 1 of 3');
 
   await snap(page, 'WIZ1');
+  // Gender is known from the search: not shown at all, even before choosing
+  await expect(page.locator('#bk-wz-gender')).toBeHidden();
   // Looking for a groom: the candidate is a woman, so "My son" / "My brother" aren't offered
   await expect(wz.locator('label.bk-pill', { hasText: 'My son' })).toHaveCount(0);
   await expect(wz.locator('label.bk-pill', { hasText: 'My brother' })).toHaveCount(0);

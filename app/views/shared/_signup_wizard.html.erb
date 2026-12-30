@@ -133,7 +133,8 @@
       form.querySelectorAll('.bk-pill').forEach(function (l) {
         var r = l.querySelector('input'); if (r) l.classList.toggle('bk-on', r.checked);
       });
-      if (!picked) return;
+      var known = form.closest('.bk-signup-wizard').dataset.genderKnown;
+      if (!picked) { genderBox.hidden = !!known; return; }
       createdFor.value = picked.dataset.createdFor;
       createdFor.dispatchEvent(new Event('change', { bubbles: true }));
       // Son, daughter, brother, sister: the gender is already known
