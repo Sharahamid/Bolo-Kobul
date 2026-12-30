@@ -54,12 +54,20 @@
     <% end %>
     <section class="bk-prefs__card bk-prefs__card--full">
       <div class="bk-prefs__ch"><h3><i>⭐</i><%= t('bkx.match.must_title') %></h3><%= link_to "✎ #{t('preference.edit')}", edit, remote: true, class: 'bk-prefs__edit' %></div>
-      <p class="bk-prefs__note"><%= t('bkx.prefs.must_note') %></p>
-      <div class="bk-prefs__chips">
-        <% PartnerPreference::MUST_HAVE_OPTIONS.each do |item| %>
-          <span class="bk-prefs__chip<%= ' bk-prefs__chip--on' if must.include?(item) %>"><%= '✓ ' if must.include?(item) %><%= t("bkx.match.items.#{item}") %></span>
-        <% end %>
-      </div>
+      <% chosen = PartnerPreference::MUST_HAVE_OPTIONS.select { |item| must.include?(item) } %>
+      <% if chosen.any? %>
+        <p class="bk-prefs__note"><%= t('bkx.prefs.must_note') %></p>
+        <div class="bk-prefs__chips">
+          <% chosen.each do |item| %>
+            <span class="bk-prefs__chip bk-prefs__chip--on">✓ <%= t("bkx.match.items.#{item}") %></span>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="bk-prefs__empty">
+          <p><b><%= t('bkx.prefs.must_none') %></b> <%= t('bkx.prefs.must_none_text') %></p>
+          <%= link_to t('bkx.prefs.must_add'), edit, remote: true, class: 'bk-prefs__add' %>
+        </div>
+      <% end %>
     </section>
   </div>
 </div>
@@ -89,6 +97,10 @@
   .bk-prefs__note { margin: 4px 0 10px; font-size: 12.5px; color: #7A6040; }
   .bk-prefs__chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .bk-prefs__chip { border: 1px solid #E6D6B8; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; background: #fff; color: #412402; }
+  .bk-prefs__empty { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #FFFCF5; border: 1px dashed #E8CF97; border-radius: 12px; padding: 12px 14px; }
+  .bk-prefs__empty p { margin: 0; font-size: 13px; color: #7A5A2A; flex: 1 1 260px; }
+  .bk-prefs__empty b { color: #412402; }
+  .bk-prefs__add { background: #FFB627; color: #412402 !important; font-weight: 700; font-size: 12.5px; border-radius: 999px; padding: 6px 14px; text-decoration: none !important; white-space: nowrap; }
   .bk-prefs__chip--on { background: #FFF5DC; border-color: #E8A317; font-weight: 700; }
   @media (max-width: 767.98px) {
     .bk-prefs { padding: 14px 10px 18px; }

@@ -132,7 +132,10 @@ en:
       family: "Family"
       count_title: "matches for you today"
       count_text: "Based on the preferences below. Tap any line to change it."
-      must_note: "Profiles that don't meet these are shown last, with a lower match %."
+      must_note: "These come first. Profiles that miss any of them are shown further down, with a lower match %."
+      must_none: "No must-haves chosen yet."
+      must_none_text: "Every preference counts equally for now. Pick the ones you won't compromise on, and matches that meet them will come first."
+      must_add: "+ Choose must-haves"
     photos:
       main_add: "Add your main photo"
       main_sub: "Shown on your profile card"
