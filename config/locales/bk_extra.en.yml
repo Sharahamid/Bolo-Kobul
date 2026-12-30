@@ -69,6 +69,19 @@ en:
       title:
         one: "Please fix this one thing:"
         other: "Please fix these %{count} things:"
+    fstatus:
+      rich:
+        - "Family runs a large business or comes from a top professional background"
+        - "Owns high-value property and assets"
+        - "Monthly family income above ৳5 lakh"
+      upper_middle:
+        - "Senior professionals or an established family business"
+        - "Owns a home, often a car too"
+        - "Monthly family income ৳1.5 lakh to ৳5 lakh"
+      middle:
+        - "Salaried professionals or a small business"
+        - "A comfortable home, owned or rented"
+        - "Monthly family income up to ৳1.5 lakh"
     lookfor:
       title: "Find matches"
       looking_for: "I'm looking for a"

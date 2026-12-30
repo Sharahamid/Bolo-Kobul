@@ -262,8 +262,8 @@
     <div class="form-group">
       <%= f.label :family_status %>
       <%= f.select :family_status,
-                   enum_options(:marriage_profile, :family_status, (PartnerPreference::family_statuses.keys - ['does_not_matter']).sort),
-                   {include_blank: wizard ? t('bkx.ppwz.any') : t('preference.nothing_selected')}, class: "form-control sign_up-input-field #{'selectpicker' unless wizard}", title: t('preference.nothing_selected'), data: { bk_pills: wizard, bk_pill_any: wizard } %>
+                   enum_options(:marriage_profile, :family_status, MarriageProfilesHelper::FAMILY_STATUS_ORDER),
+                   {include_blank: wizard ? t('bkx.ppwz.any') : t('preference.nothing_selected')}, class: "form-control sign_up-input-field #{'selectpicker' unless wizard}", title: t('preference.nothing_selected'), data: { bk_pills: wizard, bk_pill_any: wizard, bk_pill_desc: (family_status_descriptions if wizard) } %>
       <small class="text-danger">
         <%= f.object.errors[:family_status].present? ? f.object.errors.full_messages_for(:family_status).first : '' %>
       </small>

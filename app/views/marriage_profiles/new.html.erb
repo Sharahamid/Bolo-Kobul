@@ -269,11 +269,11 @@
 
             <div class="form-group" data-bk-step="4">
               <%= f.select :family_status,
-                           enum_options(:marriage_profile, :family_status, MarriageProfile::family_statuses.filter { |k, v| k != 'does_not_matter' }.sort_by { |k, v| k }.to_h.keys),
+                           enum_options(:marriage_profile, :family_status, MarriageProfilesHelper::FAMILY_STATUS_ORDER),
                            {prompt: t('form.family_status_req')},
                            class: 'form-control sign_up-input-field',
                            required: true,
-                           data: { bk_pills: true, toggle: "tooltip", placement: "top"},
+                           data: { bk_pills: true, bk_pill_desc: family_status_descriptions, toggle: "tooltip", placement: "top"},
                            title: t('form.family_status') %>
               <small class="text-danger"> <%= f.object.errors[:family_status].present? ? f.object.errors[:family_status]&.first : '' %> </small>
             </div>

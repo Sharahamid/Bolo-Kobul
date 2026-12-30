@@ -31,6 +31,18 @@
   .bk-pill[aria-pressed="true"], .bk-pill.bk-on { border-color: #E8A317; background: #FFF5DC; font-weight: 600; }
   .bk-pill[aria-pressed="true"]::before, .bk-pill.bk-on::before { background: #E8A317 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
   .bk-pill:focus-visible { outline: 2px solid #9A6B00; outline-offset: 2px; }
+  /* Choices with a description (Family Status): full-width cards; the chosen one opens */
+  .bk-pills--cards { flex-direction: column; gap: 10px; }
+  .bk-pills--cards .bk-pill { display: block; width: 100%; padding: 0; border-radius: 14px; overflow: hidden; text-align: left; min-height: 0; }
+  .bk-pills--cards .bk-pill::before { display: none; }
+  .bk-pill-t { display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 15px; }
+  .bk-pill-t::before { content: ''; flex: 0 0 20px; height: 20px; border-radius: 50%; border: 2px solid #C9B48E; background: #fff; box-sizing: border-box; }
+  .bk-pills--cards .bk-pill[aria-pressed="true"] .bk-pill-t { background: #E8A317; color: #fff; }
+  .bk-pills--cards .bk-pill[aria-pressed="true"] .bk-pill-t::before { border: 5px solid #fff; background: #E8A317; }
+  .bk-pill-d { display: none; list-style: none; margin: 0; padding: 10px 14px 12px; font-weight: 400; font-size: 13.5px; color: #5A4524; background: #fff; }
+  .bk-pill[aria-pressed="true"] .bk-pill-d { display: block; }
+  .bk-pill-d li { display: flex; gap: 10px; align-items: flex-start; padding: 4px 0; line-height: 1.45; }
+  .bk-pill-d li span:first-child { flex: 0 0 18px; color: #A08660; text-align: center; font-weight: 700; filter: grayscale(1); opacity: .65; }
   .bk-pill-label { display: block; font-size: 14px; font-weight: 600; color: #412402; margin: 10px 0 2px; text-align: left; }
   .bk-pill-err { display: block; color: #B42318; font-size: 12.5px; margin-top: 4px; text-align: left; }
   .bk-pill-src { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none; }
@@ -63,13 +75,32 @@
         lab.textContent = labelText;
         select.parentNode.insertBefore(lab, select);
       }
+      // data-bk-pill-desc: {"value": ["line", "line", "line"]} shown under the chosen card
+      var desc = null; try { desc = JSON.parse(select.dataset.bkPillDesc || 'null'); } catch (e) {}
+      if (desc) box.classList.add('bk-pills--cards');
+      var icons = ['\uD83D\uDCBC', '\uD83C\uDFE0', '\u09F3']; // briefcase, house, Taka sign
       Array.prototype.forEach.call(select.options, function (opt) {
         if (!opt.value && !any) return;
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'bk-pill';
         b.dataset.value = opt.value;
-        b.textContent = opt.textContent.trim();
+        if (desc) {
+          var t = document.createElement('span'); t.className = 'bk-pill-t'; t.textContent = opt.textContent.trim(); b.appendChild(t);
+          var lines = desc[opt.value] || [];
+          if (lines.length) {
+            var ul = document.createElement('ul'); ul.className = 'bk-pill-d';
+            lines.forEach(function (line, i) {
+              var li = document.createElement('li');
+              var ic = document.createElement('span'); ic.textContent = icons[i] || '\u2022';
+              var tx = document.createElement('span'); tx.textContent = line;
+              li.appendChild(ic); li.appendChild(tx); ul.appendChild(li);
+            });
+            b.appendChild(ul);
+          }
+        } else {
+          b.textContent = opt.textContent.trim();
+        }
         b.addEventListener('click', function () {
           select.value = opt.value;
           select.dispatchEvent(new Event('change', { bubbles: true }));
@@ -82,7 +113,8 @@
       function sync() {
         box.querySelectorAll('.bk-pill').forEach(function (b) {
           var opt = select.querySelector('option[value="' + b.dataset.value + '"]');
-          if (opt) b.textContent = opt.textContent.trim(); // labels that change (Widow / Widower)
+          var target = b.querySelector('.bk-pill-t') || b;
+          if (opt) target.textContent = opt.textContent.trim(); // labels that change (Widow / Widower)
           b.setAttribute('aria-pressed', b.dataset.value === select.value ? 'true' : 'false');
         });
         var err = box.parentNode.querySelector('.bk-pill-err');
