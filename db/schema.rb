@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_20_040000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -489,6 +489,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_20_040000) do
     t.integer "family_values"
     t.integer "family_type"
     t.integer "family_status"
+    t.boolean "lives_with_family"
     t.integer "blood_group"
     t.integer "relation"
     t.integer "profile_completeness", default: 0

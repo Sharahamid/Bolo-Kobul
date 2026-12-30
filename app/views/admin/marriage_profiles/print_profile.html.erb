@@ -170,6 +170,9 @@
         <% if @profile.family_status.present? %>
           <div class="field"><div class="field-label">Family Status</div><div class="field-value"><%= @profile.family_status.titleize %></div></div>
         <% end %>
+        <% unless @profile.lives_with_family.nil? %>
+          <div class="field"><div class="field-label">Lives with Family</div><div class="field-value"><%= @profile.lives_with_family ? 'Yes' : 'No' %></div></div>
+        <% end %>
         <% if @profile.family_type.present? %>
           <div class="field"><div class="field-label">Family Type</div><div class="field-value"><%= @profile.family_type.titleize %></div></div>
         <% end %>

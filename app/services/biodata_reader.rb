@@ -402,6 +402,7 @@ class BiodataReader
 
   def map_family_status(value)
     v = compact_bn(value).downcase
+    return 'emerging' if v.match?(/lower\s*middle|নিম্ন\s*মধ্যবিত্ত|emerging|উদীয়মান/)
     return 'upper_middle_class' if v.match?(/upper\s*middle|উচ্চ\s*মধ্যবিত্ত/)
     return 'middle_Class' if v.match?(/middle|মধ্যবিত্ত/)
     return 'rich/affluent' if v.match?(/rich|affluent|wealthy|upper\s*class|উচ্চবিত্ত|ধনী/)

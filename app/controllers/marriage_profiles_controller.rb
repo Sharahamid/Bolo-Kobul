@@ -455,7 +455,7 @@ class MarriageProfilesController < ApplicationController
     params.require(:marriage_profile).permit(:name, :identification_document, :identification_document_cache, :biodata_document_cache, :nid_or_passport, :gender,
                                              :date_of_birth, :religion, :hometown, :present_location, :present_address,
                                              :height_ft, :height_inch, :highest_education_level, :family_type, :blood_group,
-                                             :photo_1, :photo_2, :photo_3, :family_values, :marital_status, :family_status,
+                                             :photo_1, :photo_2, :photo_3, :family_values, :marital_status, :family_status, :lives_with_family,
                                              :profile_image, :about_my_self, :special_circumstances, :description, :other_religion, :other_education, :other_gender, :hometown_country, :hometown_city, :present_location_country, :present_location_city,
                                              cultural_value_attributes: [:id, :willing_to_relocate])
   end

@@ -76,8 +76,8 @@ module MarriageProfilesHelper
   end
 
   # Family status, richest first (as families expect), with a short description of each
-  FAMILY_STATUS_ORDER = %w[rich/affluent upper_middle_class middle_Class].freeze
-  FAMILY_STATUS_DESC_KEY = { 'rich/affluent' => 'rich', 'upper_middle_class' => 'upper_middle', 'middle_Class' => 'middle' }.freeze
+  FAMILY_STATUS_ORDER = %w[rich/affluent upper_middle_class middle_Class emerging].freeze
+  FAMILY_STATUS_DESC_KEY = { 'rich/affluent' => 'rich', 'upper_middle_class' => 'upper_middle', 'middle_Class' => 'middle', 'emerging' => 'emerging' }.freeze
 
   def family_status_descriptions
     FAMILY_STATUS_DESC_KEY.to_h { |value, key| [value, Array(t("bkx.fstatus.#{key}"))] }.to_json

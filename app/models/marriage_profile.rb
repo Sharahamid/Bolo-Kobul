@@ -62,7 +62,7 @@ class MarriageProfile < ApplicationRecord
   SELECTABLE_MARITAL_STATUSES = %w[divorced unmarried widow_or_widower].freeze
   enum :family_type, %i[joint_family nuclear_family does_not_matter]
   enum :family_values, %i[orthodox traditional moderate liberal does_not_matter], prefix: :mfv
-  enum :family_status, %i[middle_Class upper_middle_class rich/affluent does_not_matter], prefix: :mfs
+  enum :family_status, %i[middle_Class upper_middle_class rich/affluent does_not_matter emerging], prefix: :mfs
   enum :blood_group, %i[A+ A- B+ B- O+ O- AB+ AB-]
   enum :height_ft, %i[0 1 2 3 4 5 6 7 8]
   enum :height_inch, %i[0 1 2 3 4 5 6 7 8 9 10 11], prefix: :inch

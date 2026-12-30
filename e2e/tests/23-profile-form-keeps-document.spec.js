@@ -25,7 +25,7 @@ test('the ID document is kept when the profile form comes back with an error', a
   await pick('height_ft', '5');
   await pick('height_inch', '4');
   await pick('highest_education_level', 'graduate');
-  for (const name of ['family_type', 'family_status', 'family_values', 'blood_group']) {
+  for (const name of ['family_type', 'family_status', 'family_values', 'lives_with_family', 'blood_group']) {
     await form.locator(`select[name="marriage_profile[${name}]"]`).selectOption({ index: 1 });
   }
   await Promise.all([page.waitForNavigation(), form.locator('button[type="submit"]').click()]);
@@ -80,7 +80,7 @@ async function fillBasics(page, nid) {
   await pick('height_ft', '5');
   await pick('height_inch', '4');
   await pick('highest_education_level', 'graduate');
-  for (const name of ['family_type', 'family_status', 'family_values', 'blood_group']) {
+  for (const name of ['family_type', 'family_status', 'family_values', 'lives_with_family', 'blood_group']) {
     await form.locator(`select[name="marriage_profile[${name}]"]`).selectOption({ index: 1 });
   }
   await Promise.all([page.waitForNavigation(), form.locator('button[type="submit"]').click()]);

@@ -289,6 +289,17 @@
             </div>
 
             <div class="form-group" data-bk-step="4">
+              <%= f.select :lives_with_family,
+                           [[t('bkx.family_live.yes_label'), true], [t('bkx.family_live.no_label'), false]],
+                           {prompt: t('bkx.family_live.prompt')},
+                           class: 'form-control sign_up-input-field',
+                           required: true,
+                           data: { bk_pills: true },
+                           title: t('bkx.family_live.label') %>
+              <small class="text-danger"> <%= f.object.errors[:lives_with_family].first %> </small>
+            </div>
+
+            <div class="form-group" data-bk-step="4">
               <%= f.select :blood_group,
                            MarriageProfile::blood_groups.sort_by { |k, v| k }.to_h.map { |k, v| [k, k] },
                            {prompt: profile_t('blood_group_req', @marriage_profile)},

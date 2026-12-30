@@ -37,7 +37,7 @@ class PartnerPreference < ApplicationRecord
   enum :family_type, %i[joint_family nuclear_family does_not_matter]
   enum :physical_status, %i[normal physically_challenged does_not_matter], prefix: :ps
   enum :family_values, %i[orthodox traditional moderate liberal does_not_matter], prefix: :fv
-  enum :family_status, %i[middle_Class upper_middle_class rich/affluent does_not_matter], prefix: :fs
+  enum :family_status, %i[middle_Class upper_middle_class rich/affluent does_not_matter emerging], prefix: :fs
   enum :highest_education_level, %i[doctorate graduate post_graduate undergraduate intermediate school non_traditional_education diploma], prefix: :pe
 
   serialize :hometown, type: Array, coder: YAML

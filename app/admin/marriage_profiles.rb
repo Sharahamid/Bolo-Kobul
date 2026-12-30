@@ -79,6 +79,7 @@ ActiveAdmin.register MarriageProfile do
       row :description
       row "Email" do |m| m.user.email end
       row :family_status
+      row :lives_with_family
       row :family_type
       row :family_values
       row :gender

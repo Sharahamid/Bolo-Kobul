@@ -145,7 +145,7 @@
         </div>
           <div class="flex-fill pl-1">
             <%= f.select :family_status,
-                         enum_options(:marriage_profile, :family_status, MarriageProfile::family_statuses.filter { |k, v| k != 'does_not_matter'}.sort_by { |k, v| k }.to_h.keys),
+                         enum_options(:marriage_profile, :family_status, MarriageProfilesHelper::FAMILY_STATUS_ORDER),
                          {prompt: t('form.family_status')},
                          class: 'form-control sign_up-input-field',
                          data: {toggle: "tooltip",
@@ -153,6 +153,12 @@
                          title: t('form.family_status') %>
             <small class="text-danger"> <%= f.object.errors[:family_status].present? ? f.object.errors.full_messages_for(:family_status).first : '' %> </small>
           </div>
+        </div>
+        <div class="form-group mt-2">
+          <%= f.select :lives_with_family,
+                       [[t('bkx.family_live.yes_label'), true], [t('bkx.family_live.no_label'), false]],
+                       {include_blank: t('bkx.family_live.prompt').delete('*')},
+                       class: 'form-control sign_up-input-field', title: t('bkx.family_live.label') %>
         </div>
       </div>
 

@@ -73,15 +73,24 @@ en:
       rich:
         - "Family runs a large business or comes from a top professional background"
         - "Owns high-value property and assets"
-        - "Monthly family income above ৳5 lakh"
+        - "Monthly family income above ৳8 lakh"
       upper_middle:
         - "Senior professionals or an established family business"
         - "Owns a home, often a car too"
-        - "Monthly family income ৳1.5 lakh to ৳5 lakh"
+        - "Monthly family income ৳2.5 lakh to ৳8 lakh"
       middle:
         - "Salaried professionals or a small business"
         - "A comfortable home, owned or rented"
-        - "Monthly family income up to ৳1.5 lakh"
+        - "Monthly family income ৳60,000 to ৳2.5 lakh"
+      emerging:
+        - "A steady job or a small trade, building up step by step"
+        - "A modest home, often rented"
+        - "Monthly family income up to ৳60,000"
+    family_live:
+      label: "Lives with family"
+      prompt: "Lives with family?*"
+      yes_label: "Yes"
+      no_label: "No"
     lookfor:
       title: "Find matches"
       looking_for: "I'm looking for a"

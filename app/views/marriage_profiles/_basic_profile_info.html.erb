@@ -141,6 +141,13 @@
                 <td><%= marriage_profile.family_values? ? enum_label(:marriage_profile, :family_values, marriage_profile.family_values) : '' %> </td>
               </tr>
             <% end %>
+            <% unless marriage_profile.lives_with_family.nil? %>
+              <tr>
+                <td> <%= t('bkx.family_live.label') %></td>
+                <td>:</td>
+                <td><%= marriage_profile.lives_with_family ? t('bkx.family_live.yes_label') : t('bkx.family_live.no_label') %></td>
+              </tr>
+            <% end %>
 
             </tbody>
           </table>
