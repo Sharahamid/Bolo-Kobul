@@ -20,7 +20,6 @@ test.describe('Profile form wording', () => {
     await allQuestions(page);
     const gender = page.locator('select[name="marriage_profile[gender]"]');
     const widowed = page.locator('select[name="marriage_profile[marital_status]"] option[value="widow_or_widower"]');
-    await expect(widowed).toHaveText('Widow or widower');
     await gender.selectOption('female');
     await expect(widowed).toHaveText('Widow');
     await gender.selectOption('male');

@@ -1,12 +1,13 @@
 const { test, expect } = require('@playwright/test');
-const { FAKE_SERVICES, trackPageErrors, registerNewMember, latestCode, submitCode } = require('../support/helpers');
+const { FAKE_SERVICES, trackPageErrors, registerNewMember, latestCode, submitCode, allQuestions } = require('../support/helpers');
 
 test.describe('Public pages', () => {
-  test('home page loads with sign-up and login forms and no JavaScript errors', async ({ page }) => {
+  test('home page loads with the match search, a way to register, the login form, and no JavaScript errors', async ({ page }) => {
     const errors = trackPageErrors(page);
     await page.goto('/');
     await expect(page).toHaveTitle(/Bolo Kobul/);
-    await expect(page.locator('form#new_user input[name="user[name]"]').first()).toBeVisible();
+    await expect(page.locator('.bk-hero-panel .bk-lookfor')).toBeVisible();
+    await expect(page.locator('.bk-hero-panel a[href*="/users/sign_up"]')).toBeVisible();
     await expect(page.locator('form[action="/users/sign_in"] input[name="user[login]"]')).toHaveCount(1);
     expect(errors).toEqual([]);
   });
@@ -43,9 +44,9 @@ test.describe('Public pages', () => {
   });
 
   test('registration rejects a weak password', async ({ page }) => {
-    await page.goto('/');
-    const form = page.locator('form#new_user').first();
-    const password = form.locator('input[name="user[password]"]');
+    await page.goto('/users/sign_up?locale=en');
+    await allQuestions(page);
+    const password = page.locator('.bk-signup-wizard input[name="user[password]"]');
     await password.fill('short');
     expect(await password.evaluate((input) => input.checkValidity())).toBe(false);
     await password.fill('Dhaka@2024');
@@ -63,6 +64,7 @@ test('the home page headline shows, on a computer and on a phone', async ({ page
   const p = await phone.newPage();
   await p.goto('/');
   await expect(p.locator('.mobile-registration h1')).toHaveText('Every great marriage starts with a Kobul');
+  await expect(p.locator('.mobile-registration .bk-lookfor')).toBeVisible();
   const shot2 = await p.screenshot({ type: 'jpeg', quality: 55 });
   console.log(`PREVIEW-PHONE ${shot2.toString('base64')} END-PREVIEW`);
   await p.goto('/?locale=bn');

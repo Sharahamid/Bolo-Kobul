@@ -40,20 +40,41 @@ async function smsLog(request) {
 
 // Fills in the sign-up form on the home page and returns the new member's details.
 // Ends on the "enter your verification code" page.
+// Who the profile is for -> the button to tap on the step-by-step registration page
+const FOR_BUTTON = { self: 'Myself', parents: 'My daughter', sibling: 'My sister', relative: 'A relative', friend: 'A friend', colleague: 'A colleague' };
+
+// Fills in the step-by-step registration page and sends it (country: a name to pick in the
+// country list first; Bangladesh is chosen to start with)
+async function wizardSignUp(page, { name, email, phone, password = 'Dhaka@2024', createdFor = 'self', country, send = true }) {
+  await page.goto('/users/sign_up?locale=en');
+  const form = page.locator('.bk-signup-wizard form');
+  await form.locator('label.bk-pill', { hasText: FOR_BUTTON[createdFor] || 'Myself' }).click();
+  if (await page.locator('#bk-wz-gender').isVisible()) await form.locator('label.bk-pill', { hasText: /^\s*Male\s*$/ }).click();
+  await form.locator('.bk-wz-next').click();
+  await form.locator('#bk-wz-religion').selectOption('islam');
+  await form.locator('#bk-wz-location').selectOption('Dhaka');
+  await form.locator('.bk-wz-next').click();
+  await form.locator('input[name="user[name]"]').fill(name);
+  await form.locator('input[name="user[email]"]').fill(email);
+  if (country) {
+    await form.locator('.iti__selected-country').click();
+    await page.keyboard.type(country);
+    await expect(page.locator('.iti__highlight')).toContainText(country); // the search filters after a moment
+    await page.keyboard.press('Enter');
+    await expect(form.locator('.iti__selected-dial-code')).not.toHaveText('+880');
+  }
+  await form.locator('input[name="user[phone_number]"]').fill(phone);
+  await form.locator('input[name="user[password]"]').fill(password);
+  for (const box of await form.locator('input[type="checkbox"][required]').all()) await box.check();
+  if (send) await Promise.all([page.waitForNavigation(), form.locator('input[type="submit"]').click()]);
+  return form;
+}
+
 async function registerNewMember(page, { name = 'Test Member', createdFor = 'self' } = {}) {
   const unique = `${Date.now()}`.slice(-7);
   const member = { name, unique, email: `new${unique}@example.com`, phone: `+880171${unique}`, password: 'Dhaka@2024' };
-  await page.goto('/');
-  const form = page.locator('form#new_user').first();
-  await form.locator('input[name="user[name]"]').fill(member.name);
-  await form.locator('input[name="user[email]"]').fill(member.email);
   // Bangladesh (+880) is already chosen in the country list, so the number is typed the local way
-  await form.locator('input[name="user[phone_number]"]').fill(`0171${unique}`);
-  await form.locator('input[name="user[password]"]').fill(member.password);
-  await form.locator('input[name="user[password_confirmation]"]').fill(member.password);
-  await form.locator('select[name="user[created_for]"]').selectOption(createdFor);
-  for (const box of await form.locator('input[type="checkbox"][required]').all()) await box.check();
-  await Promise.all([page.waitForNavigation(), form.locator('input[type="submit"]').click()]);
+  await wizardSignUp(page, { name, email: member.email, phone: `0171${unique}`, password: member.password, createdFor });
   await expect(page).toHaveURL(/show_verify/);
   member.verifyUrl = page.url();
   return member;
@@ -77,4 +98,4 @@ async function allQuestions(page) {
   if (await link.count()) await link.click();
 }
 
-module.exports = { FAKE_SERVICES, seed, login, csrfToken, trackPageErrors, smsLog, registerNewMember, latestCode, submitCode, allQuestions };
+module.exports = { FAKE_SERVICES, seed, login, csrfToken, trackPageErrors, smsLog, wizardSignUp, registerNewMember, latestCode, submitCode, allQuestions };

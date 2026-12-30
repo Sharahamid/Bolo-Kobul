@@ -1,5 +1,6 @@
-<%# Desktop home banner: photo on the left, registration in its own panel on the right,
-    so the box never covers the couple in the photo. Signed-in visitors see the photo full width. %>
+<%# Desktop home banner: photo on the left; the headline and the "I'm looking for…" search in
+    their own panel on the right, so nothing covers the couple in the photo. Registration is
+    step by step on the registration page. Signed-in visitors see the photo full width. %>
 <div class="desktop-sign_up_form">
   <div class="<%= 'bk-hero-split' unless user_signed_in? %>">
     <div class="bk-hero-photo">
@@ -18,22 +19,25 @@
           <h1 class="bk-hero-title"><%= t('bkx.hero_title') %></h1>
           <p class="bk-hero-tagline"><%= t('bkx.hero_sub') %></p>
         </div>
-        <%= render 'shared/bolokobul_sign_up_form' %>
+        <%= render 'home/landing/looking_for', id_prefix: 'd' %>
+        <p class="bk-hero-join">
+          <%= t('bkx.lookfor.or') %>
+          <%= link_to t('bkx.lookfor.register'), new_user_registration_path %>
+        </p>
       </div>
     <% end %>
   </div>
 </div>
 <script>
-  // The photo is as tall as the registration panel (headline, box, and 32px above and below), so it
-  // grows with the box (error messages, extra sign-in buttons).
+  // The photo is as tall as the right-hand panel's content (plus 32px above and below)
   (function () {
     function fit() {
       var hero = document.querySelector('.desktop-sign_up_form');
-      var form = hero && hero.querySelector('.sign-up-form');
-      if (!form || !form.offsetParent) return;
-      var head = hero.querySelector('.bk-hero-head');
-      var needed = form.offsetHeight + (head ? head.offsetHeight + 20 : 0) + 64;
-      hero.querySelectorAll('.bk-slider img').forEach(function (img) { img.style.minHeight = needed + 'px'; });
+      var panel = hero && hero.querySelector('.bk-hero-panel');
+      if (!panel || !panel.offsetParent) return;
+      var needed = 64;
+      Array.prototype.forEach.call(panel.children, function (c) { needed += c.offsetHeight + 16; });
+      hero.querySelectorAll('.bk-slider img').forEach(function (img) { img.style.minHeight = Math.max(needed, 520) + 'px'; });
     }
     window.addEventListener('load', fit);
     window.addEventListener('resize', fit);

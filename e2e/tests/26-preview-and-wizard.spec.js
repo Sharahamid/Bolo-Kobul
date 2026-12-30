@@ -10,11 +10,11 @@ async function snap(page, label) {
 // registration -> the profile form already knows the gender, religion and place
 test('a visitor previews matches, registers step by step, and the profile form is pre-filled', async ({ page, request }) => {
   await page.goto('/?locale=en');
-  const bar = page.locator('.bk-lookfor');
+  const bar = page.locator('.bk-hero-panel .bk-lookfor');
   await expect(bar).toBeVisible();
-  await bar.locator('#lf-for').selectOption('bride');
-  await bar.locator('#lf-from').selectOption('18');
-  await bar.locator('#lf-to').selectOption('60');
+  await bar.locator('#d-for').selectOption('bride');
+  await bar.locator('#d-from').selectOption('18');
+  await bar.locator('#d-to').selectOption('60');
   await Promise.all([page.waitForNavigation(), bar.locator('button[type="submit"]').click()]);
   await expect(page).toHaveURL(/matches-preview/);
   await expect(page.locator('.bk-preview h1')).toHaveText('Matches for you');

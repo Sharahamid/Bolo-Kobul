@@ -116,9 +116,9 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   protected
 
-  # The step-by-step registration page comes back to itself; the home page form to the home page
+  # Registration is step by step on its own page; a problem brings the member back there
   def signup_page
-    params[:wizard].present? ? 'users/registrations/new' : 'home/landing'
+    'users/registrations/new'
   end
 
   # Gender, religion and where they live, chosen on the step-by-step page, fill in the

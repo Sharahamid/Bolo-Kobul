@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
-const { seed, login, smsLog, registerNewMember, latestCode, submitCode } = require('../support/helpers');
+const { seed, login, smsLog, registerNewMember, latestCode, submitCode, wizardSignUp } = require('../support/helpers');
 
 test.describe('Phone numbers in any format', () => {
   test('a number is saved once, texted in local form, and works for log-in however it is typed', async ({ page, request, browser }) => {
@@ -14,15 +14,7 @@ test.describe('Phone numbers in any format', () => {
     // The same number typed the local way cannot open a second account
     const other = await browser.newContext();
     const otherPage = await other.newPage();
-    await otherPage.goto('/');
-    const form = otherPage.locator('form#new_user').first();
-    await form.locator('input[name="user[name]"]').fill('Duplicate Phone');
-    await form.locator('input[name="user[email]"]').fill(`dup${member.unique}@example.com`);
-    await form.locator('input[name="user[phone_number]"]').fill(`0171 ${member.unique}`);
-    await form.locator('input[name="user[password]"]').fill('Dhaka@2024');
-    await form.locator('input[name="user[password_confirmation]"]').fill('Dhaka@2024');
-    await form.locator('select[name="user[created_for]"]').selectOption('self');
-    for (const box of await form.locator('input[type="checkbox"][required]').all()) await box.check();
+    const form = await wizardSignUp(otherPage, { name: 'Duplicate Phone', email: `dup${member.unique}@example.com`, phone: `0171 ${member.unique}`, send: false });
     await form.locator('input[type="submit"]').click();
     await expect(otherPage.locator('body')).toContainText(/already been taken/i);
     await expect(otherPage).not.toHaveURL(/show_verify/);
