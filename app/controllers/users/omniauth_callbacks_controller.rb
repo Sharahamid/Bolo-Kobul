@@ -42,6 +42,11 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     elsif email
       session[:social_signup] = { 'provider' => auth.provider, 'uid' => auth.uid.to_s, 'name' => auth.info&.name.to_s.first(50),
                                   'email' => email, 'at' => Time.current.to_i }
+      # Answers from the registration steps, sent along with the Google/Facebook button
+      extra = request.env['omniauth.params'] || {}
+      session[:social_signup]['created_for'] = extra['created_for'] if User.created_fors.key?(extra['created_for'].to_s)
+      kept = SignupAnswers.clean(extra)
+      session[:signup_prefill] = kept if kept.any?
       redirect_to new_social_signup_path
     else
       flash[:warning] = "Your #{kind} account didn't share a verified email address. Please register with the form instead."

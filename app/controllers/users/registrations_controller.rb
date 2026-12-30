@@ -55,7 +55,6 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
     remove_abandoned_sign_ups
     build_resource(sign_up_params)
-    resource.consent_required = true # "I have the candidate's permission…" when for someone else
 
     if resource.save
       session[:ga_event] = 'sign_up' # reported to Google Analytics on the next page
@@ -124,15 +123,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # Gender, religion and where they live, chosen on the step-by-step page, fill in the
   # profile form after the code check
   def keep_signup_answers
-    pre = params[:signup_prefill]
-    return unless pre.respond_to?(:permit)
-
-    pre = pre.permit(:gender, :religion, :present_location).to_h
-    kept = {}
-    kept['gender'] = pre['gender'] if MarriageProfile.genders.key?(pre['gender'].to_s)
-    kept['religion'] = pre['religion'] if MarriageProfile.religions.key?(pre['religion'].to_s)
-    location = pre['present_location'].to_s
-    kept['present_location'] = location if location == 'Outside Bangladesh' || District.exists?(name: location)
+    kept = SignupAnswers.clean(params[:signup_prefill])
     session[:signup_prefill] = kept if kept.any?
   end
 

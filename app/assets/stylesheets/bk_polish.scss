@@ -1038,3 +1038,14 @@ body.bk-menu-open .sidebar {
 .bk-preview__cta p { font-size: 14px; color: #F3E3C3; margin: 0 0 16px; }
 .bk-preview__btn { display: inline-block; padding: 13px 30px; border-radius: 24px; background: #FFB627; color: #412402 !important; font-weight: 700; font-size: 15px; text-decoration: none !important; }
 .bk-preview__cta .bk-preview__note { font-size: 12px; color: #D9C29A; margin: 14px 0 0; }
+
+/* Phone home banner: photo on top on its own, headline + search below (no overlap) */
+.bk-mhero { background: linear-gradient(180deg, #FFF8EC 0%, #FDEBC8 100%); }
+.bk-mhero__photo { display: block; position: relative; }
+.bk-mhero__photo img { display: block; width: 100%; height: 44vh; min-height: 260px; max-height: 420px; object-fit: cover; object-position: center 35%; }
+.bk-mhero__body { position: relative; margin-top: -28px; padding: 26px 16px 28px; border-radius: 24px 24px 0 0; background: inherit; text-align: center; }
+.bk-mhero .bk-hero-promise { color: #412402 !important; text-shadow: none !important; font-size: 24px; line-height: 1.25; margin: 0 0 6px; }
+.bk-mhero .bk-hero-sub { color: #7A5A2A !important; text-shadow: none !important; font-size: 13px; margin: 0 0 16px; }
+.bk-mhero .bk-lookfor { text-align: left; box-shadow: 0 6px 22px rgba(65,36,2,.10); }
+.bk-mhero .bk-hero-join { color: #5B3A10 !important; margin: 14px 0 0; }
+.bk-mhero .bk-hero-join a { color: #A8700A !important; }

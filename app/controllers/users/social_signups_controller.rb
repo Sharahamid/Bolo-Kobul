@@ -6,12 +6,11 @@ class Users::SocialSignupsController < ApplicationController
   before_action :load_social_data
 
   def new
-    @user = User.new(name: @data['name'], email: @data['email'])
+    @user = User.new(name: @data['name'], email: @data['email'], created_for: @data['created_for'])
   end
 
   def create
-    @user = User.new(params.require(:user).permit(:name, :phone_number, :created_for, :candidate_consent))
-    @user.consent_required = true
+    @user = User.new(params.require(:user).permit(:name, :phone_number, :created_for))
     @user.email = @data['email']
     @user.provider = @data['provider']
     @user.uid = @data['uid']

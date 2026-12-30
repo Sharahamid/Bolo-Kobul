@@ -12,7 +12,7 @@ test('a visitor previews matches, registers step by step, and the profile form i
   await page.goto('/?locale=en');
   const bar = page.locator('.bk-hero-panel .bk-lookfor');
   await expect(bar).toBeVisible();
-  await bar.locator('#d-for').selectOption('bride');
+  await bar.locator('#d-for').selectOption('groom');
   await bar.locator('#d-from').selectOption('18');
   await bar.locator('#d-to').selectOption('60');
   await Promise.all([page.waitForNavigation(), bar.locator('button[type="submit"]').click()]);
@@ -35,6 +35,14 @@ test('a visitor previews matches, registers step by step, and the profile form i
   await expect(wz.locator('.bk-wz-n')).toHaveText('Step 1 of 3');
 
   await snap(page, 'WIZ1');
+  // Looking for a groom: the candidate is a woman, so "My son" / "My brother" aren't offered
+  await expect(wz.locator('label.bk-pill', { hasText: 'My son' })).toHaveCount(0);
+  await expect(wz.locator('label.bk-pill', { hasText: 'My brother' })).toHaveCount(0);
+  // ...and gender isn't asked again, even for "Myself"
+  await wz.locator('label.bk-pill', { hasText: 'Myself' }).click();
+  await expect(page.locator('#bk-wz-gender')).toBeHidden();
+  // Google sign-up is on the account step, not the first step
+  await expect(wz.locator('[data-bk-step="1"] .bk-social-btn')).toHaveCount(0);
   // Continue without choosing shows a message and stays on step 1
   await wz.locator('.bk-wz-next').click();
   await expect(wz.locator('.bk-pill-err').first()).toBeVisible();
@@ -50,6 +58,8 @@ test('a visitor previews matches, registers step by step, and the profile form i
   await wz.locator('.bk-wz-next').click();
   await expect(wz.locator('.bk-wz-n')).toHaveText('Step 3 of 3');
   await expect(wz.locator('[data-bk-name-other]').first()).toBeVisible();
+  // No "candidate's permission" tick box any more
+  await expect(wz.locator('input[name="user[candidate_consent]"]')).toHaveCount(0);
   await snap(page, 'WIZ3');
 
   const unique = `${Date.now()}`.slice(-7);

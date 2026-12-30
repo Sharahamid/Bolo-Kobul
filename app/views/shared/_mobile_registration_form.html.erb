@@ -1,25 +1,21 @@
-<%# Phones: the home banner photo with the headline and the "I'm looking for…" search on top.
-    Registration itself is step by step on the registration page. %>
+<%# Phones: the banner photo on its own at the top (nothing covers it), then the headline and
+    the "I'm looking for…" search underneath. Registration itself is step by step. %>
 <div class="mobile-registration">
-  <div class="mobile-sign-up-form">
-    <%# The photo behind, marked "load first" (it is the biggest thing on a phone screen).
-        Computers, which do not show this part, get an empty dot. %>
-    <picture class="bk-hero-bg">
+  <div class="bk-mhero">
+    <%# Marked "load first" (the biggest thing on a phone screen). Computers, which do not
+        show this part, get an empty dot. %>
+    <picture class="bk-mhero__photo">
       <source media="(min-width: 701px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
       <img src="<%= asset_path('header-image_mobile.webp') %>" alt="" fetchpriority="high" decoding="async" width="418" height="680">
     </picture>
-    <div class="overlay">
-      <div class="container text-center">
-        <div class="mobile-reg-form">
-          <h1 class="bk-hero-promise"><%= t('bkx.hero_title') %></h1>
-          <p class="bk-hero-sub"><%= t('bkx.hero_sub') %></p>
-          <%= render 'home/landing/looking_for', id_prefix: 'm' %>
-          <p class="bk-hero-join">
-            <%= t('bkx.lookfor.or') %>
-            <%= link_to t('bkx.lookfor.register'), new_user_registration_path %>
-          </p>
-        </div>
-      </div>
+    <div class="bk-mhero__body">
+      <h1 class="bk-hero-promise"><%= t('bkx.hero_title') %></h1>
+      <p class="bk-hero-sub"><%= t('bkx.hero_sub') %></p>
+      <%= render 'home/landing/looking_for', id_prefix: 'm' %>
+      <p class="bk-hero-join">
+        <%= t('bkx.lookfor.or') %>
+        <%= link_to t('bkx.lookfor.register'), new_user_registration_path %>
+      </p>
     </div>
   </div>
 </div>
