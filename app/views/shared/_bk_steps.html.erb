@@ -16,6 +16,12 @@
   .bk-wz-nav button { flex: 1; height: 46px; border-radius: 23px; font-size: 15px; font-weight: 600; border: 1px solid #E7C98A; background: #fff; color: #5A3A0A; }
   .bk-wz-nav .bk-wz-next { background: #FFB627; border-color: #FFB627; color: #412402; }
   .bk-wz-nav .bk-wz-back[hidden] + .bk-wz-next { flex: 1 1 100%; }
+  /* Last step: Back and the final button side by side, the same shape */
+  .bk-wz-nav [data-bk-submit] { flex: 1.6 1 0; margin: 0 !important; padding: 0 !important; }
+  .bk-wz-nav [data-bk-submit] input[type="submit"], .bk-wz-nav [data-bk-submit] button[type="submit"] {
+    width: 100% !important; height: 46px !important; margin: 0 !important; padding: 0 12px !important; border-radius: 23px !important;
+    background: #FFB627 !important; border: 1px solid #FFB627 !important; color: #412402 !important;
+    font-size: 15px !important; font-weight: 700 !important; box-shadow: none !important; line-height: 1 !important; }
   [data-bk-wizard].bk-wz-on [data-bk-step]:not(.bk-wz-show) { display: none !important; }
   [data-bk-wizard].bk-wz-on [data-bk-submit]:not(.bk-wz-show) { display: none !important; }
   .bk-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 2px; }
@@ -129,12 +135,20 @@
       nav.querySelector('.bk-wz-back').textContent = L.back;
       nav.querySelector('.bk-wz-next').textContent = L.next;
       if (submit) submit.parentNode.insertBefore(nav, submit); else wz.appendChild(nav);
+      // Where the final button normally sits (it moves into the Back row on the last step)
+      var spot = document.createComment('bk-submit');
+      if (submit) submit.parentNode.insertBefore(spot, submit);
+      function placeSubmit(inNav) {
+        if (!submit) return;
+        if (inNav) nav.appendChild(submit); else spot.parentNode.insertBefore(submit, spot);
+      }
 
       function show(n, scroll) {
         current = Math.min(Math.max(n, 1), total);
         wz.classList.add('bk-wz-on');
         parts.forEach(function (el) { el.classList.toggle('bk-wz-show', +el.dataset.bkStep === current); });
         if (submit) submit.classList.toggle('bk-wz-show', current === total);
+        placeSubmit(current === total);
         top.querySelector('.bk-wz-n').textContent = L.step.replace('%{n}', current).replace('%{total}', total);
         top.querySelector('.bk-wz-bar span').style.width = Math.round(current / total * 100) + '%';
         top.querySelector('.bk-wz-title').textContent = titles[current - 1] || '';
@@ -145,6 +159,7 @@
         nav.querySelector('.bk-wz-next').hidden = current === total;
         nav.hidden = current === total && current === 1;
         if (current === total) nav.querySelector('.bk-wz-next').hidden = true;
+        if (current === total && current > 1) nav.hidden = false;
         if (scroll) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
         wz.dispatchEvent(new CustomEvent('bk:step', { detail: { step: current } }));
       }
@@ -193,6 +208,7 @@
       // All questions on one page (also what screen readers and older browsers fall back to)
       wz.bkShowAll = function () {
         wz.classList.remove('bk-wz-on');
+        placeSubmit(false);
         top.remove(); nav.remove();
         wz.querySelectorAll('select[data-bk-pills]').forEach(unpill);
       };
