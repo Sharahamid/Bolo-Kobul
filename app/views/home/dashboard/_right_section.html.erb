@@ -29,6 +29,17 @@
 
     <% pct = me.profile_completeness.to_i %>
 
+    <%# Shown above Today's matches until the profile can send Kobuls %>
+    <% unless me.ready_for_kobul? %>
+      <div class="bk-kobul-unlock">
+        <div class="bk-kobul-unlock-text">
+          <strong><%= profile_t('dashboard.unlock_title', me, percent: local_digits(pct)) %></strong>
+          <span><%= t('dashboard.unlock_text', min: local_digits(MarriageProfile::KOBUL_MIN_COMPLETENESS)) %></span>
+        </div>
+        <div class="bk-kobul-unlock-bar"><div style="width:<%= [pct, 100].min %>%;"></div></div>
+        <%= link_to t('dashboard.complete_profile'), profile_info_marriage_profile_path(me), class: 'bk-kobul-unlock-btn' %>
+      </div>
+    <% end %>
     <section id="bk-recommendations" class="bk-dash-matches" style="scroll-margin-top:90px;">
       <div class="bk-dash-sec">
         <h3><%= t('bkx.dash.matches_title') %></h3>
@@ -43,16 +54,6 @@
           </span>
         </div>
       </div>
-      <% unless me.ready_for_kobul? %>
-        <div class="bk-kobul-unlock">
-          <div class="bk-kobul-unlock-text">
-            <strong><%= profile_t('dashboard.unlock_title', me, percent: local_digits(pct)) %></strong>
-            <span><%= t('dashboard.unlock_text', min: local_digits(MarriageProfile::KOBUL_MIN_COMPLETENESS)) %></span>
-          </div>
-          <div class="bk-kobul-unlock-bar"><div style="width:<%= [pct, 100].min %>%;"></div></div>
-          <%= link_to t('dashboard.complete_profile'), profile_info_marriage_profile_path(me), class: 'bk-kobul-unlock-btn' %>
-        </div>
-      <% end %>
       <% if recs.any? %>
         <div class="bk-dash-track">
           <% recs.each do |p| %>
