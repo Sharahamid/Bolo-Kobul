@@ -1044,8 +1044,8 @@ body.bk-menu-open .sidebar {
 .bk-mhero__photo { display: block; position: relative; }
 .bk-mhero__photo img { display: block; width: 100%; height: 44vh; min-height: 260px; max-height: 420px; object-fit: cover; object-position: center 35%; }
 .bk-mhero__body { position: relative; margin-top: -28px; padding: 26px 16px 28px; border-radius: 24px 24px 0 0; background: inherit; text-align: center; }
-.bk-mhero .bk-hero-promise { color: #412402 !important; text-shadow: none !important; font-size: 24px; line-height: 1.25; margin: 0 0 6px; }
-.bk-mhero .bk-hero-sub { color: #7A5A2A !important; text-shadow: none !important; font-size: 13px; margin: 0 0 16px; }
+.bk-mhero .bk-hero-promise { color: #412402 !important; text-shadow: none !important; font-size: 24px; line-height: 1.25; margin: 0 auto 6px !important; max-width: 340px; padding: 0 !important; text-align: center; }
+.bk-mhero .bk-hero-sub { color: #7A5A2A !important; text-shadow: none !important; font-size: 12.5px; margin: 0 auto 16px !important; padding: 0 !important; text-align: center; }
 .bk-mhero .bk-lookfor { text-align: left; box-shadow: 0 6px 22px rgba(65,36,2,.10); }
 .bk-mhero .bk-hero-join { color: #5B3A10 !important; margin: 14px 0 0; }
 .bk-mhero .bk-hero-join a { color: #A8700A !important; }
