@@ -1051,3 +1051,7 @@ body.bk-menu-open .sidebar {
 .bk-mhero .bk-hero-join a { color: #A8700A !important; }
 /* Only phones show this banner (computers have the side-by-side one) */
 @media (min-width: 701px) { .bk-mhero { display: none; } }
+
+/* Pricing: Free + Kobul (no 2nd Kobul any more) */
+.bk-pricing-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; margin-left: auto; margin-right: auto; }
+@media (max-width: 700px) { .bk-pricing-grid--two { grid-template-columns: minmax(0, 1fr); } }

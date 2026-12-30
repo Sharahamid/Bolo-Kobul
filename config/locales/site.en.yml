@@ -146,7 +146,7 @@ en:
     verified: Verified
   dashboard:
     recommendations: Recommendations
-    first_kobul_received: 1st Kobul Request Received
+    first_kobul_received: "Kobuls received"
     second_kobul_received: 2nd Kobul Received
     no_request: No Request Yet
     no_data: No Data Found
@@ -196,7 +196,8 @@ en:
     photos_tip_title: Profiles with photos get 3x more responses.
     photos_tip_text: Add a clear, recent photo to attract better matches.
   kobul:
-    kobul_1: 🦋 Kobul (1)
+    kobul_1: "🦋 Send Kobul"
+    accept: "🦋 Accept & chat"
     kobul_2: 🦋 Kobul (2)
     pending: 🦋 Pending
     kobul_2_pending: 🦋 2nd Kobul Pending
@@ -209,25 +210,25 @@ en:
     favourite: Favorite
     block: Block
     tip:
-      send_kobul_1: "1st Kobul · uses %{b1}, held until they reply and returned if they decline or you cancel. If they accept, you both see photos, education, work, family and About Me."
-      sent_kobul_1: "1st Kobul sent · your %{b1} is on hold until they reply"
+      send_kobul_1: "Kobul · uses %{b1}, held until they reply and returned if they decline or you cancel. If they accept, a private chat opens and you both see photos, education, work, family and About Me."
+      sent_kobul_1: "Kobul sent · your %{b1} is on hold until they reply"
       send_kobul_2: "2nd Kobul · uses %{b2} to ask to chat. Chat opens when they accept. Not returned if declined or canceled."
       kobul_2_pending: "2nd Kobul sent · waiting for their reply. Chat opens when they accept."
       accept_kobul_2: "Accept · uses %{b2} and opens chat. Phone numbers stay private."
-      cancel_kobul_1: "Cancel your 1st Kobul · your butterfly comes back"
+      cancel_kobul_1: "Cancel your Kobul · your butterfly comes back"
       cancel_kobul_2: "Cancel your 2nd Kobul · the butterflies used are not returned"
       reject_1: "Decline · their butterfly goes back to them. They won't see your photos or details."
-      reject_2: "Decline · chat won't open, and the 1st Kobul connection is removed too"
+      reject_2: "Decline · chat won't open, and the Kobul connection is removed too"
       save_favourite: Save to favorites
       remove_favourite: Remove from favorites
       send_chat: "Accept · uses %{b2} and opens chat. Phone numbers stay private."
-      send_view: "Accept · uses %{b1}. You both see photos, education, work, family and About Me."
+      send_view: "Accept · uses %{b1}. A private chat opens straight away and you both see photos, education, work, family and About Me."
       remove_chat_request: Remove this chat request
       block: Block this profile
     confirm:
       cancel_kobul_1: Cancel your Kobul request?
       cancel_kobul_2: Cancel your 2nd Kobul request?
-      reject_1: Reject this 1st Kobul request?
+      reject_1: "Reject this Kobul request?"
       cancel_kobul_2_req: Cancel this 2nd Kobul request?
       remove_favourite: Remove from favorites?
   profile:
@@ -663,8 +664,8 @@ en:
     confirm: Unblock %{id}?
   pending:
     title: Requests Sent
-    kobul1: 🦋 1st Kobul Pending
-    cancel_confirm: Cancel this 1st Kobul request?
+    kobul1: 🦋 Kobul Pending
+    cancel_confirm: Cancel this Kobul request?
     remove_favourite: Remove from favorites?
   contact:
     office: Office
@@ -863,48 +864,46 @@ en:
     warm_wishes: With warm wishes,
     team: The Bolo Kobul Team
     kobul1_sent:
-      title: Your 1st Kobul is on its way!
-      p1: Your 1st Kobul has been sent successfully! The other person can now view your profile and respond.
+      title: Your Kobul is on its way!
+      p1: Your Kobul has been sent successfully! The other person can now view your profile and respond.
       p2: We will notify you as soon as they respond. Keep your fingers crossed!
       tip: While you wait, why not explore more profiles and send more Kobuls to increase your chances of finding the right match?
       button: Browse More Profiles
     tip: 'Tip:'
     kobul1_expiry_reminder:
-      title: A 1st Kobul is waiting for your answer
-      p1: Someone sent you a 1st Kobul a few days ago and is still waiting to hear from you. It expires in 2 days.
+      title: A Kobul is waiting for your answer
+      p1: Someone sent you a Kobul a few days ago and is still waiting to hear from you. It expires in 2 days.
       p2: Have a look at their profile and accept or decline before then. If you do nothing, it closes on its own and they will not be able to reach you through it.
       tip: Your privacy is always protected. No personal contact details are shared until both of you are ready.
     kobul1_received:
-      title: Someone sent you a 1st Kobul!
-      p1: Exciting news! Someone on Bolo Kobul has noticed your profile and sent you a 1st Kobul — a sign that they are interested in getting to know you better.
+      title: Someone sent you a Kobul!
+      p1: Exciting news! Someone on Bolo Kobul has noticed your profile and sent you a Kobul — a sign that they are interested in getting to know you better.
       p2: Log in to your account to view their profile and decide if you would like to accept or decline. Take your time — there is no rush!
       tip: Your privacy is always protected. No personal contact details are shared until both of you are ready.
     remember: 'Remember:'
     view_profile: View Their Profile
     kobul1_you_accepted:
-      title: You accepted a 1st Kobul!
-      p1: You have accepted the 1st Kobul! This is a wonderful first step. You can now learn more about this person by visiting their full profile on Bolo Kobul.
+      title: You accepted a Kobul!
+      p1: You have accepted the Kobul! This is a wonderful first step. You can now learn more about this person by visiting their full profile on Bolo Kobul.
       p2: Take your time to get to know them better. We hope this connection brings you closer to finding your perfect match!
-      tip: The other person will be notified that you have accepted their 1st Kobul. You can both now view each other's full profiles. If you like what you see, send them a 2nd Kobul — that is how
-        you unlock the ability to chat and get to know each other better!
+      tip: "The other person will be notified that you have accepted their Kobul. You can both now view each other's full profiles, and your private chat is already open — start talking whenever you're ready."
     next: What happens next?
     kobul1_accepted:
-      title: Great news — your 1st Kobul was accepted!
-      p1: Wonderful news! The person you sent a 1st Kobul to has accepted it. This means they are interested in getting to know you better too!
+      title: Great news — your Kobul was accepted!
+      p1: Wonderful news! The person you sent a Kobul to has accepted it. This means they are interested in getting to know you better too!
       special: This is a special moment.
       tip: A mutual acceptance on Bolo Kobul is the beginning of something meaningful. Take your time and enjoy getting to know each other.
-      p2: Log in now to view their full profile. If you feel a connection, send them a 2nd Kobul — if they accept, the chat opens so you can start talking and get to know each other better. Your love
-        story could be just one conversation away!
+      p2: "Log in now to view their full profile. Your private chat is already open, so you can start talking and get to know each other better. Your love story could be just one conversation away!"
     kobul1_declined:
-      title: Your 1st Kobul was not accepted this time
+      title: Your Kobul was not accepted this time
       p1: We understand this is disappointing, but please do not lose heart. Finding the right match takes time, and the perfect person for you is still out there.
       p2: Your butterflies have been returned to you. Use them to explore more profiles and keep sending — every Kobul brings you one step closer to finding your soulmate!
       tip: Completing your profile with a photo and detailed information significantly increases your chances of getting accepted. Make sure your profile shows the best version of you!
     did_you_know: Did you know?
     explore_more: Explore More Profiles
     kobul1_expired:
-      title: Your 1st Kobul has expired
-      p1: Your 1st Kobul did not receive a response within the allowed time and has now expired. Do not be discouraged — this happens and it is simply part of the journey.
+      title: Your Kobul has expired
+      p1: Your Kobul did not receive a response within the allowed time and has now expired. Do not be discouraged — this happens and it is simply part of the journey.
       p2: Your butterflies have been returned to you. Use them to explore new profiles and try again — your perfect match is waiting to be found!
       button: Find New Profiles
     keep_going: Keep going!
@@ -949,7 +948,7 @@ en:
       p2: Have a look at their profile and accept to start chatting, or decline if it is not the right match. Either way, they will appreciate an answer.
     kobul2_nudge:
       title: You are one step away from chatting
-      p1: You and %{id} accepted a 1st Kobul 3 days ago, so you can both see each other's full profiles.
+      p1: You and %{id} accepted a Kobul 3 days ago, so you can both see each other's full profiles.
       p2: Send a 2nd Kobul to start chatting. If they accept, the chat opens right away.
       tip: Your name and phone number are never shown. All conversations happen safely on Bolo Kobul.
     kobul2_sent:
@@ -979,13 +978,13 @@ en:
       tip: Share your code with more friends and family who are looking for a life partner. You earn a butterfly for each one.
       button: Share My Code
     subject:
-      kobul1_sent: 🦋 1st Kobul Sent!
-      kobul1_received: 🦋 You received a 1st Kobul!
-      kobul1_you_accepted: 🦋 1st Kobul Accepted!
-      kobul1_accepted: 🦋 Great News - 1st Kobul Accepted!
-      kobul1_declined: 🦋 1st Kobul Not Accepted
-      kobul1_expiry_reminder: ⏳ A 1st Kobul expires in 2 days
-      kobul1_expired: 🦋 1st Kobul Expired
+      kobul1_sent: 🦋 Kobul Sent!
+      kobul1_received: 🦋 You received a Kobul!
+      kobul1_you_accepted: 🦋 Kobul Accepted!
+      kobul1_accepted: 🦋 Great News - Kobul Accepted!
+      kobul1_declined: 🦋 Kobul Not Accepted
+      kobul1_expiry_reminder: ⏳ A Kobul expires in 2 days
+      kobul1_expired: 🦋 Kobul Expired
       kobul2_sent: 🦋 2nd Kobul Sent!
       kobul2_reminder: 💬 A 2nd Kobul is waiting for your answer
       kobul2_nudge: "🦋 Send a 2nd Kobul to %{id} to start chatting"
@@ -1092,8 +1091,8 @@ en:
       s1_text: Add your photo, family details, and personal preferences. A complete profile gets much more attention.
       s2: Set your partner preferences
       s2_text: Tell us what you are looking for — age, location, values, lifestyle — and we will match you better.
-      s3: Browse and send a 1st Kobul
-      s3_text: Found someone special? Send them a 1st Kobul to show your interest — it is our way of saying "I noticed you."
+      s3: Browse and send a Kobul
+      s3_text: Found someone special? Send them a Kobul to show your interest — it is our way of saying "I noticed you."
       button: Start Your Journey
       privacy: Your privacy is our priority.
       privacy_text: Your personal information is never shared with anyone without your permission. You are always in control.
@@ -1144,7 +1143,7 @@ en:
     waiting:
       heading: Waiting for your answer
       line1: While you were away, someone sent you a Kobul. Open their profile and accept or decline, so they are not left waiting.
-      kobul1: 1st Kobul
+      kobul1: Kobul
       kobul2: 2nd Kobul
       matches_heading: New matches picked for you
       button: Answer Now

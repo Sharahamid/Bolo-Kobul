@@ -1,7 +1,139 @@
-<div class="right-section">
+<%# Member dashboard (own profile): greeting, four counts, "complete your profile",
+    today's matches as cards (‹ › arrows, no scroll bar), then Kobuls received and Chats
+    side by side (phones: Chats first). There is no 2nd Kobul: an accepted Kobul opens the chat. Buttons and menus reuse the existing parts. %>
+<% me = current_active_profile %>
+<% recs = get_recommended_profiles.to_a %>
+<% requested = get_requested_profiles.to_a %>
+<% chats = chat_channels.to_a %>
+<% views = (ProfileView.recent_for(me).count rescue 0) %>
+<% hour = Time.current.in_time_zone('Asia/Dhaka').hour %>
+<% part = hour < 12 ? 'morning' : (hour < 17 ? 'afternoon' : 'evening') %>
+<% first_name = current_user.name.to_s.split.first.presence || me.name.to_s.split.first %>
+<%= render 'home/dashboard/dash_styles' %>
+<div class="right-section bk-dash">
   <%= render 'home/dashboard/low_butterflies' %>
   <%= render 'home/dashboard/biodata_card' %>
   <%= render 'home/dashboard/dashboard_tabs', marriage_profile: @marriage_profile %>
-  <div class='partner-requests' style='margin-top:8px;'><%= render 'home/dashboard/chat_requests' if chat_channels.present? %></div>
-  <%= render 'home/dashboard/other_profiles' %>
+  <div class="bk-dash-body">
+    <div class="bk-dash-hello">
+      <h2><%= t("bkx.dash.hello_#{part}", name: first_name) %></h2>
+      <p><%= t('bkx.dash.lead') %></p>
+    </div>
+
+    <div class="bk-dash-stats">
+      <a href="#bk-recommendations" class="bk-dash-stat bk-dash-stat--hl"><b><%= local_digits(recs.size) %></b><span><%= t('bkx.dash.stat_matches') %></span></a>
+      <a href="#bk-dash-kobuls" class="bk-dash-stat"><b><%= local_digits(requested.size) %></b><span><%= t('bkx.dash.stat_kobuls') %></span></a>
+      <a href="<%= messages_path %>" class="bk-dash-stat"><b><%= local_digits(chats.size) %></b><span><%= t('bkx.dash.stat_chats') %></span></a>
+      <a href="<%= bk_plus_viewed_you_path %>" class="bk-dash-stat"><b><%= local_digits(views) %></b><span><%= t('bkx.dash.stat_views') %></span></a>
+    </div>
+
+    <% pct = me.profile_completeness.to_i %>
+    <% todo = me.sections_to_update %>
+    <% if todo.any? %>
+      <% items = me.completeness_items %>
+      <% reward_key = todo.include?(:photo) ? 'reward_photo' : (todo.include?(:id_document) ? 'reward_id' : 'reward_default') %>
+      <div class="bk-dash-improve">
+        <div class="bk-dash-ring" style="--p:<%= [pct, 100].min %>"><span><%= local_digits(pct) %>%</span></div>
+        <div class="bk-dash-improve__t">
+          <h4><%= t("bkx.todo.#{reward_key}") %></h4>
+          <p><%= t('bkx.todo.progress', done: local_digits(items.count { |i| i[:done] }), total: local_digits(items.size)) %></p>
+          <div class="bk-dash-chips">
+            <% todo.first(5).each do |section| %>
+              <% label_key = { education: me.academic_informations.exists? ? :education_more : :education,
+                              family: me.family_members.exists? ? :family_more : :family }[section] || section %>
+              <%= link_to "+ #{t("dashboard.todo.#{label_key}")}", profile_info_marriage_profile_path(me, anchor: "update-#{section.to_s.dasherize}"), class: 'bk-dash-chip' %>
+            <% end %>
+            <% if todo.size > 5 %>
+              <%= link_to t('bkx.dash.more_sections', n: local_digits(todo.size - 5)), profile_info_marriage_profile_path(me), class: 'bk-dash-chip' %>
+            <% end %>
+          </div>
+        </div>
+        <%= link_to t('dashboard.complete_profile'), profile_info_marriage_profile_path(me), class: 'bk-dash-btn bk-dash-btn--gold bk-dash-improve__btn' %>
+      </div>
+    <% end %>
+
+    <section id="bk-recommendations" class="bk-dash-matches" style="scroll-margin-top:90px;">
+      <div class="bk-dash-sec">
+        <h3><%= t('bkx.dash.matches_title') %></h3>
+        <div class="bk-dash-sec__r">
+          <%= link_to t('bkx.dash.see_all'), search_page_marriage_profile_path(me) %>
+          <button type="button" class="bk-dash-arr" data-dir="-1" aria-label="<%= t('bkx.dash.prev') %>">‹</button>
+          <button type="button" class="bk-dash-arr" data-dir="1" aria-label="<%= t('bkx.dash.next') %>">›</button>
+        </div>
+      </div>
+      <% unless me.ready_for_kobul? %>
+        <div class="bk-kobul-unlock">
+          <div class="bk-kobul-unlock-text">
+            <strong><%= profile_t('dashboard.unlock_title', me, percent: local_digits(pct)) %></strong>
+            <span><%= t('dashboard.unlock_text', min: local_digits(MarriageProfile::KOBUL_MIN_COMPLETENESS)) %></span>
+          </div>
+          <div class="bk-kobul-unlock-bar"><div style="width:<%= [pct, 100].min %>%;"></div></div>
+          <%= link_to t('dashboard.complete_profile'), profile_info_marriage_profile_path(me), class: 'bk-kobul-unlock-btn' %>
+        </div>
+      <% end %>
+      <% if recs.any? %>
+        <div class="bk-dash-track">
+          <% recs.each do |p| %>
+            <div class="bk-mcard bk-rec-card" data-hide-url="<%= hide_profile_marriage_profile_path(p, format: :json) %>" data-unhide-url="<%= unhide_profile_marriage_profile_path(p, format: :json) %>" data-id="<%= p.unique_id %>">
+              <div class="bk-mcard__pic">
+                <%= link_to profile_info_marriage_profile_path(p), tabindex: -1, 'aria-hidden': true do %>
+                  <% if p.profile_image.present? %>
+                    <%= image_tag (p.profile_image.large_profile_thumb.url.presence || p.profile_image.url), alt: '', loading: 'lazy' %>
+                  <% else %>
+                    <span class="bk-mcard__none"><svg width="84" height="84" viewBox="0 0 24 24" fill="#D8BF8E" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>
+                  <% end %>
+                <% end %>
+                <% if p.matching_percentage.present? %>
+                  <span class="bk-mcard__pct"><%= render 'shared/match_badge', profile: p, percent: p.matching_percentage %></span>
+                <% end %>
+                <span class="bk-mcard__menu"><%= render 'shared/profile_actions', profile: p, not_interested: true %></span>
+              </div>
+              <div class="bk-mcard__body">
+                <div class="bk-mcard__id">
+                  <%= link_to p.unique_id, profile_info_marriage_profile_path(p) %>
+                  <% if p.verified %><i class="fas fa-check-circle" title="<%= t('profile_card.verified') %>"></i><% end %>
+                </div>
+                <div class="bk-mcard__meta">
+                  <%= years_label(p.age) %> · <%= local_digits(p.height_ft) %>'<%= local_digits(p.height_inch) %>" · <%= district_label(p.hometown) %><br>
+                  <%= p.highest_education_level? ? enum_label(:marriage_profile, :highest_education_level, p.highest_education_level) : '' %><% if p.current_occupation.present? %> · <%= occupation_label(p.current_occupation) %><% end %>
+                </div>
+                <%= render 'home/dashboard/send_and_favourite_btns', marriage_profile: p %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <%= render 'shared/bk_empty_state', compact: true, icon: 'fa-heart', title: t('bkx.empty.matches_title'), text: t('bkx.empty.matches_text'),
+                   actions: [[t('bkx.empty.search'), search_page_marriage_profile_path(me)]] %>
+      <% end %>
+    </section>
+
+    <div class="bk-dash-two">
+      <section id="bk-dash-kobuls" class="bk-dash-panel bk-dash-kobuls" style="scroll-margin-top:90px;">
+        <div class="bk-dash-sec"><h3><%= t('bkx.dash.kobuls_title') %></h3></div>
+        <% if requested.any? %>
+          <%= render 'home/dashboard/partner_requests' %>
+        <% else %>
+          <%= render 'shared/bk_empty_state', compact: true, icon: 'fa-paper-plane', title: t('bkx.empty.requests_title'), text: t('bkx.empty.requests_text'),
+                     actions: [[t('bkx.empty.complete'), profile_info_marriage_profile_path(me)]] %>
+        <% end %>
+      </section>
+      <section class="bk-dash-panel bk-dash-chats">
+        <div class="bk-dash-sec"><h3 id="bk-target-chats"><%= t('dashboard.chats') %></h3><%= link_to t('bkx.dash.view_all'), messages_path if chats.any? %></div>
+        <% if chats.any? %>
+          <div class="bk-dash-chatlist">
+            <% chats.first(4).each do |chat_room| %>
+              <% profile = chat_room.connected_profile(me) %>
+              <% next unless profile %>
+              <div class="bk-dash-chat"><%= render 'messages/single_chat_profile', profile: profile, chat_room: chat_room %></div>
+            <% end %>
+          </div>
+        <% else %>
+          <%= render 'shared/bk_empty_state', compact: true, icon: 'fa-comments', title: t('bkx.dash.no_chats_title'), text: t('bkx.dash.no_chats_text'),
+                     actions: [[t('bkx.dash.browse'), search_page_marriage_profile_path(me)]] %>
+        <% end %>
+      </section>
+    </div>
+  </div>
 </div>
+<%= render 'home/dashboard/dash_scripts' %>

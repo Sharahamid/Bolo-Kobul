@@ -43,13 +43,14 @@
       font-weight:700 !important; display:inline-flex; align-items:center; gap:8px; box-shadow:0 2px 6px rgba(201,154,22,.25); }
   .left-sidebar-card .profile-bk-edit-btn .btn i { font-size:12px; }
   /* Butterflies: two tidy number tiles instead of a label on one edge and a number on the other */
-  .bk-bf-box { background:linear-gradient(135deg,#FF6B7D,#FF415B); border-radius:12px; padding:14px; margin-top:12px; color:#fff; }
+  .bk-bf-box { background:linear-gradient(135deg,#FFF6E3,#FFE9BC); border:1px solid #F1DDB0; border-radius:14px; padding:14px; margin-top:12px; color:#412402; }
+  .bk-bf-box .bk-bf-title { background:none; border:0; width:100%; color:#412402; cursor:pointer; }
   .bk-bf-title { font-size:13px; font-weight:700; text-align:center; margin-bottom:10px; }
   .bk-bf-stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
-  .bk-bf-stat { background:rgba(255,255,255,.16); border-radius:10px; padding:10px 6px; text-align:center; }
+  .bk-bf-stat { background:#fff; border-radius:10px; padding:10px 6px; text-align:center; }
   .bk-bf-num { font-size:22px; font-weight:800; line-height:1.1; }
-  .bk-bf-label { font-size:11px; opacity:.9; margin-top:3px; }
-  .bk-bf-more { display:block; text-align:center; background:#fff; color:#FF415B !important; border-radius:999px; padding:8px;
+  .bk-bf-label { font-size:11px; color:#9A7E55; margin-top:3px; }
+  .bk-bf-more { display:block; text-align:center; background:#FFB627; color:#412402 !important; border-radius:999px; padding:8px;
       font-size:12px; font-weight:700; text-decoration:none !important; }
 </style>
 
@@ -112,9 +113,10 @@
           <div style="font-size:18px; font-weight:700; color:#C99A16; line-height:1;"><%= get_pending_profiles.present? ? get_pending_profiles.count : 0 %></div>
           <div style="font-size:11px; color:#8a7a66; margin-top:4px; line-height:1.35;"><%= get_pending_profiles.count == 1 ? t('dashboard.request') : t('dashboard.requests') %><br><%= t('dashboard.sent') %></div>
         </a>
-        <a id="bk-target-chat-requests" href="<%= pending_chat_profiles_chat_friendships_path %>" style="flex:1; text-align:center; text-decoration:none;">
-          <div style="font-size:18px; font-weight:700; color:#C99A16; line-height:1;"><%= get_pending_chat_profiles.present? ? get_pending_chat_profiles.count : 0 %></div>
-          <div style="font-size:11px; color:#8a7a66; margin-top:4px; line-height:1.35;"><%= get_pending_chat_profiles.to_a.count == 1 ? t('dashboard.chat_request') : t('dashboard.chat_requests') %><br><%= t('dashboard.sent') %></div>
+        <a id="bk-target-chat-requests" href="<%= messages_path %>" style="flex:1; text-align:center; text-decoration:none;">
+          <% chat_count = chat_channels.to_a.size %>
+          <div style="font-size:18px; font-weight:700; color:#C99A16; line-height:1;"><%= local_digits(chat_count) %></div>
+          <div style="font-size:11px; color:#8a7a66; margin-top:4px; line-height:1.35;"><%= t('dashboard.chats') %></div>
         </a>
         <a href="<%= favourites_path %>" style="flex:1; text-align:center; text-decoration:none;">
           <% fav_count = current_active_profile.favourites.joins("INNER JOIN marriage_profiles ON marriage_profiles.id = favourites.favourite_profile_id").count %>
@@ -185,19 +187,6 @@
               <i class="fas fa-comment"></i> <%= t('kobul.chat') %>
             <% end %>
           </div>
-        <% elsif current_active_profile.chat_friendships.where(status: 0).map(&:chat_friend_id).include?(marriage_profile.id) %>
-          <div class="bk-action-row">
-            <a href="<%= reject_request_chat_friendship_path(marriage_profile) %>" data-method="patch" class="kobul_btn kobul_2" style="font-size:11px; border-radius:8px !important; display:flex; align-items:center; justify-content:center; gap:4px;" data-toggle="tooltip" title="<%= kobul_tip('cancel_kobul_2') %>" data-confirm="<%= t('kobul.confirm.cancel_kobul_2') %>"><%= t('kobul.kobul_2_pending') %></a>
-            <% if current_active_profile.favourite_profile_ids.include?(marriage_profile.id) %>
-              <%= link_to remove_favourites_path(favourite_profile_id: marriage_profile.id), method: :delete, class: 'kobul_cancel-btn' do %>
-                <i class="fa fa-close"></i> <%= t('kobul.remove') %>
-              <% end %>
-            <% else %>
-              <%= link_to favourites_path(favourite_profile_id: marriage_profile.id), method: :post, class: 'bk_favourite-btn' do %>
-                <i class="far fa-heart"></i> <%= t('kobul.favourite') %>
-              <% end %>
-            <% end %>
-          </div>
         <% elsif current_active_profile.favourite_profiles.include?(marriage_profile) %>
           <%= render 'home/dashboard/send_butterfly_and_remove_favourite_btns', profile: marriage_profile %>
         <% elsif get_requested_profiles.include?(marriage_profile) %>
@@ -215,7 +204,7 @@
               <% end %>
             <% end %>
           </div>
-        <% elsif Friendship.where('(friendable_id = ? AND friend_id = ?) OR (friendable_id = ? AND friend_id = ?)', current_active_profile.id, marriage_profile.id, marriage_profile.id, current_active_profile.id).where(status: 1).exists? %>
+        <% elsif current_active_profile.kobul_connected_with?(marriage_profile) %>
           <%= render 'home/dashboard/kobul_2_btn', profile: marriage_profile %>
         <% else %>
           <%= render 'home/dashboard/send_and_favourite_btns', marriage_profile: marriage_profile %>

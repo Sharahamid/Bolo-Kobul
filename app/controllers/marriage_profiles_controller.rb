@@ -178,7 +178,7 @@ class MarriageProfilesController < ApplicationController
       if sending_request.present?
         current_active_profile.block_butterflies
         current_user.notifications.create(
-          content: "Your 1st Kobul has been sent successfully. We will notify you as soon as they respond. <a href='#{profile_info_marriage_profile_path(@marriage_profile)}' style='color:#FFB627;font-weight:600;'>View Profile</a>",
+          content: "Your Kobul has been sent successfully. We will notify you as soon as they respond. <a href='#{profile_info_marriage_profile_path(@marriage_profile)}' style='color:#FFB627;font-weight:600;'>View Profile</a>",
           notifiable: @marriage_profile,
           will_email: false,
           will_sms: false
@@ -186,7 +186,7 @@ class MarriageProfilesController < ApplicationController
         KobulOneMailer.with(user: current_user, profile: @marriage_profile).send_request.deliver_later
         SmsService.call(
           current_user.phone_number.to_s,
-          "Your 1st Kobul has been sent! We will let you know as soon as they respond. bolokobul.com",
+          "Your Kobul has been sent! We will let you know as soon as they respond. bolokobul.com",
           kind: :kobul1_sent
         )
 
@@ -199,12 +199,12 @@ class MarriageProfilesController < ApplicationController
         KobulOneMailer.with(user: @marriage_profile.user, profile: current_active_profile).receive_request.deliver_later
         SmsService.call(
           @marriage_profile.user.phone_number.to_s,
-          "Good news! Someone sent you a 1st Kobul. See their profile: #{SmsText.profile_link(current_active_profile)}",
+          "Good news! Someone sent you a Kobul. See their profile: #{SmsText.profile_link(current_active_profile)}",
           kind: :kobul1_received
         )
       end
       # Favourites stay put after a Kobul - only the member removes them
-      flash[:notice] = "Your 1st Kobul has been sent successfully"
+      flash[:notice] = "Your Kobul has been sent successfully"
       session[:butterfly] = "animate"
       flash[:bk_push_moment] = true # good moment to offer phone alerts
       redirect_back(fallback_location: "/")
@@ -214,7 +214,7 @@ class MarriageProfilesController < ApplicationController
   end
 
   def accept_request
-    # Only the receiver can accept, and only while the 1st Kobul is still unanswered
+    # Only the receiver can accept, and only while the Kobul is still unanswered
     friendship = Friendship.find_by(friendable: @marriage_profile, friend: current_active_profile, status: :pending)
 
     unless friendship.present?
@@ -227,12 +227,14 @@ class MarriageProfilesController < ApplicationController
     end
 
     friendship.accept! if friendship.respond_to?(:accept!)
+    # Accepting a Kobul opens the chat for both members (no 2nd Kobul)
+    current_active_profile.open_chat_with!(@marriage_profile)
 
       current_active_profile.use_butterflies
       @marriage_profile.use_with_blocked_butterflies if @marriage_profile.respond_to?(:use_with_blocked_butterflies)
 
       current_user.notifications.create(
-        content: "You accepted a 1st Kobul! <a href='#{profile_info_marriage_profile_path(@marriage_profile)}' style='color:#FFB627;font-weight:600;'>View Their Profile</a>: #{@marriage_profile.unique_id}. Send 2nd Kobul to start chatting",
+        content: "You accepted #{@marriage_profile.unique_id}'s Kobul. You can now <a href='#{profile_message_path(@marriage_profile)}' style='color:#FFB627;font-weight:600;'>Start Chatting</a>. Your name and number stay hidden.",
         notifiable: @marriage_profile,
         will_email: false,
         will_sms: false
@@ -241,12 +243,12 @@ class MarriageProfilesController < ApplicationController
       KobulOneMailer.with(user: current_user, profile: @marriage_profile).accept_request.deliver_later
       SmsService.call(
         current_user.phone_number.to_s,
-        "You accepted a 1st Kobul. See the full profile of your potential match: #{SmsText.profile_link(@marriage_profile)}",
+        "You accepted a Kobul. You can now chat safely with #{@marriage_profile.unique_id}: #{SmsText.chat_link(@marriage_profile)} Your name and number stay hidden.",
         kind: :kobul1_you_accepted
       )
 
       @marriage_profile.user.notifications.create(
-        content: "Good news! #{current_active_profile.unique_id} has accepted your 1st Kobul! Send a 2nd Kobul to start chatting. <a href='#{profile_info_marriage_profile_path(current_active_profile)}' style='color:#FFB627;font-weight:600;'>Check Their Profile</a>",
+        content: "Good news! #{current_active_profile.unique_id} has accepted your Kobul. You can now <a href='#{profile_message_path(current_active_profile)}' style='color:#FFB627;font-weight:600;'>Start Chatting</a>. Your name and number stay hidden. 💛",
         notifiable: @marriage_profile,
         will_email: false,
         will_sms: false
@@ -255,13 +257,13 @@ class MarriageProfilesController < ApplicationController
       KobulOneMailer.with(user: @marriage_profile.user, profile: current_active_profile).get_acceptance.deliver_later
       SmsService.call(
         @marriage_profile.user.phone_number.to_s,
-        "Good news! Your 1st Kobul was accepted. See their full profile: #{SmsText.profile_link(current_active_profile)}",
+        "Good news! Your Kobul was accepted. Start chatting: #{SmsText.chat_link(current_active_profile)} Your name and number stay hidden.",
         kind: :kobul1_accepted
       )
      
-      flash[:notice] = "Your 1st Kobul has been accepted successfully"
+      flash[:notice] = "Kobul accepted! You can now chat."
       flash[:bk_push_moment] = true
-      redirect_to dashboard_marriage_profile_path(current_active_profile, butterfly: "animate")
+      redirect_to profile_message_path(@marriage_profile, butterfly: "animate")
   end
 
   def reject_request
@@ -269,7 +271,7 @@ class MarriageProfilesController < ApplicationController
     ProfilePass.record!(current_active_profile, @marriage_profile)
     @marriage_profile.unblock_blocked_butterflies if @marriage_profile.respond_to?(:unblock_blocked_butterflies)
     @marriage_profile.user.notifications.create(
-      content: "Sorry, #{current_active_profile.unique_id} did not accept your 1st Kobul! Do not give up — keep exploring!",
+      content: "Sorry, #{current_active_profile.unique_id} did not accept your Kobul! Do not give up — keep exploring!",
       notifiable: @marriage_profile,
       will_email: false,
       will_sms: false
@@ -278,11 +280,11 @@ class MarriageProfilesController < ApplicationController
     KobulOneMailer.with(user: @marriage_profile.user, profile: current_active_profile).get_rejection.deliver_later
     SmsService.call(
       @marriage_profile.user.phone_number.to_s,
-      "Your 1st Kobul was not accepted this time. Do not give up - keep exploring bolokobul.com",
+      "Your Kobul was not accepted this time. Do not give up - keep exploring bolokobul.com",
       kind: :kobul1_declined
     )
     
-    flash[:notice] = "1st Kobul rejected"
+    flash[:notice] = "Kobul rejected"
     redirect_to dashboard_marriage_profile_path(current_active_profile)
   end
 
@@ -291,13 +293,13 @@ class MarriageProfilesController < ApplicationController
     current_active_profile.unblock_blocked_butterflies
     
     current_active_profile.user.notifications.create(
-      content: "You have canceled your 1st Kobul request to #{current_active_profile.unique_id}. Your butterfly is on its way back!",
+      content: "You have canceled your Kobul request to #{current_active_profile.unique_id}. Your butterfly is on its way back!",
       notifiable: @marriage_profile,
       will_email: false,
       will_sms: false 
     )
    
-    flash[:notice] = "1st Kobul canceled, but you got your butterfly back!"
+    flash[:notice] = "Kobul canceled, but you got your butterfly back!"
     redirect_back(fallback_location: dashboard_marriage_profile_path(current_active_profile, butterfly: "bk_animate"))
   end
 

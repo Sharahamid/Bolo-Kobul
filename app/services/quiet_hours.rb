@@ -1,7 +1,7 @@
 # Quiet hours: no phone notifications or texts between 10 pm and 8 am Bangladesh time.
 # They are kept (HeldMessage) and sent at 8 am by rake quiet_hours:release. Emails are
 # not affected. Texts a member gets straight after their own action (sign-up code,
-# "your 1st Kobul has been sent", purchase receipts) are not held: they are awake.
+# "your Kobul has been sent", purchase receipts) are not held: they are awake.
 module QuietHours
   ZONE = 'Asia/Dhaka'.freeze
   START_HOUR = 22 # 10 pm

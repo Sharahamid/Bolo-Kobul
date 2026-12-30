@@ -1,5 +1,5 @@
 <%# "Butterflies running low" reminder: website only (never inside the Play Store app).
-    Shows when the balance can pay for fewer than two 1st Kobuls; "Later" hides it for 3 days. %>
+    Shows when the balance can pay for fewer than two Kobuls; "Later" hides it for 3 days. %>
 <% if current_user && !play_store_app? %>
   <% need = [bk_costs[:n1], 1].max %>
   <% balance = current_user.butterfly_number.to_i %>

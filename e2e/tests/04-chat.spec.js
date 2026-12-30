@@ -215,7 +215,7 @@ test.describe('Chat', () => {
     await expect(bob2.locator('#privat-chat-messages > div').filter({ hasText: text }).last().locator('.bk-ticks')).toHaveCount(0);
   });
 
-  test('chatting only opens after both 2nd Kobuls are accepted', async ({ browser }) => {
+  test('chatting only opens after a Kobul is accepted', async ({ browser }) => {
     const carol = await (await browser.newContext()).newPage();
     await login(carol, 'carol@example.com');
     await carol.goto(`/messages/${seed().members.alice}/profile`);

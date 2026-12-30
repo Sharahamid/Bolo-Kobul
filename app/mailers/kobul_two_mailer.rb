@@ -1,5 +1,5 @@
 class KobulTwoMailer < ApplicationMailer
-  # After A sends a 2nd Kobul, A gets this confirmation (same as the 1st Kobul one)
+  # After A sends a 2nd Kobul, A gets this confirmation (same as the Kobul one)
   def sent
     @user = params[:user]
     @profile = params[:profile]
@@ -25,7 +25,7 @@ class KobulTwoMailer < ApplicationMailer
          subject: t('email.subject.kobul2_reminder'))
   end
 
-  # 3 days after a 1st Kobul was accepted and nobody has sent a 2nd Kobul yet
+  # 3 days after a Kobul was accepted and nobody has sent a 2nd Kobul yet
   def nudge
     @user = params[:user]
     @profile = params[:profile]            # the other member

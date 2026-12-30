@@ -1,0 +1,58 @@
+<script>
+  // Today's matches: as many cards as fit (2 to 4), the rest behind ‹ › (no scroll bar)
+  (function () {
+    var box = document.querySelector('.bk-dash-matches');
+    var track = box && box.querySelector('.bk-dash-track');
+    if (!track) return;
+    var cards = Array.prototype.slice.call(track.querySelectorAll('.bk-mcard'));
+    var prev = box.querySelector('.bk-dash-arr[data-dir="-1"]');
+    var next = box.querySelector('.bk-dash-arr[data-dir="1"]');
+    var page = 0, per = 3;
+    function layout() {
+      var w = track.clientWidth || box.clientWidth;
+      per = Math.max(2, Math.min(4, Math.floor((w + 12) / 200)));
+      track.style.setProperty('--per', per);
+      var pages = Math.max(1, Math.ceil(cards.length / per));
+      if (page > pages - 1) page = pages - 1;
+      cards.forEach(function (c, i) { c.hidden = Math.floor(i / per) !== page; });
+      prev.hidden = next.hidden = pages < 2;
+      prev.disabled = page === 0;
+      next.disabled = page >= pages - 1;
+    }
+    prev.addEventListener('click', function () { page--; layout(); });
+    next.addEventListener('click', function () { page++; layout(); });
+    window.addEventListener('resize', function () { clearTimeout(window.bkDashFit); window.bkDashFit = setTimeout(layout, 120); });
+    layout();
+  })();
+</script>
+<script>
+  // "Not interested" on a match card: hides the profile for good, with Undo
+  (function () {
+    if (window.bkNotInterested) return;
+    window.bkNotInterested = true;
+    var T = <%= raw({ hidden: t('hidden.card_done'), undo: t('hidden.undo'), failed: t('hidden.failed') }.to_json) %>;
+    function call(url) {
+      var token = document.querySelector('meta[name="csrf-token"]');
+      return fetch(url, { method: 'PATCH', credentials: 'same-origin',
+        headers: { 'Accept': 'application/json', 'X-CSRF-Token': token ? token.content : '' } });
+    }
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.bk-not-interested');
+      if (!btn) return;
+      e.preventDefault();
+      var card = btn.closest('.bk-rec-card');
+      if (!card || btn.dataset.busy) return;
+      btn.dataset.busy = '1';
+      call(card.dataset.hideUrl).then(function (r) {
+        if (!r.ok) throw new Error();
+        var saved = card.innerHTML;
+        card.innerHTML = '<div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; height:100%; min-height:160px; padding:14px; text-align:center; font-size:12.5px; color:#7a6a50;">' +
+          '<span><i class="fas fa-eye-slash" style="margin-right:6px;"></i>' + T.hidden.replace('%{id}', card.dataset.id) + '</span>' +
+          '<button type="button" class="bk-undo-hide" style="background:none; border:none; color:#854F0B; font-weight:700; text-decoration:underline; cursor:pointer; font-size:12.5px;">' + T.undo + '</button></div>';
+        card.querySelector('.bk-undo-hide').addEventListener('click', function () {
+          call(card.dataset.unhideUrl).then(function () { card.innerHTML = saved; });
+        });
+      }).catch(function () { delete btn.dataset.busy; alert(T.failed); });
+    });
+  })();
+</script>

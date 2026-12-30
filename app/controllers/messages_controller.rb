@@ -18,10 +18,14 @@ class MessagesController < ApplicationController
         I18n.t('chat.closed_you_blocked', id: @marriage_profile.unique_id) : I18n.t('chat.closed_blocked')
       return redirect_to(messages_path)
     end
-    # Chatting opens only after both 2nd Kobuls are accepted
+    # Chatting opens once a Kobul between the two members is accepted
     unless current_active_profile&.chat_friendships&.exists?(chat_friend_id: @marriage_profile.id, status: 2)
-      flash[:warning] = "Your chatting option will be open after you send 2 Kobuls to a profile you like, and they accept it"
-      return redirect_to(profile_info_marriage_profile_path(@marriage_profile))
+      if current_active_profile&.kobul_connected_with?(@marriage_profile)
+        current_active_profile.open_chat_with!(@marriage_profile)
+      else
+        flash[:warning] = "Chatting opens when you send a Kobul to a profile you like and they accept it"
+        return redirect_to(profile_info_marriage_profile_path(@marriage_profile))
+      end
     end
 
     respond_to do |format|

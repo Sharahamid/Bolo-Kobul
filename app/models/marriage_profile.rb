@@ -155,7 +155,7 @@ class MarriageProfile < ApplicationRecord
   # The member's own biodata, if they uploaded one on the Basics step (admin-only)
   mount_uploader :biodata_document, BiodataUploader
 
-  # Both sides accepted the 1st Kobul and aren't chatting yet (includes 2nd Kobuls sent or received)
+  # Both sides accepted the Kobul and aren't chatting yet (includes 2nd Kobuls sent or received)
   scope :accepted_profiles, -> (p) {
     received_ids = Friendship.where(friend_id: p.id, status: 1).pluck(:friendable_id)
     truly_accepted_ids = received_ids.select { |fid|
@@ -197,12 +197,30 @@ class MarriageProfile < ApplicationRecord
     end
   end
 
-  # 1st Kobuls this profile has received and not answered yet. Sending one creates
+  # Kobuls this profile has received and not answered yet. Sending one creates
   # sender->receiver as pending (0) and receiver->sender as 1; accepting sets both to 1
   # and rejecting deletes both, so only unanswered ones still have the pending row.
   def self.requested_profiles(current_active_profile)
     where(id: Friendship.where(friend_id: current_active_profile.id, status: 0).select(:friendable_id))
       .where.not(id: User.deactivated_users_profile_ids)
+  end
+
+  # Kobul accepted: both members can chat straight away (there is no 2nd Kobul any more).
+  # Safe to call again: it only makes sure both chat connections and the chat room exist.
+  def open_chat_with!(friend)
+    return if friend.nil? || friend.id == id
+
+    [[id, friend.id], [friend.id, id]].each do |own_id, other_id|
+      connection = ChatFriendship.find_or_initialize_by(marriage_profile_id: own_id, chat_friend_id: other_id)
+      connection.update!(status: :accepted) unless connection.accepted?
+    end
+    ChatRoom.get_private_chat_room(friend, self)
+  end
+
+  # Members with an accepted Kobul between them (either one sent it)
+  def kobul_connected_with?(friend)
+    Friendship.where('(friendable_id = ? AND friend_id = ?) OR (friendable_id = ? AND friend_id = ?)',
+                     id, friend.id, friend.id, id).where(status: 1).exists?
   end
 
   def friend_chat_request(friend)

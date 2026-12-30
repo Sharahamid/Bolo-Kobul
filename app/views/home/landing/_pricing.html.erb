@@ -6,7 +6,7 @@
       <h4><%= t('bkx.pricing.title') %></h4>
       <p><%= t('bkx.pricing.subtitle') %></p>
     </div>
-    <div class="bk-pricing-grid">
+    <div class="bk-pricing-grid bk-pricing-grid--two">
       <div class="bk-price-card bk-price-card--free">
         <div class="bk-price-name"><%= t('bkx.pricing.free_title') %></div>
         <div class="bk-price-amount">৳<%= local_digits(0) %></div>
@@ -20,12 +20,6 @@
         <div class="bk-price-amount"><%= butterflies_label(c[:n1]) %></div>
         <% if c[:price] > 0 %><div class="bk-price-sub"><%= t('bkx.pricing.about', amount: taka(c[:n1] * c[:price])) %></div><% end %>
         <p><%= t('bkx.pricing.kobul1_text') %></p>
-      </div>
-      <div class="bk-price-card">
-        <div class="bk-price-name"><%= t('bkx.pricing.kobul2_title') %></div>
-        <div class="bk-price-amount"><%= butterflies_label(c[:n2]) %></div>
-        <% if c[:price] > 0 %><div class="bk-price-sub"><%= t('bkx.pricing.about', amount: taka(c[:n2] * c[:price])) %></div><% end %>
-        <p><%= t('bkx.pricing.kobul2_text') %></p>
       </div>
     </div>
     <% if c[:price] > 0 %>

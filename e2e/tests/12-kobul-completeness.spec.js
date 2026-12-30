@@ -29,6 +29,6 @@ test.describe('Profile completeness and Kobuls', () => {
     expect(await response.text()).toContain('Complete at least 80% of your profile to send a Kobul');
     // No Kobul was sent
     await page.goto(`/marriage_profiles/${members.carol}/profile_info`);
-    await expect(page.getByText('Kobul (1)')).toBeVisible();
+    await expect(page.getByText('Send Kobul').first()).toBeVisible();
   });
 });

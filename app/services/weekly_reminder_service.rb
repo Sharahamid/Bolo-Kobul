@@ -139,7 +139,7 @@ class WeeklyReminderService
   end
 
   # Kobuls sent to this member that still wait for their answer: 2nd Kobuls first (they
-  # lead to chat), then 1st Kobuls, the one closest to expiring first
+  # lead to chat), then Kobuls, the one closest to expiring first
   def waiting_kobuls(profile)
     hidden = User.deactivated_users_profile_ids
     second = MarriageProfile.where(id: profile.chat_friendships.where(status: 1).select(:chat_friend_id))
