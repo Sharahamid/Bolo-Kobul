@@ -33,9 +33,14 @@
       <div class="bk-dash-sec">
         <h3><%= t('bkx.dash.matches_title') %></h3>
         <div class="bk-dash-sec__r">
-          <%= link_to t('bkx.dash.see_all'), search_page_marriage_profile_path(me) %>
-          <button type="button" class="bk-dash-arr" data-dir="-1" aria-label="<%= t('bkx.dash.prev') %>">‹</button>
-          <button type="button" class="bk-dash-arr" data-dir="1" aria-label="<%= t('bkx.dash.next') %>">›</button>
+          <% if recs.size > 2 %>
+            <button type="button" class="bk-dash-seeall" data-all="<%= t('bkx.dash.see_all_n', n: local_digits(recs.size)) %>" data-fewer="<%= t('bkx.dash.show_fewer') %>"><%= t('bkx.dash.see_all_n', n: local_digits(recs.size)) %></button>
+          <% end %>
+          <span class="bk-dash-pager">
+            <button type="button" class="bk-dash-arr" data-dir="-1" aria-label="<%= t('bkx.dash.prev') %>"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="bk-dash-page" aria-live="polite"></span>
+            <button type="button" class="bk-dash-arr" data-dir="1" aria-label="<%= t('bkx.dash.next') %>"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </span>
         </div>
       </div>
       <% unless me.ready_for_kobul? %>
@@ -55,7 +60,10 @@
               <div class="bk-mcard__pic">
                 <%= link_to profile_info_marriage_profile_path(p), tabindex: -1, 'aria-hidden': true do %>
                   <% if p.profile_image.present? %>
-                    <%= image_tag (p.profile_image.large_profile_thumb.url.presence || p.profile_image.url), alt: '', loading: 'lazy' %>
+                    <% photo = p.profile_image.large_profile_thumb.url.presence || p.profile_image.url %>
+                    <%# The whole photo is shown (never cut off); a soft blurred copy fills the sides %>
+                    <span class="bk-mcard__bg" style="background-image:url('<%= photo %>')"></span>
+                    <%= image_tag photo, alt: '', loading: 'lazy' %>
                   <% else %>
                     <span class="bk-mcard__none"><svg width="84" height="84" viewBox="0 0 24 24" fill="#D8BF8E" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span>
                   <% end %>

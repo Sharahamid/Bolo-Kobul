@@ -1,26 +1,34 @@
 <script>
-  // Today's matches: as many cards as fit (2 to 4), the rest behind ‹ › (no scroll bar)
+  // Today's matches: as many cards as fit (2 to 4), the rest behind ‹ › (no scroll bar).
+  // "See all" shows every card at once; "Show fewer" goes back to pages.
   (function () {
     var box = document.querySelector('.bk-dash-matches');
     var track = box && box.querySelector('.bk-dash-track');
     if (!track) return;
     var cards = Array.prototype.slice.call(track.querySelectorAll('.bk-mcard'));
+    var pager = box.querySelector('.bk-dash-pager');
     var prev = box.querySelector('.bk-dash-arr[data-dir="-1"]');
     var next = box.querySelector('.bk-dash-arr[data-dir="1"]');
-    var page = 0, per = 3;
+    var label = box.querySelector('.bk-dash-page');
+    var all = box.querySelector('.bk-dash-seeall');
+    var page = 0, per = 3, showAll = false;
+    function digits(n) { return document.documentElement.lang === 'bn' ? String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) : n; }
     function layout() {
       var w = track.clientWidth || box.clientWidth;
       per = Math.max(2, Math.min(4, Math.floor((w + 12) / 200)));
       track.style.setProperty('--per', per);
       var pages = Math.max(1, Math.ceil(cards.length / per));
       if (page > pages - 1) page = pages - 1;
-      cards.forEach(function (c, i) { c.hidden = Math.floor(i / per) !== page; });
-      prev.hidden = next.hidden = pages < 2;
+      cards.forEach(function (c, i) { c.hidden = !showAll && Math.floor(i / per) !== page; });
+      pager.hidden = showAll || pages < 2;
       prev.disabled = page === 0;
       next.disabled = page >= pages - 1;
+      label.textContent = digits(page + 1) + ' / ' + digits(pages);
+      if (all) { all.textContent = showAll ? all.dataset.fewer : all.dataset.all; all.hidden = cards.length <= per; }
     }
     prev.addEventListener('click', function () { page--; layout(); });
     next.addEventListener('click', function () { page++; layout(); });
+    if (all) all.addEventListener('click', function () { showAll = !showAll; page = 0; layout(); if (!showAll) box.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     window.addEventListener('resize', function () { clearTimeout(window.bkDashFit); window.bkDashFit = setTimeout(layout, 120); });
     layout();
   })();

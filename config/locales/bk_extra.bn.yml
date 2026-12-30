@@ -96,6 +96,8 @@ bn:
       choose: "ছবি বেছে নিন"
       change: "ছবি বদলান"
     dash:
+      see_all_n: "সব %{n}টি দেখুন"
+      show_fewer: "কম দেখান"
       hello_morning: "শুভ সকাল, %{name}"
       hello_afternoon: "শুভ অপরাহ্ন, %{name}"
       hello_evening: "শুভ সন্ধ্যা, %{name}"

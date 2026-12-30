@@ -33,17 +33,23 @@
   .bk-dash-sec h3 { margin: 0; font-size: 16px; font-weight: 700; color: #412402; }
   .bk-dash-sec a { color: #A8700A; font-weight: 600; font-size: 13px; text-decoration: none; white-space: nowrap; }
   .bk-dash-sec__r { display: flex; align-items: center; gap: 8px; }
-  .bk-dash-arr { width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 1px solid #E7D4AE; color: #8A5A00; font-size: 17px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
-  .bk-dash-arr:disabled { opacity: .35; cursor: default; }
+  .bk-dash-pager { display: inline-flex; align-items: center; gap: 8px; }
+  .bk-dash-pager[hidden] { display: none; }
+  .bk-dash-arr { width: 38px; height: 38px; border-radius: 50%; background: #FFB627; border: 0; color: #412402; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; box-shadow: 0 3px 10px rgba(201,154,22,.35); }
+  .bk-dash-arr:hover { background: #F0A817; }
+  .bk-dash-arr:disabled { background: #F3EADB; color: #C2B08F; box-shadow: none; cursor: default; }
+  .bk-dash-page { font-size: 13px; font-weight: 700; color: #7A5A2A; min-width: 34px; text-align: center; }
+  .bk-dash-seeall { background: none; border: 0; padding: 0; color: #A8700A; font-weight: 700; font-size: 13.5px; cursor: pointer; text-decoration: underline; white-space: nowrap; }
   .bk-dash-arr[hidden] { display: none; }
   .bk-dash-matches { margin-bottom: 18px; }
   .bk-dash-matches .bk-kobul-unlock { margin: 0 0 12px; }
   .bk-dash-track { display: grid; grid-template-columns: repeat(var(--per, 3), minmax(0, 1fr)); gap: 12px; }
   .bk-mcard { background: #fff; border: 1px solid #EFE4D0; border-radius: 16px; overflow: hidden; min-width: 0; display: flex; flex-direction: column; }
   .bk-mcard[hidden] { display: none; }
-  .bk-mcard__pic { position: relative; height: 150px; background: linear-gradient(160deg, #FBF1DE, #F1E1C2); }
-  .bk-mcard__pic > a { display: block; width: 100%; height: 100%; }
-  .bk-mcard__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bk-mcard__pic { position: relative; height: 190px; background: linear-gradient(160deg, #FBF1DE, #F1E1C2); }
+  .bk-mcard__pic > a { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; }
+  .bk-mcard__bg { position: absolute; inset: -20px; background: center/cover no-repeat; filter: blur(16px) brightness(1.05); opacity: .55; }
+  .bk-mcard__pic img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; }
   .bk-mcard__none { display: flex; width: 100%; height: 100%; align-items: flex-end; justify-content: center; }
   .bk-mcard__pct { position: absolute; top: 8px; left: 8px; }
   .bk-mcard__pct .bk-match-badge, .bk-mcard__pct > * { background: #fff !important; box-shadow: 0 1px 4px rgba(65,36,2,.12); }
@@ -75,7 +81,9 @@
     .bk-dash-ring { flex-basis: 54px; height: 54px; }
     .bk-dash-ring span { width: 42px; height: 42px; font-size: 12.5px; }
     .bk-dash-improve__t h4 { font-size: 13.5px; }
-    .bk-mcard__pic { height: 120px; }
+    .bk-mcard__pic { height: 150px; }
+    .bk-dash-sec__r { gap: 6px; }
+    .bk-dash-arr { width: 34px; height: 34px; }
     .bk-dash-two { grid-template-columns: minmax(0, 1fr); }
     .bk-dash-chats { order: -1; } /* phones: Chats above Kobuls received */
   }

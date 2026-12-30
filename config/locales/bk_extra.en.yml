@@ -97,6 +97,8 @@ en:
       choose: "Choose photo"
       change: "Change photo"
     dash:
+      see_all_n: "See all %{n}"
+      show_fewer: "Show fewer"
       hello_morning: "Good morning, %{name}"
       hello_afternoon: "Good afternoon, %{name}"
       hello_evening: "Good evening, %{name}"

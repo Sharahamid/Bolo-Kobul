@@ -1055,3 +1055,18 @@ body.bk-menu-open .sidebar {
 /* Pricing: Free + Kobul (no 2nd Kobul any more) */
 .bk-pricing-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; margin-left: auto; margin-right: auto; }
 @media (max-width: 700px) { .bk-pricing-grid--two { grid-template-columns: minmax(0, 1fr); } }
+
+/* Phone home: photo, headline, search and "Register free" all fit on one screen */
+@media (max-width: 700px) {
+  .bk-mhero__photo img { height: 24vh; min-height: 140px; max-height: 210px; object-position: center 30%; }
+  .bk-mhero__body { margin-top: -18px; padding: 16px 14px 14px; border-radius: 20px 20px 0 0; }
+  .bk-mhero .bk-hero-promise { font-size: 20px !important; line-height: 1.22; margin-bottom: 4px !important; max-width: 290px; }
+  .bk-mhero .bk-hero-sub { font-size: 11.5px !important; margin-bottom: 10px !important; }
+  .bk-mhero .bk-lookfor { padding: 12px 12px 14px; border-radius: 14px; }
+  .bk-mhero .bk-lookfor__form { gap: 8px 10px; }
+  .bk-mhero .bk-lookfor__field { gap: 2px; }
+  .bk-mhero .bk-lookfor__field label { font-size: 11.5px; }
+  .bk-mhero .bk-lookfor__field select { height: 38px; font-size: 13.5px; border-radius: 9px; }
+  .bk-mhero .bk-lookfor__go { height: 42px; font-size: 15px; margin-top: 2px; }
+  .bk-mhero .bk-hero-join { margin-top: 10px; font-size: 13px; }
+}
