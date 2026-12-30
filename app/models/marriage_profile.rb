@@ -217,10 +217,16 @@ class MarriageProfile < ApplicationRecord
     ChatRoom.get_private_chat_room(friend, self)
   end
 
-  # Members with an accepted Kobul between them (either one sent it)
+  # Members with an accepted Kobul between them (either one sent it).
+  # A Kobul is stored as two rows: the sender's (pending until accepted) and the receiver's,
+  # which is already "1" while the Kobul waits. So it is accepted only when every row
+  # between the two members says accepted (1), never while the sender's row is pending (0).
   def kobul_connected_with?(friend)
-    Friendship.where('(friendable_id = ? AND friend_id = ?) OR (friendable_id = ? AND friend_id = ?)',
-                     id, friend.id, friend.id, id).where(status: 1).exists?
+    return false if friend.nil?
+
+    statuses = Friendship.where('(friendable_id = ? AND friend_id = ?) OR (friendable_id = ? AND friend_id = ?)',
+                                id, friend.id, friend.id, id).pluck(:status).map(&:to_s)
+    statuses.any? && statuses.all? { |st| st == 'accepted' || st == '1' }
   end
 
   def friend_chat_request(friend)
@@ -555,12 +561,10 @@ class MarriageProfile < ApplicationRecord
     occupations.where(working_currently: true, end_date: nil)&.last&.name if occupations.present?
   end
 
+  # Private details (other photos, family names, company): own profile, an accepted Kobul,
+  # or an open chat. Not while a Kobul is only waiting for an answer.
   def more_view?(viewer)
-    true if id == viewer.id ||
-        Friendship.where(friendable_id: id, friend_id: viewer.id, status: 1).exists? ||
-        chat_view?(viewer) ||
-        chat_friendships.where(status: 0).map(&:chat_friend_id).include?(viewer.id) ||
-        viewer.chat_friendships.where(status: 0).map(&:chat_friend_id).include?(id)
+    true if id == viewer.id || kobul_connected_with?(viewer) || chat_view?(viewer)
   end
 
   def chat_view?(viewer)

@@ -130,13 +130,13 @@ test('going back from Preferences to Basics keeps both steps: details, document 
   // Back to Basics: everything saved is shown, including the document
   await page.locator('.bk-back-basics').click();
   await expect(page.locator('.bk-resume-note')).toBeVisible();
+  await allQuestions(page);
   await expect(page.locator('input[name="marriage_profile[nid_or_passport]"]')).toHaveValue(`RES${member.unique}`);
   await expect(page.getByText(/Document uploaded:/)).toBeVisible();
   await expect(page.locator('#bk-dob-year')).toHaveValue('1996');
   await expect(page.locator('select[name="marriage_profile[hometown]"]')).toHaveValue('Dhaka');
 
   // Change one thing and go on: no "already taken", and the Preferences typed are still there
-  await allQuestions(page);
   await page.locator('select[name="marriage_profile[height_inch]"]').selectOption('6');
   await Promise.all([page.waitForNavigation(), page.locator('form#new_marriage_profile button[type="submit"]').click()]);
   await expect(page).toHaveURL(/partner_preferences\/new/);

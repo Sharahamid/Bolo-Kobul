@@ -1,6 +1,6 @@
 # There is no 2nd Kobul any more: an accepted 1st Kobul means the two members can chat.
 # For members already connected:
-# - every accepted 1st Kobul gets both chat connections (accepted) and a private chat room
+# - every accepted Kobul gets both chat connections (accepted) and a private chat room
 # - a 2nd Kobul still waiting for an answer becomes an open chat; the sender's butterflies
 #   that were "In Process" for it are counted as used (the chat they paid for is now open)
 class OpenChatsForAcceptedKobuls < ActiveRecord::Migration[8.1]
@@ -30,10 +30,13 @@ class OpenChatsForAcceptedKobuls < ActiveRecord::Migration[8.1]
 
     # 2. Every accepted 1st Kobul: open the chat both ways
     opened = 0
-    Friendship.where(status: 1).find_each do |f|
-      a = f.friendable_id
-      b = f.friend_id
+    # A Kobul is two rows (sender's and receiver's). The receiver's row is already 1 while it
+    # waits; it is accepted only when every row between the two members is 1.
+    pairs = Friendship.where(status: 1).pluck(:friendable_id, :friend_id).map(&:sort).uniq
+    pairs.each do |a, b|
       next if a.blank? || b.blank? || a == b
+      statuses = Friendship.where(friendable_id: a, friend_id: b).or(Friendship.where(friendable_id: b, friend_id: a)).pluck(:status)
+      next unless statuses.any? && statuses.all? { |st| st.to_i == 1 }
       next unless MarriageProfile.where(id: [a, b]).count == 2
 
       [[a, b], [b, a]].each do |own, other|
