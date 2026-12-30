@@ -22,7 +22,7 @@
 
     <div class="bk-dash-stats">
       <a href="#bk-recommendations" class="bk-dash-stat bk-dash-stat--hl"><b><%= local_digits(recs.size) %></b><span><%= t('bkx.dash.stat_matches') %></span></a>
-      <a href="#bk-dash-kobuls" class="bk-dash-stat"><b><%= local_digits(requested.size) %></b><span><%= t('bkx.dash.stat_kobuls') %></span></a>
+      <a href="#bk-kobul-requests" class="bk-dash-stat"><b><%= local_digits(requested.size) %></b><span><%= t('bkx.dash.stat_kobuls') %></span></a>
       <a href="<%= messages_path %>" class="bk-dash-stat"><b><%= local_digits(chats.size) %></b><span><%= t('bkx.dash.stat_chats') %></span></a>
       <a href="<%= bk_plus_viewed_you_path %>" class="bk-dash-stat"><b><%= local_digits(views) %></b><span><%= t('bkx.dash.stat_views') %></span></a>
     </div>
@@ -111,12 +111,8 @@
     <div class="bk-dash-two">
       <section id="bk-dash-kobuls" class="bk-dash-panel bk-dash-kobuls" style="scroll-margin-top:90px;">
         <div class="bk-dash-sec"><h3><%= t('bkx.dash.kobuls_title') %></h3></div>
-        <% if requested.any? %>
-          <%= render 'home/dashboard/partner_requests' %>
-        <% else %>
-          <%= render 'shared/bk_empty_state', compact: true, icon: 'fa-paper-plane', title: t('bkx.empty.requests_title'), text: t('bkx.empty.requests_text'),
-                     actions: [[t('bkx.empty.complete'), profile_info_marriage_profile_path(me)]] %>
-        <% end %>
+        <%# Always shown: it carries #bk-kobul-requests (the phone bar's Kobuls link) and its own empty message %>
+        <%= render 'home/dashboard/partner_requests' %>
       </section>
       <section class="bk-dash-panel bk-dash-chats">
         <div class="bk-dash-sec"><h3 id="bk-target-chats"><%= t('dashboard.chats') %></h3><%= link_to t('bkx.dash.view_all'), messages_path if chats.any? %></div>
