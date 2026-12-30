@@ -1,120 +1,99 @@
-<div class="card mt-3 mb-3">
-  <div class="card-header d-flex justify-content-between align-items-center" style="background:#fff;">
-    <h5 class="mb-0" style="color:#FFB627; font-weight:700;"><%= t('preference.title') %></h5>
-    <%= link_to edit_partner_preference_path(preference), remote: true,
-                data: {toggle: 'tooltip', placement: 'top'},
-                title: t('preference.edit_title'),
-                class: 'btn btn-sm',
-                style: 'border:1px solid #FFB627; color:#FFB627;' do %>
-      <i class="fa fa-pencil"></i> <%= t('preference.edit') %>
-    <% end %>
+<%# Partner preferences as summary cards (like Shaadi): each line opens the edit form %>
+<% none = t('preference.nothing_selected') %>
+<% list = ->(values, &label) { v = Array(values).reject(&:blank?); v.any? ? v.map(&label).join(', ') : none } %>
+<% default_range = preference.min_age.blank? && preference.max_age.blank? && preference.marriage_profile&.default_age_range %>
+<% age_from = preference.min_age.present? ? years_label(preference.min_age) : (default_range ? years_label(default_range.first) : nil) %>
+<% age_to = preference.max_age.present? ? years_label(preference.max_age) : (default_range ? years_label(default_range.last) : nil) %>
+<% height = ->(ft, inch) { ft.present? ? "#{local_digits(ft)}' #{local_digits(inch.to_i)}\"" : nil } %>
+<% h_from = height.(preference.min_height, preference.min_inch) %>
+<% h_to = height.(preference.max_height, preference.max_inch) %>
+<% range = ->(a, b) { a || b ? [a || '…', b || '…'].join(' – ') : none } %>
+<% cards = [
+     ['💞', t('bkx.prefs.basic'), [
+       [t('preference.looking_for'), preference.gender.present? ? I18n.t("enums.looking_for.#{preference.gender}", default: current_active_profile.gender_translate(preference.gender)) : none],
+       [t('bkx.prefs.age'), range.(age_from, age_to)],
+       [t('bkx.prefs.height'), range.(h_from, h_to)],
+       [t('preference.marital_status'), list.(preference.marital_status) { |m| enum_label(:marriage_profile, :marital_status, m.to_s) }]]],
+     ['🕌', t('bkx.prefs.religion_education'), [
+       [t('preference.religion'), list.(preference.religion) { |r| enum_label(:marriage_profile, :religion, r.to_s) }],
+       [t('preference.education'), preference.highest_education_level.present? ? enum_label(:marriage_profile, :highest_education_level, preference.highest_education_level) : none],
+       [t('bkx.match.profession'), list.(preference.occupations) { |o| occupation_label(o) }],
+       [t('preference.physical_status'), preference.physical_status.present? ? enum_label(:appearance, :physical_status, preference.physical_status) : none]]],
+     ['📍', t('bkx.prefs.location'), [
+       [t('preference.hometown'), list.(preference.hometown) { |d| district_label(d) }],
+       [t('preference.except_hometown'), list.(preference.except_hometown) { |d| district_label(d) }],
+       [t('preference.present_location'), list.(preference.present_location) { |d| district_label(d) }],
+       [t('bkx.match.relocation'), preference.try(:relocation_needed) ? t('bkx.match.relocation_yes') : none]]],
+     ['👨‍👩‍👧', t('bkx.prefs.family'), [
+       [t('preference.family_type'), preference.family_type.present? ? enum_label(:marriage_profile, :family_type, preference.family_type) : none],
+       [t('preference.family_status'), preference.family_status.present? ? enum_label(:marriage_profile, :family_status, preference.family_status) : none],
+       [t('preference.family_values'), preference.family_values.present? ? enum_label(:marriage_profile, :family_values, preference.family_values) : none],
+       [t('preference.blood_group'), list.(preference.blood_group) { |b| b }]]]
+   ] %>
+<% must = Array(preference.try(:must_haves)).reject(&:blank?) %>
+<% edit = edit_partner_preference_path(preference) %>
+<div class="bk-prefs">
+  <div class="bk-prefs__head">
+    <h2><%= t('bkx.prefs.title') %></h2>
+    <%= link_to edit, remote: true, class: 'bk-prefs__btn bk-prefs__btn--gold' do %>✎ <%= t('preference.edit') %><% end %>
   </div>
-  <div class="card-body">
-    <div class="row">
-
-      <div class="col-md-6 col-12">
-        <table class="table table-borderless table-sm">
-          <tbody>
-            <tr>
-              <td class="text-muted" style="width:50%;"><%= t('preference.looking_for') %></td>
-              <td><strong><%= preference.gender.present? ? I18n.t("enums.looking_for.#{preference.gender}", default: current_active_profile.gender_translate(preference.gender)) : '-' %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.min_age') %></td>
-              <% default_range = preference.min_age.blank? && preference.max_age.blank? && preference.marriage_profile&.default_age_range %>
-              <td><strong><%= preference.min_age.present? ? years_label(preference.min_age) : (default_range ? t('bkx.match.age_auto', age: years_label(default_range.first)) : '-') %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.max_age') %></td>
-              <td><strong><%= preference.max_age.present? ? years_label(preference.max_age) : (default_range ? t('bkx.match.age_auto', age: years_label(default_range.last)) : '-') %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.min_height') %></td>
-              <td><strong><%= preference.min_height.present? ? "#{local_digits(preference.min_height)}' #{local_digits(preference.min_inch)}\"" : '-' %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.max_height') %></td>
-              <td><strong><%= preference.max_height.present? ? "#{local_digits(preference.max_height)}' #{local_digits(preference.max_inch)}\"" : '-' %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.physical_status') %></td>
-              <td><strong><%= preference.physical_status.present? ? enum_label(:appearance, :physical_status, preference.physical_status) : t('preference.nothing_selected') %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.religion') %></td>
-              <td><strong><%= preference.religion.present? ? preference.religion.map { |r| enum_label(:marriage_profile, :religion, r.to_s) }.join(', ') : t('preference.nothing_selected') %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.hometown') %></td>
-              <td><strong>
-                <% if preference.hometown.present? && preference.hometown.length > 1 %>
-                  <%= preference.hometown.drop(1).map { |d| district_label(d) }.join(', ') %>
-                <% else %><%= t('preference.nothing_selected') %><% end %>
-              </strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.except_hometown') %></td>
-              <td><strong>
-                <% if preference.except_hometown.present? && preference.except_hometown.length > 0 %>
-                  <%= preference.except_hometown.map { |d| district_label(d) }.join(', ') %>
-                <% else %><%= t('preference.nothing_selected') %><% end %>
-              </strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.present_location') %></td>
-              <td><strong>
-                <% if preference.present_location.present? && preference.present_location.length > 1 %>
-                  <%= preference.present_location.drop(1).map { |d| district_label(d) }.join(', ') %>
-                <% else %><%= t('preference.nothing_selected') %><% end %>
-              </strong></td>
-            </tr>
-          </tbody>
-        </table>
+  <% if preference.marriage_profile == current_active_profile %>
+    <% n = get_recommended_profiles.size %>
+    <div class="bk-prefs__count"><b><%= local_digits(n) %></b><span><strong><%= t('bkx.prefs.count_title') %></strong><%= t('bkx.prefs.count_text') %></span></div>
+  <% end %>
+  <div class="bk-prefs__grid">
+    <% cards.each do |icon, title, rows| %>
+      <section class="bk-prefs__card">
+        <div class="bk-prefs__ch"><h3><i><%= icon %></i><%= title %></h3><%= link_to "✎ #{t('preference.edit')}", edit, remote: true, class: 'bk-prefs__edit' %></div>
+        <% rows.each do |label, value| %>
+          <%= link_to edit, remote: true, class: 'bk-prefs__row' do %>
+            <span><%= label %></span><b><%= value %><em aria-hidden="true">›</em></b>
+          <% end %>
+        <% end %>
+      </section>
+    <% end %>
+    <section class="bk-prefs__card bk-prefs__card--full">
+      <div class="bk-prefs__ch"><h3><i>⭐</i><%= t('bkx.match.must_title') %></h3><%= link_to "✎ #{t('preference.edit')}", edit, remote: true, class: 'bk-prefs__edit' %></div>
+      <p class="bk-prefs__note"><%= t('bkx.prefs.must_note') %></p>
+      <div class="bk-prefs__chips">
+        <% PartnerPreference::MUST_HAVE_OPTIONS.each do |item| %>
+          <span class="bk-prefs__chip<%= ' bk-prefs__chip--on' if must.include?(item) %>"><%= '✓ ' if must.include?(item) %><%= t("bkx.match.items.#{item}") %></span>
+        <% end %>
       </div>
-
-      <div class="col-md-6 col-12">
-        <table class="table table-borderless table-sm">
-          <tbody>
-            <tr>
-              <td class="text-muted" style="width:50%;"><%= t('preference.marital_status') %></td>
-              <td><strong><%= preference.marital_status.present? ? preference.marital_status.map { |m| enum_label(:marriage_profile, :marital_status, m.to_s) }.join(', ') : t('preference.nothing_selected') %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.education') %></td>
-              <td><strong><%= preference.highest_education_level.present? ? enum_label(:marriage_profile, :highest_education_level, preference.highest_education_level) : t('preference.nothing_selected') %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.family_status') %></td>
-              <td><strong><%= preference.family_status.present? ? enum_label(:marriage_profile, :family_status, preference.family_status) : t('preference.nothing_selected') %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.family_values') %></td>
-              <td><strong><%= preference.family_values.present? ? enum_label(:marriage_profile, :family_values, preference.family_values) : t('preference.nothing_selected') %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.family_type') %></td>
-              <td><strong><%= preference.family_type.present? ? enum_label(:marriage_profile, :family_type, preference.family_type) : t('preference.nothing_selected') %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('preference.blood_group') %></td>
-              <td><strong><%= preference.blood_group.present? ? preference.blood_group.join(', ') : t('preference.nothing_selected') %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('bkx.match.profession') %></td>
-              <td><strong><%= Array(preference.occupations).reject(&:blank?).any? ? Array(preference.occupations).reject(&:blank?).map { |o| occupation_label(o) }.join(', ') : t('preference.nothing_selected') %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('bkx.match.relocation') %></td>
-              <td><strong><%= preference.try(:relocation_needed) ? t('bkx.match.relocation_yes') : t('preference.nothing_selected') %></strong></td>
-            </tr>
-            <tr>
-              <td class="text-muted"><%= t('bkx.match.must_title') %></td>
-              <td><strong><%= Array(preference.try(:must_haves)).reject(&:blank?).any? ? Array(preference.must_haves).reject(&:blank?).map { |m| t("bkx.match.items.#{m}") }.join(', ') : t('bkx.match.none') %></strong></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-    </div>
+    </section>
   </div>
 </div>
+<style>
+  .bk-prefs { padding: 16px 16px 22px; background: #FBF7F0; }
+  .bk-prefs__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .bk-prefs__head h2 { margin: 0; font-size: 19px; font-weight: 800; color: #412402; }
+  .bk-prefs__btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 18px; padding: 7px 14px; font-weight: 700; font-size: 12.5px; border: 1px solid #E8A317; color: #8A5A00 !important; background: #fff; text-decoration: none !important; white-space: nowrap; }
+  .bk-prefs__btn--gold { background: #FFB627; border-color: #FFB627; color: #412402 !important; }
+  .bk-prefs__count { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid #F1DDB0; border-radius: 16px; padding: 12px 16px; margin-bottom: 14px; }
+  .bk-prefs__count b { font-size: 26px; font-weight: 800; color: #2E7D32; }
+  .bk-prefs__count span { color: #7A6040; font-size: 13px; line-height: 1.4; }
+  .bk-prefs__count strong { display: block; color: #412402; font-size: 14px; }
+  .bk-prefs__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .bk-prefs__card { background: #fff; border: 1px solid #EFE4D0; border-radius: 16px; padding: 14px 16px 6px; min-width: 0; }
+  .bk-prefs__card--full { grid-column: 1 / -1; padding-bottom: 14px; }
+  .bk-prefs__ch { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .bk-prefs__ch h3 { margin: 0; font-size: 15px; font-weight: 700; color: #412402; display: flex; align-items: center; gap: 9px; }
+  .bk-prefs__ch h3 i { font-style: normal; width: 30px; height: 30px; border-radius: 9px; background: #FFF3D6; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+  .bk-prefs__edit { color: #A8700A !important; font-weight: 700; font-size: 12.5px; text-decoration: none !important; white-space: nowrap; }
+  .bk-prefs__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F5EEDF; text-decoration: none !important; }
+  .bk-prefs__row:last-child { border-bottom: 0; }
+  .bk-prefs__row span { color: #7A6040; font-size: 13px; flex-shrink: 0; }
+  .bk-prefs__row b { font-size: 13.5px; font-weight: 600; color: #412402; display: flex; align-items: center; gap: 10px; text-align: right; min-width: 0; }
+  .bk-prefs__row b em { font-style: normal; color: #C9A86A; font-size: 18px; }
+  .bk-prefs__row:hover b { color: #8A5A00; }
+  .bk-prefs__note { margin: 4px 0 10px; font-size: 12.5px; color: #7A6040; }
+  .bk-prefs__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bk-prefs__chip { border: 1px solid #E6D6B8; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; background: #fff; color: #412402; }
+  .bk-prefs__chip--on { background: #FFF5DC; border-color: #E8A317; font-weight: 700; }
+  @media (max-width: 767.98px) {
+    .bk-prefs { padding: 14px 10px 18px; }
+    .bk-prefs__head h2 { font-size: 17px; }
+    .bk-prefs__grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .bk-prefs__card { padding: 12px 14px 4px; }
+  }
+</style>

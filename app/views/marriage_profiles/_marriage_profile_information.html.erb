@@ -1,18 +1,40 @@
 <style>
-.marriage_information .d-sm-flex { margin-bottom: 2px !important; padding-top: 0 !important; }
-.marriage_information .pt-1 { padding-top: 0 !important; }
-.marriage_information .basic_profile_info, .marriage_information .appearance_info, .marriage_information .profile-info-item { margin-bottom: 2px !important; padding-top: 0 !important; }
-.marriage_information .panel { border-radius: 10px !important; box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important; border: 0.5px solid #f0f0f0 !important; overflow: hidden; margin-bottom: 2px !important; }
-.marriage_information .panel-group { margin-bottom: 2px !important; }
-.marriage_information .panel-heading { background: #ffffff !important; background-image: none !important; padding: 12px 16px !important; border-bottom: none !important; }
-.marriage_information .panel-heading strong { font-size: 13px !important; font-weight: 600 !important; color: #222 !important; font-family: Poppins, 'Noto Serif Bengali', Arial, sans-serif !important; letter-spacing: 0.3px !important; }
-.marriage_information .info-yellow-line { display: none !important; }
-.marriage_information .panel-heading { background: linear-gradient(to right, #FFFBF0, #ffffff) !important; padding: 12px 16px !important; border-bottom: none !important; border-left: 3px solid #FFB627 !important; }
-.marriage_information .panel-default > .panel-heading { background: linear-gradient(to right, #FFFBF0, #ffffff) !important; }
-.marriage_information .panel-body { padding: 8px 12px !important; }
-.marriage_information .table td { padding: 4px 8px !important; }
-.marriage_information .detail-info { padding: 4px !important; }
-.marriage_information .p-2 { padding: 4px !important; }
+/* Profile page: every section is an open card (no clicking to expand); two per row on
+   computers, stacked on phones. Answers show as small label over value, in two columns. */
+.marriage_information { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; background: #FBF7F0; }
+@media (min-width: 768px) {
+  .marriage_information { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .marriage_information > .bk-photos-ad-row, .marriage_information > .bk-pcard-full { grid-column: 1 / -1; }
+}
+.marriage_information > div { margin: 0 !important; padding: 0 !important; min-width: 0; }
+.marriage_information .profile-info-item, .marriage_information .panel-group { margin: 0 !important; padding: 0 !important; }
+.marriage_information .panel { position: relative; background: #fff !important; border: 1px solid #EFE4D0 !important; border-radius: 16px !important; box-shadow: none !important; padding: 0 !important; overflow: hidden; }
+.marriage_information .info-yellow-line, .marriage_information .js-plus-minus,
+.marriage_information .panel-heading a[data-toggle="collapse"] { display: none !important; }
+.marriage_information .panel-heading { background: #fff !important; background-image: none !important; border: 0 !important; padding: 14px 16px 4px !important; }
+.marriage_information .panel-heading .flex-fill { padding: 0 !important; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; }
+.marriage_information .panel-heading strong { font-size: 15px !important; font-weight: 700 !important; color: #412402 !important; }
+.marriage_information .panel-heading span[style*="font-size:18px"] { width: 30px; height: 30px; border-radius: 9px; background: #FFF3D6; display: inline-flex !important; align-items: center; justify-content: center; font-size: 15px !important; margin-right: 9px !important; }
+.marriage_information .panel-heading span[style*="font-size:11px"] { display: none; }
+.marriage_information .panel-collapse, .marriage_information .panel-collapse.collapse { display: block !important; height: auto !important; visibility: visible !important; padding: 4px 16px 14px !important; }
+.marriage_information .panel-body { border: 0 !important; padding: 0 !important; }
+/* Edit / add buttons: a small gold link in the card's top corner */
+.marriage_information .edit-info-btn { position: absolute; top: 12px; right: 12px; z-index: 2; }
+.marriage_information .btn-edit { background: #FFF3D6 !important; color: #8A5A00 !important; border: 0 !important; border-radius: 16px !important; padding: 5px 10px !important; font-size: 12px !important; box-shadow: none !important; }
+.marriage_information .btn-edit i { color: #8A5A00 !important; }
+/* Answers: label above value, two columns */
+.marriage_information table { display: block; width: 100% !important; margin: 0 !important; }
+.marriage_information table tbody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; }
+.marriage_information table tr { display: flex; flex-direction: column; min-width: 0; }
+.marriage_information table td { padding: 0 !important; border: 0 !important; overflow-wrap: anywhere; }
+.marriage_information table td:nth-child(2) { display: none; }
+.marriage_information table td:first-child { font-size: 11.5px; color: #9A7E55; }
+.marriage_information table td:last-child { font-size: 13.5px; font-weight: 600; color: #412402; }
+.marriage_information .info-alignment { display: block !important; }
+.marriage_information .detail-info + .detail-info, .marriage_information .bk-record + .bk-record { border-top: 1px solid #F5EEDF; }
+/* Nothing filled in yet */
+.marriage_information .bk-no-data { margin: 4px 0 0; background: #FFFCF5; border: 1px dashed #E8CF97; border-radius: 12px; padding: 12px 14px; color: #8A6A3A; font-size: 13px; }
+.marriage_information td.bk-blank::after { content: '—'; color: #C9B48E; font-weight: 400; }
 </style>
 
 <%# Every member sees education, job, family and About me. Only after a Kobul is accepted:
@@ -47,8 +69,10 @@
              marriage_profile: marriage_profile %>
   <%= render 'marriage_profiles/cultural_values',
              marriage_profile: marriage_profile %>
-  <%= render 'marriage_profiles/about_myself',
-             marriage_profile: marriage_profile %>
+  <div class="bk-pcard-full">
+    <%= render 'marriage_profiles/about_myself',
+               marriage_profile: marriage_profile %>
+  </div>
 </div>
 
 <script>

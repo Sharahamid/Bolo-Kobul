@@ -193,8 +193,8 @@ en:
       preference: Preference
       orders: Orders
       profile_details: Profile Details
-    photos_tip_title: Profiles with photos get 3x more responses.
-    photos_tip_text: Add a clear, recent photo to attract better matches.
+    photos_tip_title: "Profiles with photos get far more replies."
+    photos_tip_text: "Add a clear, recent photo. Your extra photos are seen only after you accept a Kobul."
   kobul:
     kobul_1: "🦋 Send Kobul"
     accept: "🦋 Accept & chat"

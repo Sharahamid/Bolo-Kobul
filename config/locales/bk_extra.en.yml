@@ -122,6 +122,22 @@ en:
       sub: "Three short steps, about two minutes. Your details stay private."
       have_account: "Already a member?"
       login: "Log in"
+    prefs:
+      title: "Partner preferences"
+      basic: "Basic"
+      age: "Age"
+      height: "Height"
+      religion_education: "Religion & education"
+      location: "Location"
+      family: "Family"
+      count_title: "matches for you today"
+      count_text: "Based on the preferences below. Tap any line to change it."
+      must_note: "Profiles that don't meet these are shown last, with a lower match %."
+    photos:
+      main_add: "Add your main photo"
+      main_sub: "Shown on your profile card"
+      slot: "Photo %{n}"
+      change: "Change"
     lookfor:
       title: "Find matches"
       looking_for: "I'm looking for a"

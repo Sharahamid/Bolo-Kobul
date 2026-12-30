@@ -1,56 +1,96 @@
-<% if marriage_profile.id == current_active_profile.id && !marriage_profile.photo_1.present? %>
-<div style="background:#fffbea; border:1px solid #FFB627; border-radius:8px; padding:10px 14px; font-size:12px; color:#412402; margin-bottom:12px;">
-  📸 <strong><%= t('dashboard.photos_tip_title') %></strong> <%= t('dashboard.photos_tip_text') %>
-</div>
-<% end %>
-<div class="d-sm-flex flex-sm-column pt-1">
-  <div class="flex-sm-row">
-    <% (1..3).each do |index| %>
-      <div class="personal-photo flex-sm-column">
-        <% if marriage_profile.send("photo_#{index}").present? %>
-          <% own = marriage_profile.id == current_active_profile.id %>
-          <span class="<%= 'bk-wm' unless own %>" style="cursor:pointer;" onclick="$('#photo-modal-<%= index %>').modal('show');">
-            <%= image_tag marriage_profile.send("photo_#{index}").url(:thumb), class: 'img-thumbnail small-thumbnail' %>
-          </span>
-
-          <div class="modal fade" id="photo-modal-<%= index %>" role="dialog">
-            <div class="modal-dialog modal-lg">
-              <!--Modal Content-->
-              <div class="modal-content">
-                <div class="modal-header">
-                  <span class="<%= 'bk-wm' unless own %>"><%= image_tag marriage_profile.send("photo_#{index}").url(:large_thumb), class: 'img-thumbnail' %></span>
+<%# Photos on a profile page. Own profile: the main photo (the one on the profile card,
+    uploaded through the left column's camera) beside a short tip and three photo boxes.
+    Other members: only the photos that are there. %>
+<% own = marriage_profile.id == current_active_profile.id %>
+<% filled = (1..3).select { |i| marriage_profile.send("photo_#{i}").present? } %>
+<% if own || filled.any? %>
+<div class="bk-pphotos<%= ' bk-pphotos--own' if own %>">
+  <% if own %>
+    <% main = marriage_profile.profile_image.present? %>
+    <button type="button" class="bk-pphotos__main" onclick="var i = document.getElementById('js-profile-image-upload'); if (i) i.click();">
+      <% if main %>
+        <%= image_tag marriage_profile.profile_image.url(:large_profile_thumb), alt: '' %>
+        <span class="bk-pphotos__change"><%= t('bkx.photos.change') %></span>
+      <% else %>
+        <span class="bk-pphotos__cam" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#412402" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+        <strong><%= t('bkx.photos.main_add') %></strong>
+        <small><%= t('bkx.photos.main_sub') %></small>
+      <% end %>
+    </button>
+  <% end %>
+  <div class="bk-pphotos__side">
+    <% if own %>
+      <div class="bk-pphotos__tip"><b><%= t('dashboard.photos_tip_title') %></b> <%= t('dashboard.photos_tip_text') %></div>
+    <% end %>
+    <div class="bk-pphotos__slots">
+      <% (1..3).each do |index| %>
+        <% photo = marriage_profile.send("photo_#{index}") %>
+        <% next unless photo.present? || own %>
+        <div class="bk-pphotos__slot<%= ' bk-pphotos__slot--empty' unless photo.present? %>">
+          <% if photo.present? %>
+            <span class="<%= 'bk-wm' unless own %>" style="cursor:pointer; display:block; width:100%; height:100%;" onclick="$('#photo-modal-<%= index %>').modal('show');">
+              <%= image_tag photo.url(:thumb), alt: '' %>
+            </span>
+            <div class="modal fade" id="photo-modal-<%= index %>" role="dialog">
+              <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <span class="<%= 'bk-wm' unless own %>"><%= image_tag photo.url(:large_thumb), class: 'img-thumbnail' %></span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        <% elsif marriage_profile.id == current_active_profile.id %>
-          <%= image_tag 'bk-upload-photo.png', class: 'img-thumbnail', style: 'width:100%; max-width:150px; height:auto; aspect-ratio:1/1; object-fit:contain; background:#fff; padding:22px 8px 8px;' %>
-        <% end %>
-
-        <% if marriage_profile.id == current_active_profile.id %>
-          <%= form_for current_active_profile, url: change_photo_marriage_profile_path(current_active_profile),
-                       method: :patch, remote: true do |f| %>
-
-            <div class="camera-icon-area">
-              <i class="fa fa-camera photo-upload"></i>
-              <%= f.file_field "photo_#{index}", id: "js-photo-upload-#{index}", class: 'photo-input-field' %>
+            <% if own %><label for="js-photo-upload-<%= index %>" class="bk-pphotos__change"><%= t('bkx.photos.change') %></label><% end %>
+          <% else %>
+            <label for="js-photo-upload-<%= index %>" class="bk-pphotos__add"><b>+</b><%= t('bkx.photos.slot', n: local_digits(index + 1)) %></label>
+          <% end %>
+          <% if own %>
+            <%= form_for current_active_profile, url: change_photo_marriage_profile_path(current_active_profile),
+                         method: :patch, remote: true, html: { class: 'bk-pphotos__form' } do |f| %>
+              <%= f.file_field "photo_#{index}", id: "js-photo-upload-#{index}", class: 'photo-input-field', accept: 'image/jpeg,image/png,image/gif' %>
               <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
               <%= f.submit class: 'd-none', id: "js-photo-submit-#{index}" %>
-            </div>
+            <% end %>
           <% end %>
-        <% end %>
-      </div>
-
-      <script type="text/javascript" charset="utf-8">
-  // Runs once the page's scripts are ready (they load without holding up the page)
-  bkReady(function () {
-          $(function () {
-              $('#js-photo-upload-<%= index %>').change(function () {
-                  $('#js-photo-submit-<%= index %>').click();
-              });
-          });
-        });
-</script>
-    <% end %>
+        </div>
+      <% end %>
+    </div>
   </div>
 </div>
+<% end %>
+<% if own %>
+<script>
+  // A chosen photo is sent straight away
+  (function () {
+    [1, 2, 3].forEach(function (i) {
+      var input = document.getElementById('js-photo-upload-' + i);
+      if (input) input.addEventListener('change', function () { document.getElementById('js-photo-submit-' + i).click(); });
+    });
+  })();
+</script>
+<% end %>
+<style>
+  .bk-pphotos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; background: #fff; border: 1px solid #EFE4D0; border-radius: 16px; padding: 14px; margin: 0 0 4px; }
+  .bk-pphotos--own { grid-template-columns: 190px minmax(0, 1fr); }
+  .bk-pphotos__main { position: relative; border: 2px dashed #E3C78F; border-radius: 14px; background: #FFF6E3; min-height: 190px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; overflow: hidden; color: #8A5A00; }
+  .bk-pphotos__main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bk-pphotos__main strong { font-size: 13px; }
+  .bk-pphotos__main small { font-size: 11.5px; color: #A08660; }
+  .bk-pphotos__cam { width: 44px; height: 44px; border-radius: 50%; background: #FFB627; display: flex; align-items: center; justify-content: center; }
+  .bk-pphotos__side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .bk-pphotos__tip { background: #FFF8E6; border: 1px solid #F7DFA6; border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #7A5A2A; line-height: 1.45; }
+  .bk-pphotos__tip b { color: #412402; }
+  .bk-pphotos__slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; flex: 1; }
+  .bk-pphotos__slot { position: relative; border-radius: 12px; overflow: hidden; min-height: 110px; aspect-ratio: 1 / 1; max-height: 170px; background: #FFFCF5; border: 1px solid #EFE4D0; }
+  .bk-pphotos__slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bk-pphotos__slot--empty { border: 1.5px dashed #E3C78F; }
+  .bk-pphotos__add { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #B08A45; font-size: 12px; cursor: pointer; margin: 0; }
+  .bk-pphotos__add b { font-size: 24px; color: #E8A317; line-height: 1; }
+  .bk-pphotos__change { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.94); color: #8A5A00; border-radius: 12px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; margin: 0; }
+  .bk-pphotos__form { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+  @media (max-width: 767.98px) {
+    .bk-pphotos--own { grid-template-columns: minmax(0, 1fr); }
+    .bk-pphotos__main { min-height: 150px; }
+    .bk-pphotos__slot { min-height: 84px; }
+  }
+</style>
