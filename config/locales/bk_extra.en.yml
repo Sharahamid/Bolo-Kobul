@@ -393,7 +393,7 @@ en:
       title: "What are butterflies? 🦋"
       l1: "Butterflies are how you send and accept Kobuls on Bolo Kobul."
       l2: "A Kobul uses %{n1}. If they accept, a private chat opens and you both see each other's full profile. It comes back if they decline or you cancel."
-      l3: "Accepting a Kobul also uses %{n1}. There is nothing more to pay to chat."
+      l3: "Accepting a Kobul uses butterflies too. Chatting has no extra cost."
       l4: "Balance = butterflies you can use now. In process = butterflies on hold for Kobuls waiting for a reply."
       l5: "Members who register for themselves (Self) get %{free} free butterflies."
       got_it: "Got it"
