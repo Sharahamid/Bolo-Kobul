@@ -8,6 +8,12 @@
   &--facebook { background: #1877F2; color: #fff; border: 1px solid #1877F2; &:hover { background: #166fe5; } }
   svg { flex-shrink: 0; }
 }
+.bk-social-row {
+  /* Registration step 3: Google and Facebook side by side, compact */
+  display: flex; gap: 10px;
+  .bk-social-btn { flex: 1 1 0; width: auto; height: 38px; font-size: 13px; padding: 0 10px; gap: 8px; border-radius: 10px; }
+  .bk-social-btn svg { width: 16px; height: 16px; }
+}
 .bk-social-or {
   display: flex; align-items: center; gap: 10px; margin: 12px 0; color: #999; font-size: 12px;
   &::before, &::after { content: ''; flex: 1; height: 1px; background: #e6e6e6; }

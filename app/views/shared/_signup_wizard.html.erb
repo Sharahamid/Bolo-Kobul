@@ -66,9 +66,11 @@
     <div data-bk-step="3">
       <% if SocialLogin.providers.any? %>
         <div class="bk-social-login bk-social-login--signup">
-          <% SocialLogin.providers.each do |provider| %>
-            <%= render 'shared/social_login_button', provider: provider, form_id: "bk-social-#{provider}" %>
-          <% end %>
+          <div class="bk-social-row">
+            <% SocialLogin.providers.each do |provider| %>
+              <%= render 'shared/social_login_button', provider: provider, form_id: "bk-social-#{provider}", short: true %>
+            <% end %>
+          </div>
           <div class="bk-social-or"><span><%= t('social.or_register_email') %></span></div>
         </div>
       <% end %>
