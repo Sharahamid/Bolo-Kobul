@@ -3,6 +3,11 @@
 # is shown as written.
 module FlashBanglaHelper
   FLASH_BANGLA = {
+    'Kobul accepted! You can now chat.' => 'কবুল গ্রহণ করা হয়েছে! এখন চ্যাট করতে পারবেন।',
+    'Chatting opens when you send a Kobul to a profile you like and they accept it' =>
+      'পছন্দের প্রোফাইলে কবুল পাঠান, তিনি গ্রহণ করলেই চ্যাট খুলে যাবে',
+    'Send a Kobul first. When it is accepted, you can chat straight away.' =>
+      'আগে কবুল পাঠান। গৃহীত হলেই সঙ্গে সঙ্গে চ্যাট করতে পারবেন।',
     'Your chatting option will be open after you send 2 Kobuls to a profile you like, and they accept it' =>
       'পছন্দের প্রোফাইলে ২টি কবুল পাঠানোর পর তারা গ্রহণ করলেই চ্যাট চালু হবে',
     'Marriage Information added successfully.' => 'বিয়ে-সংক্রান্ত তথ্য যোগ হয়েছে।',
