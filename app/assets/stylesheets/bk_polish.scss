@@ -1006,7 +1006,7 @@ body.bk-menu-open .sidebar {
 .bk-lookfor__field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .bk-lookfor__field label { font-size: 12.5px; font-weight: 600; color: #5A3A0A; margin: 0; }
 .bk-lookfor__field select { height: 44px; border: 1px solid #E3D3B5; border-radius: 10px; background: #fff; padding: 0 10px; font-size: 14px; color: #412402; width: 100%; }
-.bk-lookfor__ages, .bk-lookfor__go { grid-column: 1 / -1; }
+.bk-lookfor__field:first-child, .bk-lookfor__ages, .bk-lookfor__go { grid-column: 1 / -1; }
 .bk-lookfor__agepair { display: flex; align-items: center; gap: 8px; }
 .bk-lookfor__agepair select { flex: 1 1 0; }
 .bk-lookfor__agepair span { font-size: 13px; color: #7A5A2A; }
