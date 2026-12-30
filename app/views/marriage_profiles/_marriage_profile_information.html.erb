@@ -26,12 +26,17 @@
 .marriage_information table { display: block; width: 100% !important; margin: 0 !important; }
 .marriage_information table tbody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; }
 .marriage_information table tr { display: flex; flex-direction: column; min-width: 0; }
-.marriage_information table td { padding: 0 !important; border: 0 !important; overflow-wrap: anywhere; }
+.marriage_information table td { padding: 0 !important; border: 0 !important; width: auto !important; max-width: none !important; min-width: 0; overflow-wrap: break-word; word-break: normal !important; }
 .marriage_information table td:nth-child(2) { display: none; }
 .marriage_information table td:first-child { font-size: 11.5px; color: #9A7E55; }
 .marriage_information table td:last-child { font-size: 13.5px; font-weight: 600; color: #412402; }
 .marriage_information .info-alignment { display: block !important; }
 .marriage_information .detail-info + .detail-info, .marriage_information .bk-record + .bk-record { border-top: 1px solid #F5EEDF; }
+@media (max-width: 767.98px) {
+  .marriage_information { padding: 10px; gap: 10px; }
+  .marriage_information .panel-body { padding-right: 40px !important; }
+  .marriage_information table tbody { gap: 10px 12px; }
+}
 /* Nothing filled in yet */
 .marriage_information .bk-no-data { margin: 4px 0 0; background: #FFFCF5; border: 1px dashed #E8CF97; border-radius: 12px; padding: 12px 14px; color: #8A6A3A; font-size: 13px; }
 .marriage_information td.bk-blank::after { content: '—'; color: #C9B48E; font-weight: 400; }
