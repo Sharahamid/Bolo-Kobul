@@ -12,14 +12,14 @@ test.describe('Profile completeness and Kobuls', () => {
     await page.goto(`/marriage_profiles/${members.dave}/dashboard`);
     await expect(page.locator('.bk-kobul-unlock')).toContainText('Reach 80% to send Kobuls.');
     await expect(page.getByText('to get recommendations')).toHaveCount(0);
-    // The dashboard lists the sections still to fill in as short links (no percentages)
-    const todo = page.locator('.bk-dash-chips');
-    await expect(page.locator('.bk-dash-improve .bk-dash-ring')).toBeVisible();
-    await expect(todo.locator('.bk-dash-chip', { hasText: 'Education' })).toHaveCount(1);
-    await expect(todo.locator('.bk-dash-chip', { hasText: 'Family Details' })).toHaveCount(1);
+    // The left column lists the sections still to fill in as short links (no percentages)
+    const todo = page.locator('.bk-todo');
+    await expect(todo).toContainText('Complete your profile');
+    await expect(todo.locator('.bk-todo-link', { hasText: 'Education' })).toHaveCount(1);
+    await expect(todo.locator('.bk-todo-link', { hasText: 'Family Details' })).toHaveCount(1);
     await expect(todo).not.toContainText('%');
     // A link opens that section's form on the profile page
-    await todo.locator('.bk-dash-chip', { hasText: 'Occupation' }).click();
+    await todo.locator('.bk-todo-link', { hasText: 'Occupation' }).click();
     await expect(page).toHaveURL(/profile_info/); // the #update-occupation part is removed once the form opens
     await expect(page.locator('#global_update_modal_sm')).toBeVisible();
     await page.goto(`/marriage_profiles/${members.dave}/dashboard`);

@@ -28,26 +28,6 @@
     </div>
 
     <% pct = me.profile_completeness.to_i %>
-    <% todo = me.sections_to_update %>
-    <% if todo.any? %>
-      <% items = me.completeness_items %>
-      <% reward_key = todo.include?(:photo) ? 'reward_photo' : (todo.include?(:id_document) ? 'reward_id' : 'reward_default') %>
-      <div class="bk-dash-improve">
-        <div class="bk-dash-ring" style="--p:<%= [pct, 100].min %>"><span><%= local_digits(pct) %>%</span></div>
-        <div class="bk-dash-improve__t">
-          <h4><%= t("bkx.todo.#{reward_key}") %></h4>
-          <p><%= t('bkx.todo.progress', done: local_digits(items.count { |i| i[:done] }), total: local_digits(items.size)) %></p>
-          <div class="bk-dash-chips">
-            <% todo.each do |section| %>
-              <% label_key = { education: me.academic_informations.exists? ? :education_more : :education,
-                              family: me.family_members.exists? ? :family_more : :family }[section] || section %>
-              <%= link_to "+ #{t("dashboard.todo.#{label_key}")}", profile_info_marriage_profile_path(me, anchor: "update-#{section.to_s.dasherize}"), class: 'bk-dash-chip' %>
-            <% end %>
-          </div>
-        </div>
-        <%= link_to t('dashboard.complete_profile'), profile_info_marriage_profile_path(me), class: 'bk-dash-btn bk-dash-btn--gold bk-dash-improve__btn' %>
-      </div>
-    <% end %>
 
     <section id="bk-recommendations" class="bk-dash-matches" style="scroll-margin-top:90px;">
       <div class="bk-dash-sec">
