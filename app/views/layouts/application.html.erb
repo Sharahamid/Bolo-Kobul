@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>">
 <head>
-  <% page_title = content_for?(:title) ? "#{yield(:title)} | Bolo Kobul" : 'Bolo Kobul - Find Your Life Partner' %>
+  <%# content_for already escaped the title: keep it marked safe so "&" isn't shown as "&amp;" %>
+  <% page_title = content_for?(:title) ? safe_join([yield(:title), ' | Bolo Kobul']) : 'Bolo Kobul - Find Your Life Partner' %>
   <% page_description = content_for?(:meta_description) ? yield(:meta_description) : "Bangladesh’s trusted matrimony and matchmaking site. FREE registration, verified profiles, private chat and the unique 3 Kobul system, with full privacy." %>
   <title><%= page_title %></title>
   <%= favicon_link_tag 'bk.png' %>
