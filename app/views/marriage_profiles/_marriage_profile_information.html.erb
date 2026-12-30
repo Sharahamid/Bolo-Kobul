@@ -28,6 +28,7 @@
    (the old page split them into two tables, which left half-empty rows). */
 .marriage_information .info-alignment { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 16px; }
 .marriage_information .info-alignment > table, .marriage_information .info-alignment tbody { display: contents !important; }
+.marriage_information .info-alignment > :not(table) { display: none !important; }
 .marriage_information table { margin: 0 !important; padding: 0 !important; }
 .marriage_information table tr { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 0 !important; margin: 0 !important; }
 .marriage_information table tr.bk-empty-row { display: none; }
@@ -52,7 +53,8 @@
     var own = <%= (marriage_profile.id == current_active_profile.id).to_json %>;
     document.querySelectorAll('.marriage_information table tr').forEach(function (tr) {
       var tds = tr.querySelectorAll('td');
-      if (!tds.length) { tr.classList.add('bk-empty-row'); return; }
+      if (!tds.length || !tr.textContent.trim()) { tr.classList.add('bk-empty-row'); return; }
+      if (tds.length > 1 && !tds[0].textContent.trim()) { tr.classList.add('bk-empty-row'); return; }
       var v = tds[tds.length - 1];
       if (tds.length > 1 && !v.textContent.trim() && !v.querySelector('img,a,i')) {
         if (own) v.classList.add('bk-blank'); else tr.classList.add('bk-empty-row');

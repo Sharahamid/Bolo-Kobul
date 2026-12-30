@@ -270,27 +270,6 @@ div.pagination,
   }
 }
 
-@media (max-width: 575.98px) {
-  .detail-info .info-alignment {
-    display: block !important;
-
-    table {
-      display: table !important;
-      width: 100% !important;
-      table-layout: fixed;
-      margin: 0 !important;
-      padding: 0 !important;
-
-      td {
-        max-width: none !important;
-        padding: 7px 4px !important;
-        font-size: 14px;
-      }
-      td:first-child { width: 42%; padding-left: 0 !important; }
-      td:nth-child(2) { width: 14px; text-align: center; color: #c9b896; }
-    }
-  }
-}
 
 // ---- Notifications list -------------------------------------------------------
 // Even padding (no empty strip at the bottom), comfortable text size, the dot in
