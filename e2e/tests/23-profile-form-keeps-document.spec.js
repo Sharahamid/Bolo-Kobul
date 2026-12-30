@@ -112,10 +112,20 @@ test('going back from Preferences to Basics keeps both steps: details, document 
   await expect(page).toHaveURL(/partner_preferences\/new/);
 
   // Something typed on the Preferences step, and the height limits
-  await page.locator('input[name="partner_preference[min_age]"]').fill('23');
-  await page.locator('input[name="partner_preference[max_age]"]').fill('31');
-  await expect(page.locator('input[name="partner_preference[min_height]"]')).toHaveAttribute('max', '6');
-  await expect(page.locator('input[name="partner_preference[max_height]"]')).toHaveAttribute('max', '9');
+  // Step by step now: step 1 of 4, ages are dropdowns
+  await expect(page.locator('form#new_partner_preference .bk-wz-n')).toHaveText('Step 1 of 4');
+  await page.locator('select[name="partner_preference[min_age]"]').selectOption('23');
+  await page.locator('select[name="partner_preference[max_age]"]').selectOption('31');
+  // Heights are one dropdown each (4' 0" to 7' 0"), filling the feet and inch fields
+  await page.locator('[data-bk-all]').click();
+  await page.locator('select[name="pp_min_h"]').selectOption({ label: `5' 2"` });
+  await expect(page.locator('input[name="partner_preference[min_height]"]')).toHaveValue('5');
+  await expect(page.locator('input[name="partner_preference[min_inch]"]')).toHaveValue('2');
+  await expect(page.locator('select[name="pp_max_h"] option').last()).toHaveText(`7' 0"`);
+  // Family choices are tap buttons, with "Doesn't matter"
+  await expect(page.locator('.bk-pill', { hasText: "Doesn't matter" }).first()).toBeVisible();
+  const shot = await page.screenshot({ type: 'jpeg', quality: 50, fullPage: true });
+  console.log(`PREVIEW-PREFS ${shot.toString('base64')} END-PREVIEW`);
 
   // Back to Basics: everything saved is shown, including the document
   await page.locator('.bk-back-basics').click();
@@ -130,8 +140,8 @@ test('going back from Preferences to Basics keeps both steps: details, document 
   await page.locator('select[name="marriage_profile[height_inch]"]').selectOption('6');
   await Promise.all([page.waitForNavigation(), page.locator('form#new_marriage_profile button[type="submit"]').click()]);
   await expect(page).toHaveURL(/partner_preferences\/new/);
-  await expect(page.locator('input[name="partner_preference[min_age]"]')).toHaveValue('23');
-  await expect(page.locator('input[name="partner_preference[max_age]"]')).toHaveValue('31');
+  await expect(page.locator('select[name="partner_preference[min_age]"]')).toHaveValue('23');
+  await expect(page.locator('select[name="partner_preference[max_age]"]')).toHaveValue('31');
 
   // A completely new profile can still be started
   await page.goto('/marriage_profiles/new?locale=en');

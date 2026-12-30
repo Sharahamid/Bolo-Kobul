@@ -1,9 +1,17 @@
-<%= form_for preference, remote: preference.new_record? ? false : true do |f| %>
+<%# New preference (after the profile Basics): step by step, like the registration.
+    Editing later (the pop-up): everything on one page. %>
+<% wizard = preference.new_record? %>
+<% step = ->(n) { wizard ? raw(%( data-bk-step="#{n}")) : '' } %>
+<% wz_html = wizard ? { 'data-bk-wizard': true,
+                        'data-bk-titles': (1..4).map { |i| t("bkx.ppwz.t#{i}") }.to_json,
+                        'data-bk-subs': (1..4).map { |i| t("bkx.ppwz.s#{i}") }.to_json } : {} %>
+<%= form_for preference, remote: preference.new_record? ? false : true, html: wz_html do |f| %>
   <!-- Modal Header -->
   <%= render 'shared/modal_header', title: t('preference.short_title') unless preference.new_record? %>
 
   <!-- Modal body -->
   <div class=" <%= preference.new_record? ? '' : 'modal-body' %>">
+  <div<%= step.(1) %>>
 
     <div class="form-group">
       <div class="row">
@@ -38,19 +46,16 @@
       <div class="row">
         <div class="col-6 pr-1">
           <%= f.label :min_age %>
-          <%= f.number_field :min_age, min: 18, autocomplete: 'max_age',
-                             class: 'form-control sign_up-input-field',
-                             placeholder: t('preference.age_min_18'), data: {toggle: 'tooltip', placement: 'top'},
-                             title: t('preference.age_min') %>
+          <%= f.select :min_age, (18..70).to_a, { prompt: t('preference.age_min_18') },
+                       class: 'form-control sign_up-input-field', title: t('preference.age_min') %>
           <small class="text-danger">
             <%= f.object.errors[:min_age].present? ? f.object.errors.full_messages_for(:min_age).first : '' %>
           </small>
         </div>
         <div class="col-6 pl-1">
           <%= f.label :max_age, for: 'pp_max_age' %>
-          <%= f.number_field :max_age, id: 'pp_max_age', autocomplete: 'max_age', min: 18, class: 'form-control sign_up-input-field',
-                             placeholder: t('preference.age_max'), data: {toggle: 'tooltip', placement: 'top'},
-                             title: t('preference.age_max') %>
+          <%= f.select :max_age, (18..70).to_a, { prompt: t('preference.age_max') },
+                       id: 'pp_max_age', class: 'form-control sign_up-input-field', title: t('preference.age_max') %>
           <small class="pp-age-error" style="display:none; color:#730E15;"><%= t('preference.age_range_error') %></small>
           <small class="text-danger">
             <%= f.object.errors[:max_age].present? ? f.object.errors[:max_age].first : '' %>
@@ -59,6 +64,21 @@
       </div>
     </div>
 
+    <div class="form-group">
+      <%= f.label :marital_status %>
+      <%= f.select :marital_status,
+                   enum_options(:marriage_profile, :marital_status, (PartnerPreference.values_for_marital_status - [:separated]).sort),
+                   {},
+                   multiple: true,
+                   class: 'form-control sign_up-input-field selectpicker',
+                   title: t('preference.nothing_selected') %>
+      <small class="d-block text-muted" style="font-size:11px; margin-top:3px;"><%= t('preference.choose_many') %></small>
+      <small class="text-danger">
+        <%= f.object.errors[:marital_status].present? ? f.object.errors.full_messages_for(:marital_status).first : '' %>
+      </small>
+    </div>
+  </div>
+  <div<%= step.(2) %>>
     <div class="form-group">
       <%= f.label :hometown, t('preference.hometown') %>
       <%= f.select :hometown,
@@ -153,68 +173,46 @@
 })();
   });
 </script>
-    <div class="form-group">
-      <%= f.label :marital_status %>
-      <%= f.select :marital_status,
-                   enum_options(:marriage_profile, :marital_status, (PartnerPreference.values_for_marital_status - [:separated]).sort),
-                   {},
-                   multiple: true,
-                   class: 'form-control sign_up-input-field selectpicker',
-                   title: t('preference.nothing_selected') %>
-      <small class="d-block text-muted" style="font-size:11px; margin-top:3px;"><%= t('preference.choose_many') %></small>
-      <small class="text-danger">
-        <%= f.object.errors[:marital_status].present? ? f.object.errors.full_messages_for(:marital_status).first : '' %>
-      </small>
-    </div>
 
+  </div>
+  <div<%= step.(3) %>>
+    <% heights = (48..84).map { |i| [%(#{i / 12}' #{i % 12}"), i] } %>
+    <% total = ->(ft, inch) { ft.present? ? ft.to_i * 12 + inch.to_i : nil } %>
     <div class="form-group">
       <div class="row">
         <div class="col-6 pr-1">
-          <%= f.label :min_height %>
-          <%= f.number_field :min_height, min: 3, max: 6,
-                             autocomplete: 'min_height', class: 'form-control sign_up-input-field',
-                             placeholder: t('preference.feet_min'), data: {toggle: 'tooltip', placement: 'top'},
-                             title: t('preference.feet_min') %>
-          <small class="text-danger">
-            <%= f.object.errors[:min_height].present? ? f.object.errors.full_messages_for(:min_height).first : '' %>
-          </small>
+          <label for="pp_min_h"><%= t('bkx.ppwz.height_from') %></label>
+          <%= select_tag :pp_min_h, options_for_select(heights, total.(f.object.min_height, f.object.min_inch)),
+                         include_blank: t('preference.nothing_selected'), class: 'form-control sign_up-input-field', data: { bk_height: 'min' } %>
+          <%= f.hidden_field :min_height %><%= f.hidden_field :min_inch %>
+          <small class="text-danger"><%= f.object.errors.full_messages_for(:min_height).first %></small>
         </div>
         <div class="col-6 pl-1">
-          <%= f.label :min_inch %>
-          <%= f.number_field :min_inch, min: 0, max: 11,
-                             autocomplete: 'min_inch', class: 'form-control sign_up-input-field',
-                             placeholder: t('preference.inch_min'), data: {toggle: 'tooltip', placement: 'top'},
-                             title: t('preference.inch_min') %>
-          <small class="text-danger">
-            <%= f.object.errors[:min_inch].present? ? f.object.errors.full_messages_for(:min_inch).first : '' %>
-          </small>
-        </div>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <div class="row">
-        <div class="col-6 pr-1">
-          <%= f.label :max_height %>
-          <%= f.number_field :max_height, min: 3, max: 9, autocomplete: 'max_height',
-                             class: 'form-control sign_up-input-field',
-                             placeholder: t('preference.feet_max'), data: {toggle: 'tooltip', placement: 'top'},
-                             title: t('preference.feet_max') %>
-          <small class="text-danger"> <%= f.object.errors[:max_height].present? ? f.object.errors.full_messages_for(:max_height).first : '' %> </small>
-        </div>
-        <div class="col-6 pl-1">
-          <%= f.label :max_inch %>
-          <%= f.number_field :max_inch, min: 0, max: 11,
-                             autocomplete: 'max_inch',
-                             class: 'form-control sign_up-input-field',
-                             placeholder: t('preference.inch_max'), data: {toggle: 'tooltip', placement: 'top'},
-                             title: t('preference.inch_max') %>
-          <small class="text-danger"> <%= f.object.errors[:max_inch].present? ? f.object.errors.full_messages_for(:max_inch).first : '' %> </small>
+          <label for="pp_max_h"><%= t('bkx.ppwz.height_to') %></label>
+          <%= select_tag :pp_max_h, options_for_select(heights, total.(f.object.max_height, f.object.max_inch)),
+                         include_blank: t('preference.nothing_selected'), class: 'form-control sign_up-input-field', data: { bk_height: 'max' } %>
+          <%= f.hidden_field :max_height %><%= f.hidden_field :max_inch %>
+          <small class="text-danger"><%= f.object.errors.full_messages_for(:max_height).first %></small>
         </div>
       </div>
       <small class="pp-height-error" style="display:none; color:#730E15;"><%= t('preference.height_range_error') %></small>
       <small class="text-danger"> <%= f.object.errors[:base].present? ? f.object.errors[:base].first : '' %> </small>
     </div>
+    <script>
+      (function () {
+        document.querySelectorAll('select[data-bk-height]').forEach(function (sel) {
+          var side = sel.dataset.bkHeight;
+          sel.addEventListener('change', function () {
+            var v = sel.value === '' ? null : parseInt(sel.value, 10);
+            var ft = document.getElementById('partner_preference_' + side + '_height');
+            var inch = document.getElementById('partner_preference_' + side + '_inch');
+            ft.value = v === null ? '' : Math.floor(v / 12);
+            inch.value = v === null ? '' : v % 12;
+            if (window.jQuery) jQuery(ft).trigger('change');
+          });
+        });
+      })();
+    </script>
 
     <div class="form-group">
       <%= f.label :highest_education_level, t('preference.education') %>
@@ -237,10 +235,25 @@
     </div>
 
     <div class="form-group">
+      <%= f.label :blood_group %>
+      <%= f.select :blood_group,
+                   PartnerPreference::BLOOD_GROUPS,
+                   {include_blank: false},
+                   multiple: true,
+                   class: 'form-control sign_up-input-field selectpicker',
+                   title: t('preference.nothing_selected') %>
+      <small class="d-block text-muted" style="font-size:11px; margin-top:3px;"><%= t('preference.choose_many') %></small>
+      <small class="text-danger">
+        <%= f.object.errors[:blood_group].present? ? f.object.errors.full_messages_for(:blood_group).first : '' %>
+      </small>
+    </div>
+  </div>
+  <div<%= step.(4) %>>
+    <div class="form-group">
       <%= f.label :family_type %>
       <%= f.select :family_type,
                    enum_options(:marriage_profile, :family_type, (PartnerPreference::family_types.keys - ['does_not_matter']).sort),
-                   {include_blank: t('preference.nothing_selected')}, class: 'form-control sign_up-input-field selectpicker', title: t('preference.nothing_selected') %>
+                   {include_blank: wizard ? t('bkx.ppwz.any') : t('preference.nothing_selected')}, class: "form-control sign_up-input-field #{'selectpicker' unless wizard}", title: t('preference.nothing_selected'), data: { bk_pills: wizard, bk_pill_any: wizard } %>
       <small class="text-danger">
         <%= f.object.errors[:family_type].present? ? f.object.errors.full_messages_for(:family_type).first : '' %>
       </small>
@@ -250,7 +263,7 @@
       <%= f.label :family_status %>
       <%= f.select :family_status,
                    enum_options(:marriage_profile, :family_status, (PartnerPreference::family_statuses.keys - ['does_not_matter']).sort),
-                   {include_blank: t('preference.nothing_selected')}, class: 'form-control sign_up-input-field selectpicker', title: t('preference.nothing_selected') %>
+                   {include_blank: wizard ? t('bkx.ppwz.any') : t('preference.nothing_selected')}, class: "form-control sign_up-input-field #{'selectpicker' unless wizard}", title: t('preference.nothing_selected'), data: { bk_pills: wizard, bk_pill_any: wizard } %>
       <small class="text-danger">
         <%= f.object.errors[:family_status].present? ? f.object.errors.full_messages_for(:family_status).first : '' %>
       </small>
@@ -260,7 +273,7 @@
       <%= f.label :family_values %>
       <%= f.select :family_values,
                    enum_options(:marriage_profile, :family_values, (PartnerPreference::family_values.keys - ['does_not_matter']).sort),
-                   {include_blank: t('preference.nothing_selected')}, class: 'form-control sign_up-input-field selectpicker', title: t('preference.nothing_selected') %>
+                   {include_blank: wizard ? t('bkx.ppwz.any') : t('preference.nothing_selected')}, class: "form-control sign_up-input-field #{'selectpicker' unless wizard}", title: t('preference.nothing_selected'), data: { bk_pills: wizard, bk_pill_any: wizard } %>
       <small class="text-danger">
         <%= f.object.errors[:family_values].present? ? f.object.errors.full_messages_for(:family_values).first : '' %>
       </small>
@@ -280,24 +293,11 @@
     <div class="form-group">
       <%= f.label :relocation_needed, t('bkx.match.relocation') %>
       <%= f.select :relocation_needed,
-                   [[t('preference.nothing_selected'), '0'], [t('bkx.match.relocation_yes'), '1']],
+                   [[wizard ? t('bkx.ppwz.any') : t('preference.nothing_selected'), '0'], [t('bkx.match.relocation_yes'), '1']],
                    {selected: preference.try(:relocation_needed) ? '1' : '0'},
-                   class: 'form-control sign_up-input-field' %>
+                   class: 'form-control sign_up-input-field', data: { bk_pills: wizard } %>
     </div>
 
-    <div class="<%= preference.new_record? ? 'form-group' : '' %>">
-      <%= f.label :blood_group %>
-      <%= f.select :blood_group,
-                   PartnerPreference::BLOOD_GROUPS,
-                   {include_blank: false},
-                   multiple: true,
-                   class: 'form-control sign_up-input-field selectpicker',
-                   title: t('preference.nothing_selected') %>
-      <small class="d-block text-muted" style="font-size:11px; margin-top:3px;"><%= t('preference.choose_many') %></small>
-      <small class="text-danger">
-        <%= f.object.errors[:blood_group].present? ? f.object.errors.full_messages_for(:blood_group).first : '' %>
-      </small>
-    </div>
 
     <div class="form-group bk-must-haves" style="margin-top:16px;">
       <label style="margin-bottom:2px;"><%= t('bkx.match.must_title') %></label>
@@ -312,10 +312,11 @@
         <% end %>
       </div>
     </div>
+  </div>
 
   </div>
   <% if preference.new_record? %>
-    <div class="register-btn-section text-center">
+    <div class="register-btn-section text-center" data-bk-submit>
       <button type="submit" class="btn btn-sign_up form-control"><%= t('form.next') %></button>
     </div>
   <% end %>
@@ -324,6 +325,7 @@
   <%= render 'shared/modal_footer', f: f unless preference.new_record? %>
 
 <% end %>
+<%= render 'shared/bk_steps' if wizard %>
 
 <script>
   // Runs once the page's scripts are ready (they load without holding up the page)

@@ -48,7 +48,9 @@
       box.setAttribute('role', 'group');
       if (select.title) box.setAttribute('aria-label', select.title);
       var prompt = select.options[0] && !select.options[0].value ? select.options[0].textContent.replace(/\*/g, '').trim() : '';
-      var labelText = select.dataset.bkPillLabel || prompt;
+      // data-bk-pill-any: the blank first choice ("Doesn't matter") is a button too
+      var any = !!select.dataset.bkPillAny;
+      var labelText = select.dataset.bkPillLabel || (any ? '' : prompt);
       if (labelText) {
         var lab = document.createElement('span');
         lab.className = 'bk-pill-label';
@@ -56,7 +58,7 @@
         select.parentNode.insertBefore(lab, select);
       }
       Array.prototype.forEach.call(select.options, function (opt) {
-        if (!opt.value) return;
+        if (!opt.value && !any) return;
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'bk-pill';

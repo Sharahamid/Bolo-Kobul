@@ -53,6 +53,18 @@ en:
       s4: "This helps find families like yours."
       t5: "Verification"
       s5: "Kept private and seen only by our team, never shown to members."
+    ppwz:
+      t1: "Who are you looking for?"
+      s1: "Religion, age and marital status."
+      t2: "Where should they be from?"
+      s2: "Choose as many places as you like, or leave blank for anywhere."
+      t3: "Height and education"
+      s3: "Leave any of these blank if it doesn't matter."
+      t4: "Family and career"
+      s4: "Last step. Tap what matters to you."
+      height_from: "Height from"
+      height_to: "Height up to"
+      any: "Doesn't matter"
     lookfor:
       title: "Find matches"
       looking_for: "I'm looking for a"

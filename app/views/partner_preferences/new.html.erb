@@ -47,6 +47,10 @@
                 else el.value = value;
               });
               if (window.jQuery && jQuery.fn.selectpicker) jQuery(form).find('.selectpicker').selectpicker('refresh');
+              // Height dropdowns fill the feet/inch fields; tap buttons show what is chosen
+              form.querySelectorAll('select[data-bk-height], select[data-bk-pills]').forEach(function (el) {
+                el.dispatchEvent(new Event('change', { bubbles: true }));
+              });
             }
             <% if @preference.errors.empty? %>restore();<% end %>
             form.addEventListener('change', save);
