@@ -16,7 +16,8 @@ class District < ApplicationRecord
   #validations
   validates :name, uniqueness: true
 
-  scope :order_by_name, -> { order(Arel.sql("name = 'Outside Bangladesh', name")) }
+  # "Outside Bangladesh" first, then the districts A to Z
+  scope :order_by_name, -> { order(Arel.sql("name <> 'Outside Bangladesh', name")) }
 
   def self.get_district(id)
     if id.present?

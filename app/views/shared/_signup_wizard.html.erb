@@ -58,7 +58,7 @@
                      prompt: t('bkx.wizard.choose'), id: 'bk-wz-religion', required: true, class: 'form-control sign_up-input-field' %>
       <label class="bk-pill-label" for="bk-wz-location" style="margin-top:14px;"><%= t('bkx.wizard.living_in') %></label>
       <%= select_tag 'signup_prefill[present_location]',
-                     options_for_select(district_options(District.order_by_name.pluck(:name)) + [[t('bkx.wizard.outside_bd'), 'Outside Bangladesh']], pre['present_location']),
+                     options_for_select([[t('bkx.wizard.outside_bd'), 'Outside Bangladesh']] + district_options(District.order_by_name.pluck(:name) - ['Outside Bangladesh']), pre['present_location']),
                      prompt: t('bkx.wizard.choose'), id: 'bk-wz-location', required: true, class: 'form-control sign_up-input-field' %>
     </div>
 
