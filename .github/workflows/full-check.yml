@@ -96,7 +96,26 @@ jobs:
         run: npm ci --silent || npm install --silent; npx playwright install --with-deps chromium >/dev/null
       - name: All browser tests and every-page visit
         working-directory: e2e
-        run: npx playwright test --reporter=list
+        shell: bash
+        # Screenshot text is kept out of this log (GitHub cuts the log after very long lines)
+        run: |
+          set -o pipefail
+          npx playwright test --reporter=list 2>&1 | tee /tmp/pw.log | grep -v "PREVIEW-" | cut -c1-600
+      - name: Test summary
+        if: always()
+        shell: bash
+        run: |
+          grep -E "^\s+(✘|-) " /tmp/pw.log | cut -c1-300 || true
+          grep -E "^\s+[0-9]+ (passed|failed|flaky|skipped|did not run|interrupted)" /tmp/pw.log || true
+          echo "===== FAILURES ====="
+          awk '/^  [0-9]+\) /{f=1} f' /tmp/pw.log | grep -v "PREVIEW-" | cut -c1-400 | head -400 || true
+      - name: Screenshots
+        if: always()
+        shell: bash
+        run: |
+          grep -o "PREVIEW-[A-Z0-9]* [A-Za-z0-9+/=]*" /tmp/pw.log | while read -r name data; do
+            echo "$data" | fold -w 20000 | sed "s/^/$name /"
+          done || true
       - name: Site errors seen during the run
         if: always()
         run: |
