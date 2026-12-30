@@ -1,12 +1,14 @@
 <style>
 /* Profile page: every section is an open card (no clicking to expand); two per row on
    computers, stacked on phones. Answers show as small label over value, in two columns. */
-.marriage_information { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; background: #FBF7F0; }
+.marriage_information { display: block; padding: 16px; background: #FBF7F0; }
+.marriage_information > div { break-inside: avoid; page-break-inside: avoid; margin: 0 0 12px !important; }
+/* Computers: cards flow in two columns like a newspaper, so a short card never leaves a hole */
 @media (min-width: 768px) {
-  .marriage_information { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-  .marriage_information > .bk-photos-ad-row, .marriage_information > .bk-pcard-full { grid-column: 1 / -1; }
+  .marriage_information { column-count: 2; column-gap: 12px; }
+  .marriage_information > .bk-photos-ad-row, .marriage_information > .bk-pcard-full { column-span: all; }
 }
-.marriage_information > div { margin: 0 !important; padding: 0 !important; min-width: 0; }
+.marriage_information > div { padding: 0 !important; min-width: 0; width: 100%; }
 .marriage_information .profile-info-item, .marriage_information .panel-group { margin: 0 !important; padding: 0 !important; }
 .marriage_information .panel { position: relative; background: #fff !important; border: 1px solid #EFE4D0 !important; border-radius: 16px !important; box-shadow: none !important; padding: 0 !important; overflow: hidden; }
 .marriage_information .info-yellow-line, .marriage_information .js-plus-minus,
@@ -22,25 +24,42 @@
 .marriage_information .edit-info-btn { position: absolute; top: 12px; right: 12px; z-index: 2; }
 .marriage_information .btn-edit { background: #FFF3D6 !important; color: #8A5A00 !important; border: 0 !important; border-radius: 16px !important; padding: 5px 10px !important; font-size: 12px !important; box-shadow: none !important; }
 .marriage_information .btn-edit i { color: #8A5A00 !important; }
-/* Answers: label above value, two columns */
-.marriage_information table { display: block; width: 100% !important; margin: 0 !important; }
-.marriage_information table tbody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; }
-.marriage_information table tr { display: flex; flex-direction: column; min-width: 0; }
-.marriage_information table td { padding: 0 !important; border: 0 !important; width: auto !important; max-width: none !important; min-width: 0; overflow-wrap: break-word; word-break: normal !important; }
+/* Answers: label above value. All of a section's answers flow in one grid
+   (the old page split them into two tables, which left half-empty rows). */
+.marriage_information .info-alignment { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 16px; }
+.marriage_information .info-alignment > table, .marriage_information .info-alignment tbody { display: contents !important; }
+.marriage_information table { margin: 0 !important; padding: 0 !important; }
+.marriage_information table tr { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 0 !important; margin: 0 !important; }
+.marriage_information table tr.bk-empty-row { display: none; }
+.marriage_information table td { padding: 0 !important; border: 0 !important; width: auto !important; max-width: none !important; min-width: 0; line-height: 1.35; overflow-wrap: break-word; word-break: normal !important; }
 .marriage_information table td:nth-child(2) { display: none; }
 .marriage_information table td:first-child { font-size: 11.5px; color: #9A7E55; }
 .marriage_information table td:last-child { font-size: 13.5px; font-weight: 600; color: #412402; }
-.marriage_information .info-alignment { display: block !important; }
+.marriage_information table td:last-child:not(:first-child):empty::after, .marriage_information .panel-collapse .detail-info, .marriage_information .bk-record { padding: 8px 0 !important; }
 .marriage_information .detail-info + .detail-info, .marriage_information .bk-record + .bk-record { border-top: 1px solid #F5EEDF; }
 @media (max-width: 767.98px) {
-  .marriage_information { padding: 10px; gap: 10px; }
+  .marriage_information { padding: 10px; }
+  .marriage_information > div { margin-bottom: 10px !important; }
   .marriage_information .panel-body { padding-right: 40px !important; }
-  .marriage_information table tbody { gap: 10px 12px; }
+  .marriage_information .info-alignment { grid-template-columns: 1fr 1fr; gap: 8px 12px; }
 }
 /* Nothing filled in yet */
 .marriage_information .bk-no-data { margin: 4px 0 0; background: #FFFCF5; border: 1px dashed #E8CF97; border-radius: 12px; padding: 12px 14px; color: #8A6A3A; font-size: 13px; }
-.marriage_information td.bk-blank::after { content: '—'; color: #C9B48E; font-weight: 400; }
 </style>
+<script>
+  // Answers left empty: show a dash on your own profile, hide the line on other members' profiles
+  (function () {
+    var own = <%= (marriage_profile.id == current_active_profile.id).to_json %>;
+    document.querySelectorAll('.marriage_information table tr').forEach(function (tr) {
+      var tds = tr.querySelectorAll('td');
+      if (!tds.length) { tr.classList.add('bk-empty-row'); return; }
+      var v = tds[tds.length - 1];
+      if (tds.length > 1 && !v.textContent.trim() && !v.querySelector('img,a,i')) {
+        if (own) v.classList.add('bk-blank'); else tr.classList.add('bk-empty-row');
+      }
+    });
+  })();
+</script>
 
 <%# Every member sees education, job, family and About me. Only after a Kobul is accepted:
     the other photos, the company name, and the names and addresses of family members. %>
