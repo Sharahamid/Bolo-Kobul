@@ -15,12 +15,12 @@ test('profile sections are open cards and preferences show as summary cards', as
   await expect(page.locator('.bk-pphotos--own')).toBeVisible();
   // No clicking needed: the Basic Info answers are visible straight away
   await expect(page.locator('#collapse_basic_profile_info')).toBeVisible();
-  await snap(page, 'PROFILE-COMPUTER');
+  await snap(page, 'PROFILECOMPUTER');
 
   await page.locator('.dashboard-header .nav-link', { hasText: 'Preference' }).first().click();
   await expect(page.locator('.bk-prefs__card').first()).toBeVisible();
   await expect(page.locator('.bk-prefs__row').first()).toBeVisible();
-  await snap(page, 'PREFS-COMPUTER');
+  await snap(page, 'PREFSCOMPUTER');
   // A line opens the edit form
   await page.locator('.bk-prefs__row').first().click();
   await expect(page.locator('#global_update_modal_sm')).toBeVisible();
@@ -29,6 +29,6 @@ test('profile sections are open cards and preferences show as summary cards', as
   await phone.addCookies(await page.context().cookies());
   const p = await phone.newPage();
   await p.goto(`/marriage_profiles/${members.bob}/profile_info?locale=en`);
-  await snap(p, 'PROFILE-PHONE');
+  await snap(p, 'PROFILEPHONE');
   await phone.close();
 });
