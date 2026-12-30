@@ -32,7 +32,7 @@
 <script>
   (function () {
     var L = {
-      step: <%= raw t('bkx.steps.step_of').to_json %>,
+      step: <%= raw t('bkx.steps.step_of', n: '%{n}', total: '%{total}').to_json %>,
       next: <%= raw t('bkx.steps.continue').to_json %>,
       back: <%= raw t('bkx.steps.back').to_json %>,
       all: <%= raw t('bkx.steps.see_all').to_json %>,
