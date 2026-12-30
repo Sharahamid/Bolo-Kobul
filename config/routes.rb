@@ -24,6 +24,7 @@ Rails.application.routes.draw do
   root 'home#landing'
   get '/about', to: 'home#about', as: 'about'
   get '/matches-preview', to: 'home#preview_matches', as: 'preview_matches'
+  get '/matches-preview/photo/:token.jpg', to: 'home#preview_photo', as: 'preview_photo', constraints: { token: /[0-9a-f]{24}/ }, format: false
   get '/contact', to: 'home#contact', as: 'contact'
   # Businesses apply (and pay) for the Wedding Shopping List
   get '/advertise', to: 'listings#new', as: 'advertise'

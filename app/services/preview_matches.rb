@@ -3,7 +3,10 @@
 # photo never reaches the visitor) and no names or profile IDs are shown.
 class PreviewMatches
   COUNT = 6
-  BLUR_DIR = %w[uploads preview_blur].freeze
+  # Kept outside the public folder and sent by the site itself (home#preview_photo):
+  # the web server does not serve these files directly
+  BLUR_DIR = %w[tmp preview_blur].freeze
+  TOKEN = /\A[0-9a-f]{24}\z/
 
   def self.find(looking_for:, age_from:, age_to:, religion: nil, location: nil)
     gender = looking_for == 'groom' ? 'male' : 'female'
@@ -30,6 +33,14 @@ class PreviewMatches
     found
   end
 
+  # The blurred file for a token from blurred_photo_url, or nil
+  def self.blurred_file(token)
+    return nil unless token.to_s.match?(TOKEN)
+
+    path = Rails.root.join(*BLUR_DIR, "#{token}.jpg")
+    File.exist?(path) ? path : nil
+  end
+
   # A small, heavily blurred copy of the profile photo, or nil (no photo, or it can't be read)
   def self.blurred_photo_url(profile)
     upload = profile.profile_image.presence || profile.photo_1.presence
@@ -38,7 +49,7 @@ class PreviewMatches
 
     stamp = File.mtime(path).to_i
     name = Digest::SHA256.hexdigest("#{profile.id}-#{stamp}-#{Rails.application.secret_key_base}")[0, 24] + '.jpg'
-    dir = Rails.public_path.join(*BLUR_DIR)
+    dir = Rails.root.join(*BLUR_DIR)
     out = dir.join(name)
     unless File.exist?(out)
       FileUtils.mkdir_p(dir)
@@ -55,7 +66,7 @@ class PreviewMatches
       image.format 'jpg'
       image.write(out.to_s)
     end
-    "/#{BLUR_DIR.join('/')}/#{name}"
+    "/matches-preview/photo/#{name.delete_suffix('.jpg')}.jpg"
   rescue StandardError => e
     Rails.logger.warn("[preview blur] #{profile.id}: #{e.class}")
     nil

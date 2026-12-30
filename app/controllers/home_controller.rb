@@ -1,7 +1,7 @@
 class HomeController < ApplicationController
   before_action :authenticate_user!, 
   :check_current_active_profile, 
-  :check_preference, except: [:landing, :about, :contact, :use_reference, :delete_account, :child_safety, :preview_matches]
+  :check_preference, except: [:landing, :about, :contact, :use_reference, :delete_account, :child_safety, :preview_matches, :preview_photo]
 
   # The match preview shows real (blurred) members: limit how often one connection can ask
   rate_limit to: 40, within: 10.minutes, only: :preview_matches, with: lambda {
@@ -23,6 +23,15 @@ class HomeController < ApplicationController
 
   # Visitors: a few real matches for "I'm looking for a bride aged 24 to 30…", photos blurred,
   # with a button to register for more
+  # A blurred photo for the match preview (made by PreviewMatches; never the real photo)
+  def preview_photo
+    path = PreviewMatches.blurred_file(params[:token])
+    return head(:not_found) unless path
+
+    expires_in 1.day, public: true
+    send_file path, type: 'image/jpeg', disposition: 'inline'
+  end
+
   def preview_matches
     return redirect_to(user_homepage(current_user)) if user_signed_in?
 

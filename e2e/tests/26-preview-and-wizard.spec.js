@@ -25,7 +25,10 @@ test('a visitor previews matches, registers step by step, and the profile form i
   expect(html).not.toMatch(/BK0\d{6}/);
   expect(html).not.toMatch(/uploads\/marriage_profile/);
   for (const src of await page.locator('.bk-preview__photo img').evaluateAll((imgs) => imgs.map((i) => i.getAttribute('src')))) {
-    expect(src).toMatch(/^\/uploads\/preview_blur\/[0-9a-f]{24}\.jpg$/);
+    expect(src).toMatch(/^\/matches-preview\/photo\/[0-9a-f]{24}\.jpg$/);
+    const res = await request.get(src);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('image/jpeg');
   }
 
   // Register for more -> step-by-step registration
