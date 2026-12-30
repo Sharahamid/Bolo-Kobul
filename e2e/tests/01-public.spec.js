@@ -52,3 +52,21 @@ test.describe('Public pages', () => {
     expect(await password.evaluate((input) => input.checkValidity())).toBe(true);
   });
 });
+
+test('the home page headline shows, on a computer and on a phone', async ({ page, browser, baseURL }) => {
+  await page.goto('/');
+  await expect(page.locator('.bk-hero-title')).toHaveText('Every great marriage starts with a Kobul');
+  await expect(page.locator('.bk-hero-tagline')).toBeVisible();
+  const shot = await page.screenshot({ type: 'jpeg', quality: 55 });
+  console.log(`PREVIEW-DESKTOP ${shot.toString('base64')} END-PREVIEW`);
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, baseURL, ignoreHTTPSErrors: true });
+  const p = await phone.newPage();
+  await p.goto('/');
+  await expect(p.locator('.mobile-registration h1')).toHaveText('Every great marriage starts with a Kobul');
+  const shot2 = await p.screenshot({ type: 'jpeg', quality: 55 });
+  console.log(`PREVIEW-PHONE ${shot2.toString('base64')} END-PREVIEW`);
+  await p.goto('/?locale=bn');
+  const shot3 = await p.screenshot({ type: 'jpeg', quality: 55 });
+  console.log(`PREVIEW-PHONEBN ${shot3.toString('base64')} END-PREVIEW`);
+  await phone.close();
+});

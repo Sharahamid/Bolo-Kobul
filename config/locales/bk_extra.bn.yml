@@ -1,7 +1,8 @@
 # Bangla for bk_extra.en.yml - keep both files in step.
 bn:
   bkx:
-    hero_promise: "জীবনসঙ্গী খুঁজুন — বিনামূল্যে, গোপনীয় ও যাচাইকৃত।"
+    hero_title: "প্রতিটি সুন্দর বিয়ের শুরু একটি কবুলে"
+    hero_sub: "বিনামূল্যে যোগ দিন · যাচাইকৃত সদস্য · প্রতিটি ধাপে গোপনীয়তা"
 
     marriages:
       line: "সফল বিয়ে হয়েছে এখন পর্যন্ত"

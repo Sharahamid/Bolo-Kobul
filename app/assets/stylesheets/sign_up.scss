@@ -145,7 +145,9 @@
   .bk-hero-panel {
     flex: 0 0 30rem;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
     justify-content: center;
     padding: 2rem;
     background: linear-gradient(160deg, #FFF8EE 0%, #FFEBC7 100%);
@@ -160,6 +162,26 @@
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(65, 36, 2, 0.12);
     padding-bottom: 1rem;
+  }
+}
+
+// Home page headline, above the registration box in the right-hand panel (never on the photo)
+.section_2 .bk-hero-head {
+  text-align: center;
+
+  .bk-hero-title {
+    margin: 0 0 8px;
+    font-family: 'Plus Jakarta Sans', Poppins, sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #412402;
+  }
+  .bk-hero-tagline {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: #7A5A2A;
   }
 }
 

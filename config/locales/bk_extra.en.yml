@@ -2,7 +2,8 @@
 # profile checklist, alerts prompt). The Bangla version is bk_extra.bn.yml - keep both in step.
 en:
   bkx:
-    hero_promise: "Find your life partner — free, private, verified."
+    hero_title: "Every great marriage starts with a Kobul"
+    hero_sub: "Free to join · Verified members · Privacy at every step"
 
     marriages:
       line: "successful marriages arranged so far"

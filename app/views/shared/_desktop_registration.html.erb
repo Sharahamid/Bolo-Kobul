@@ -14,20 +14,25 @@
     </div>
     <% unless user_signed_in? %>
       <div class="bk-hero-panel">
+        <div class="bk-hero-head">
+          <h1 class="bk-hero-title"><%= t('bkx.hero_title') %></h1>
+          <p class="bk-hero-tagline"><%= t('bkx.hero_sub') %></p>
+        </div>
         <%= render 'shared/bolokobul_sign_up_form' %>
       </div>
     <% end %>
   </div>
 </div>
 <script>
-  // The photo is as tall as the registration panel (the box plus 32px above and below), so it
+  // The photo is as tall as the registration panel (headline, box, and 32px above and below), so it
   // grows with the box (error messages, extra sign-in buttons).
   (function () {
     function fit() {
       var hero = document.querySelector('.desktop-sign_up_form');
       var form = hero && hero.querySelector('.sign-up-form');
       if (!form || !form.offsetParent) return;
-      var needed = form.offsetHeight + 64;
+      var head = hero.querySelector('.bk-hero-head');
+      var needed = form.offsetHeight + (head ? head.offsetHeight + 20 : 0) + 64;
       hero.querySelectorAll('.bk-slider img').forEach(function (img) { img.style.minHeight = needed + 'px'; });
     }
     window.addEventListener('load', fit);
