@@ -65,6 +65,10 @@ en:
       height_from: "Height from"
       height_to: "Height up to"
       any: "Doesn't matter"
+    form_errors:
+      title:
+        one: "Please fix this one thing:"
+        other: "Please fix these %{count} things:"
     lookfor:
       title: "Find matches"
       looking_for: "I'm looking for a"
@@ -428,3 +432,8 @@ en:
       viewed_days: "Viewed %{n} days ago"
       viewed_times: "%{n} times"
       viewed_window: "Shows visits from the last 30 days."
+
+  activerecord:
+    attributes:
+      user:
+        phone_number: "Mobile number"

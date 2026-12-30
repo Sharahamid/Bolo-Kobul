@@ -64,6 +64,10 @@ bn:
       height_from: "উচ্চতা (সর্বনিম্ন)"
       height_to: "উচ্চতা (সর্বোচ্চ)"
       any: "জরুরি নয়"
+    form_errors:
+      title:
+        one: "অনুগ্রহ করে এই বিষয়টি ঠিক করুন:"
+        other: "অনুগ্রহ করে এই %{count}টি বিষয় ঠিক করুন:"
     lookfor:
       title: "ম্যাচ খুঁজুন"
       looking_for: "আমি খুঁজছি"

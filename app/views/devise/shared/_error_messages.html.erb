@@ -1,0 +1,12 @@
+<%# Replaces Devise's "2 errors prevented this user from being saved" with a short, friendly box %>
+<% if resource.errors.any? %>
+  <div class="bk-form-errors" role="alert"
+       style="margin:0 0 14px; padding:12px 14px; border-radius:12px; background:#FDECEC; border:1px solid #F3C2C2; color:#7A1F1F; text-align:left;">
+    <strong style="display:block; font-size:14px; margin-bottom:4px;"><%= t('bkx.form_errors.title', count: resource.errors.count) %></strong>
+    <ul style="margin:0; padding-left:18px; font-size:13px; line-height:1.5;">
+      <% resource.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

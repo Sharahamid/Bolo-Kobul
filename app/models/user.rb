@@ -145,7 +145,7 @@ class User < ApplicationRecord
 
   # Letters in any script (e.g. Bangla) plus common name punctuation: - . ' ( ) ,
   validates :name, length: { minimum: 2, maximum: 50 },
-                   format: { with: /\A[\p{L}\p{M}\s\-\.'(),]+\z/u, message: 'should only contain letters, spaces and - . \' ( ) ,' }
+                   format: { with: /\A[\p{L}\p{M}\s\-\.'(),]+\z/u, message: 'can only have letters and spaces (no numbers or symbols like @ or #)' }
   validate :name_looks_real
 
   def name_looks_real
@@ -206,7 +206,7 @@ class User < ApplicationRecord
     # Bangladesh chosen in the country list, but not a Bangladeshi mobile number
     if (new_record? || will_save_change_to_phone_number?) &&
        PhoneNumber.clean(phone_number).start_with?('+880') && !PhoneNumber.bd_local(phone_number)
-      errors.add(:phone_number, 'is not a valid Bangladeshi mobile number (01XXXXXXXXX)')
+      errors.add(:phone_number, "doesn't look right. Please enter 11 digits starting with 01 (for example 01712345678)")
       return
     end
     # Must have between 7 and 15 digits

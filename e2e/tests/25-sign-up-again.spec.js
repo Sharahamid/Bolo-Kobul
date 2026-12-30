@@ -46,7 +46,7 @@ test.describe('Signing up again', () => {
     // Typed with Bangladesh still chosen, it is not a Bangladeshi number: a clear message
     await fillSignUp(page, { name: 'Abroad Tester', email, phone: `647${unique}` });
     await expect(page).not.toHaveURL(/show_verify/);
-    await expect(page.getByText(/not a valid Bangladeshi mobile number/).first()).toBeVisible();
+    await expect(page.getByText(/doesn't look right. Please enter 11 digits starting with 01/).first()).toBeVisible();
 
     const phone = `647${unique}`; // a Canadian number, with Canada picked in the list
     const mailFile = path.join(__dirname, '../../tmp/mails', email);
