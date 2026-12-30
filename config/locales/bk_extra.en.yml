@@ -115,6 +115,11 @@ en:
       no_chats_title: "No chats yet"
       no_chats_text: "When a Kobul is accepted, your chat opens here straight away."
       browse: "Browse matches"
+    join:
+      title: "Join Bolo Kobul — it's free"
+      sub: "Three short steps, about two minutes. Your details stay private."
+      have_account: "Already a member?"
+      login: "Log in"
     lookfor:
       title: "Find matches"
       looking_for: "I'm looking for a"

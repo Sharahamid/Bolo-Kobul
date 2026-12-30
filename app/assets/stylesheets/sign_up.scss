@@ -193,6 +193,8 @@
   display: flex;
   justify-content: center;
 
+  .bk-signup-shell { width: 100%; max-width: 27rem; }
+  .bk-signup-side { display: none; }
   .bk-signup-card {
     width: 100%;
     max-width: 27rem;
@@ -200,6 +202,32 @@
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(65, 36, 2, 0.12);
     padding: 0.5rem 1.75rem 1.5rem;
+  }
+  // Computers: a website layout, the why-join panel beside a wider form
+  @media (min-width: 992px) {
+    padding: 3rem 24px 4rem;
+    .bk-signup-shell {
+      max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+      gap: 48px; align-items: start;
+    }
+    .bk-signup-card { max-width: none; padding: 0.75rem 2.25rem 2rem; }
+    .bk-signup-side {
+      display: block; padding: 2.5rem 0 0; color: #412402; text-align: left;
+      h1 { font-size: 34px; line-height: 1.2; font-weight: 800; margin: 0 0 10px; color: #412402; }
+    }
+    .bk-signup-side__sub { font-size: 16px; color: #7A5A2A; margin: 0 0 28px; }
+    .bk-signup-side__list { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 18px; }
+    .bk-signup-side__list li { display: flex; gap: 14px; align-items: flex-start; }
+    .bk-signup-side__list strong { display: block; font-size: 15px; color: #412402; margin-bottom: 2px; }
+    .bk-signup-side__list span { font-size: 13.5px; color: #7A6040; line-height: 1.5; }
+    .bk-signup-side__icon {
+      flex: 0 0 44px; height: 44px; border-radius: 12px; background: #fff; border: 1px solid #F1DDB0;
+      display: flex; align-items: center; justify-content: center; color: #C99A16 !important; font-size: 18px;
+      box-shadow: 0 4px 12px rgba(65, 36, 2, 0.06);
+    }
+    .bk-signup-side__login { font-size: 14px; color: #7A6040; a { color: #A8700A; font-weight: 700; margin-left: 4px; } }
+    // The answers sit in rows across the wider form
+    .bk-pills { gap: 10px; }
   }
   .bk-signup-ref {
     margin: 1rem 0 0;

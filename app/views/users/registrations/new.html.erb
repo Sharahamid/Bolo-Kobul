@@ -1,12 +1,28 @@
 <%# Registration page: step-by-step (who it's for, religion and place, then the account).
-    Reached from "Register for more matches" on the match preview, a referral code, or a
-    failed sign-up from this page. %>
+    Computers: a website layout, why-join panel on the left and the form on the right.
+    Phones: just the form. %>
 <div class="bk-signup-page">
-  <div class="bk-signup-card">
-    <% if session[:pending_referral_code].present? %>
-      <div class="bk-signup-ref"><%= t('signup.referral_applied') %></div>
-    <% end %>
-    <%= render "devise/shared/error_messages", resource: resource %>
-    <%= render 'shared/signup_wizard' %>
+  <div class="bk-signup-shell">
+    <aside class="bk-signup-side" aria-hidden="false">
+      <h1><%= t('bkx.join.title') %></h1>
+      <p class="bk-signup-side__sub"><%= t('bkx.join.sub') %></p>
+      <ul class="bk-signup-side__list">
+        <% [['fa-mobile-alt', :phone], ['fa-comments', :strangers], ['fa-lock', :photos], ['fa-user-shield', :contact]].each do |icon, key| %>
+          <li>
+            <span class="bk-signup-side__icon"><i class="fas <%= icon %>" aria-hidden="true"></i></span>
+            <span><strong><%= t("bkx.trust.#{key}") %></strong><%= t("bkx.trust.#{key}_text") %></span>
+          </li>
+        <% end %>
+      </ul>
+      <p class="bk-signup-side__login"><%= t('bkx.join.have_account') %>
+        <a href="#" data-toggle="modal" data-target="#loginModal"><%= t('bkx.join.login') %></a></p>
+    </aside>
+    <div class="bk-signup-card">
+      <% if session[:pending_referral_code].present? %>
+        <div class="bk-signup-ref"><%= t('signup.referral_applied') %></div>
+      <% end %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+      <%= render 'shared/signup_wizard' %>
+    </div>
   </div>
 </div>
