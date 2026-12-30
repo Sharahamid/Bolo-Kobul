@@ -58,7 +58,7 @@ test.describe('Bangla version', () => {
 
     // On-screen messages are shown in Bangla (chat is not open with Alice yet)
     await page.goto(`/messages/${members.alice}/profile`);
-    await expect(page.getByText('পছন্দের প্রোফাইলে ২টি কবুল পাঠানোর পর তারা গ্রহণ করলেই চ্যাট চালু হবে')).toBeVisible();
+    await expect(page.getByText('পছন্দের প্রোফাইলে কবুল পাঠান, তিনি গ্রহণ করলেই চ্যাট খুলে যাবে')).toBeVisible();
 
     await page.goto('/?locale=en');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');

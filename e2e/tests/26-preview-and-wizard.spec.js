@@ -43,15 +43,15 @@ test('a visitor previews matches, registers step by step, and the profile form i
   // Looking for a groom: the candidate is a woman, so "My son" / "My brother" aren't offered
   await expect(wz.locator('label.bk-pill', { hasText: 'My son' })).toHaveCount(0);
   await expect(wz.locator('label.bk-pill', { hasText: 'My brother' })).toHaveCount(0);
-  // ...and gender isn't asked again, even for "Myself"
-  await wz.locator('label.bk-pill', { hasText: 'Myself' }).click();
-  await expect(page.locator('#bk-wz-gender')).toBeHidden();
   // Google sign-up is on the account step, not the first step
   await expect(wz.locator('[data-bk-step="1"] .bk-social-btn')).toHaveCount(0);
   // Continue without choosing shows a message and stays on step 1
   await wz.locator('.bk-wz-next').click();
   await expect(wz.locator('.bk-pill-err').first()).toBeVisible();
   await expect(wz.locator('.bk-wz-n')).toHaveText('Step 1 of 3');
+  // Gender isn't asked again, even for "Myself"
+  await wz.locator('label.bk-pill', { hasText: 'Myself' }).click();
+  await expect(page.locator('#bk-wz-gender')).toBeHidden();
 
   // "My daughter": the gender is known, so it isn't asked
   await wz.locator('label.bk-pill', { hasText: 'My daughter' }).click();

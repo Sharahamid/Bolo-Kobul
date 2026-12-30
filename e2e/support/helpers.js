@@ -57,10 +57,9 @@ async function wizardSignUp(page, { name, email, phone, password = 'Dhaka@2024',
   await form.locator('input[name="user[name]"]').fill(name);
   await form.locator('input[name="user[email]"]').fill(email);
   if (country) {
-    await form.locator('.iti__selected-country').click();
-    await page.keyboard.type(country);
-    await expect(page.locator('.iti__highlight')).toContainText(country); // the search filters after a moment
-    await page.keyboard.press('Enter');
+    // Choose the country in the phone box (by its two-letter code, whatever the page language)
+    const iso = { Canada: 'ca', 'United Kingdom': 'gb', 'United States': 'us', India: 'in' }[country] || country;
+    await form.locator('input[name="user[phone_number]"]').evaluate((input, code) => window.intlTelInput.getInstance(input).setCountry(code), iso);
     await expect(form.locator('.iti__selected-dial-code')).not.toHaveText('+880');
   }
   await form.locator('input[name="user[phone_number]"]').fill(phone);

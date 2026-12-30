@@ -1,6 +1,5 @@
 <%# Real ads uploaded in Admin > Ads; nothing shows when a slot has no active ad %>
-<%# One ad at a time beside member pages (top slot first) %>
-<% ads = [Ad.active.home_page_top.first, Ad.active.home_page_bottom.first].select { |ad| ad&.image&.attached? }.first(1) %>
+<% ads = [Ad.active.home_page_top.first, Ad.active.home_page_bottom.first].select { |ad| ad&.image&.attached? } %>
 <% if ads.any? %>
   <div class="flex-sm-fill ads-right-sidebar">
     <div class="d-sm-flex flex-sm-column align-items-center">

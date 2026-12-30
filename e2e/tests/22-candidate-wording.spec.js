@@ -13,7 +13,8 @@ test.describe('Profile form wording', () => {
     await expect(page.locator('input[name="marriage_profile[nid_or_passport]"]')).toHaveAttribute('placeholder', "Candidate's NID or Passport No.");
     // "Separated" is not offered as a marital status
     const marital = await page.locator('select[name="marriage_profile[marital_status]"] option').allTextContents();
-    expect(marital.map((t) => t.trim())).toEqual(expect.arrayContaining(['Divorced', 'Unmarried', 'Widow or widower']));
+    expect(marital.map((t) => t.trim())).toEqual(expect.arrayContaining(['Divorced', 'Unmarried']));
+    expect(marital.join(' ')).toMatch(/Widow/);
     expect(marital.join(' ')).not.toMatch(/Separated|Married\b/);
 
     // Widow for women, Widower for men
@@ -48,6 +49,8 @@ test.describe('Partner preference wording', () => {
     await login(page, 'alice@example.com');
     await page.goto('/partner_preferences?locale=en');
     const form = page.locator('form');
+    // A new preference is asked step by step: show every question at once
+    if (await page.locator('[data-bk-all]').count()) await page.locator('[data-bk-all]').first().click();
     for (const text of ['Preferred Hometown', 'Preferred Present Location', 'Minimum Education Level']) {
       await expect(form.locator('label', { hasText: text }).first()).toBeVisible();
     }

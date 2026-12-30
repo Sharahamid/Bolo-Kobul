@@ -122,8 +122,8 @@ test('going back from Preferences to Basics keeps both steps: details, document 
   await expect(page.locator('input[name="partner_preference[min_height]"]')).toHaveValue('5');
   await expect(page.locator('input[name="partner_preference[min_inch]"]')).toHaveValue('2');
   await expect(page.locator('select[name="pp_max_h"] option').last()).toHaveText(`7' 0"`);
-  // Family choices are tap buttons, with "Doesn't matter"
-  await expect(page.locator('.bk-pill', { hasText: "Doesn't matter" }).first()).toBeVisible();
+  // Family choices offer "Doesn't matter"
+  await expect(page.locator('select[name="partner_preference[family_type]"] option', { hasText: "Doesn't matter" })).toHaveCount(1);
   const shot = await page.screenshot({ type: 'jpeg', quality: 50, fullPage: true });
   console.log(`PREVIEW-PREFS ${shot.toString('base64')} END-PREVIEW`);
 

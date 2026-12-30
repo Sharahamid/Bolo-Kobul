@@ -38,13 +38,10 @@
           <h4><%= t("bkx.todo.#{reward_key}") %></h4>
           <p><%= t('bkx.todo.progress', done: local_digits(items.count { |i| i[:done] }), total: local_digits(items.size)) %></p>
           <div class="bk-dash-chips">
-            <% todo.first(5).each do |section| %>
+            <% todo.each do |section| %>
               <% label_key = { education: me.academic_informations.exists? ? :education_more : :education,
                               family: me.family_members.exists? ? :family_more : :family }[section] || section %>
               <%= link_to "+ #{t("dashboard.todo.#{label_key}")}", profile_info_marriage_profile_path(me, anchor: "update-#{section.to_s.dasherize}"), class: 'bk-dash-chip' %>
-            <% end %>
-            <% if todo.size > 5 %>
-              <%= link_to t('bkx.dash.more_sections', n: local_digits(todo.size - 5)), profile_info_marriage_profile_path(me), class: 'bk-dash-chip' %>
             <% end %>
           </div>
         </div>

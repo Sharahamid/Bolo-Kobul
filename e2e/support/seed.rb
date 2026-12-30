@@ -54,6 +54,9 @@ ChatFriendship.where(marriage_profile_id: [alice_profile.id, bob_profile.id]).de
 ChatFriendship.create!(marriage_profile_id: alice_profile.id, chat_friend_id: bob_profile.id, status: :accepted)
 ChatFriendship.create!(marriage_profile_id: bob_profile.id, chat_friend_id: alice_profile.id, status: :accepted)
 
+# Erin has sent Bob a Kobul he hasn't answered yet: accepting it opens their chat
+erin_profile.friend_request(bob_profile)
+
 # A chat whose other member's profile was deleted (left with only Dave in it): Dave's
 # dashboard and messages must still open (this once gave a 500 error)
 ChatRoom.where(id: dave_profile.chat_room_users.select(:chat_room_id)).destroy_all
