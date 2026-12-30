@@ -113,11 +113,6 @@
           <div style="font-size:18px; font-weight:700; color:#C99A16; line-height:1;"><%= get_pending_profiles.present? ? get_pending_profiles.count : 0 %></div>
           <div style="font-size:11px; color:#8a7a66; margin-top:4px; line-height:1.35;"><%= get_pending_profiles.count == 1 ? t('dashboard.request') : t('dashboard.requests') %><br><%= t('dashboard.sent') %></div>
         </a>
-        <a id="bk-target-chat-requests" href="<%= messages_path %>" style="flex:1; text-align:center; text-decoration:none;">
-          <% chat_count = chat_channels.to_a.size %>
-          <div style="font-size:18px; font-weight:700; color:#C99A16; line-height:1;"><%= local_digits(chat_count) %></div>
-          <div style="font-size:11px; color:#8a7a66; margin-top:4px; line-height:1.35;"><%= t('dashboard.chats') %></div>
-        </a>
         <a href="<%= favourites_path %>" style="flex:1; text-align:center; text-decoration:none;">
           <% fav_count = current_active_profile.favourites.joins("INNER JOIN marriage_profiles ON marriage_profiles.id = favourites.favourite_profile_id").count %>
           <div style="font-size:18px; font-weight:700; color:#C99A16; line-height:1;"><%= fav_count %></div>
