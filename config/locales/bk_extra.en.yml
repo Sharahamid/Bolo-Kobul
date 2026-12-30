@@ -51,8 +51,8 @@ en:
       s3: "A few details families look for first."
       t4: "Family"
       s4: "This helps find families like yours."
-      t5: "Verification"
-      s5: "Kept private and seen only by our team, never shown to members."
+      t5: "Photo and verification"
+      s5: "Add a photo for more matches. Your ID is kept private and seen only by our team."
     ppwz:
       t1: "Who are you looking for?"
       s1: "Religion, age and marital status."
@@ -91,6 +91,11 @@ en:
       prompt: "Lives with family?*"
       yes_label: "Yes"
       no_label: "No"
+    photo_pick:
+      title: "Add a profile photo"
+      hint: "Profiles with a photo get many more replies. JPG or PNG, up to 10 MB. You can skip this and add it later."
+      choose: "Choose photo"
+      change: "Change photo"
     lookfor:
       title: "Find matches"
       looking_for: "I'm looking for a"
