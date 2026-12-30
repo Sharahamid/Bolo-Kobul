@@ -55,11 +55,13 @@
                     <td>:</td>
                     <td> <%= occupation.organization.present? ? Organization.get_organization(occupation.organization)&.name&.humanize : '' %></td>
                   </tr>
+                  <% if bk_connected_with?(marriage_profile) %>
                   <tr>
                     <td> <%= t('profile.occupation.company_name') %></td>
                     <td>:</td>
                     <td><%= occupation.company_name.present? ? occupation&.company_name&.humanize : '' %></td>
                   </tr>
+                  <% end %>
                   <tr>
                     <td> <%= t('profile.occupation.designation') %></td>
                     <td>:</td>

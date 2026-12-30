@@ -58,11 +58,13 @@
               <div class="d-sm-flex flex-sm-row info-alignment">
                 <table class=" flex-fill pr-3 table table-borderless table-responsive">
                   <tbody>
+                  <% if bk_connected_with?(marriage_profile) %>
                   <tr>
                     <td> <%= t('profile.family.name') %></td>
                     <td>:</td>
                     <td><%= family_member.name.present? ? family_member.name : '' %> </td>
                   </tr>
+                  <% end %>
                   <tr>
                     <td> <%= t('profile.family.relation') %></td>
                     <td>:</td>
@@ -86,6 +88,7 @@
                     <td><%= family_member.residence_type.present? ? enum_label(:family_member, :residence_type, family_member.residence_type) : '' %> </td>
                   </tr>
 
+                  <% if bk_connected_with?(marriage_profile) %>
                   <tr>
                     <td> <%= t('profile.family.permanent_address') %></td>
                     <td>:</td>
@@ -93,6 +96,7 @@
                       <%= family_member.permanent_address.present? ? family_member.permanent_address : '' %>
                     </td>
                   </tr>
+                  <% end %>
 
                   </tbody>
                 </table>

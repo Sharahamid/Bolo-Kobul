@@ -82,4 +82,14 @@ module MarriageProfilesHelper
   def family_status_descriptions
     FAMILY_STATUS_DESC_KEY.to_h { |value, key| [value, Array(t("bkx.fstatus.#{key}"))] }.to_json
   end
+
+  # The signed-in member may see private details of this profile: it is their own, or a
+  # Kobul between them was accepted (the other photos, company name, family names/addresses)
+  def bk_connected_with?(profile)
+    me = current_active_profile
+    return false unless me && profile
+    return true if me.id == profile.id || me.user_id == profile.user_id
+
+    me.kobul_connected_with?(profile) || me.chat_view?(profile).present?
+  end
 end

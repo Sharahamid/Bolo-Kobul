@@ -15,6 +15,8 @@
 .marriage_information .p-2 { padding: 4px !important; }
 </style>
 
+<%# Every member sees education, job, family and About me. Only after a Kobul is accepted:
+    the other photos, the company name, and the names and addresses of family members. %>
 <div class="marriage_information pt-3">
   <div class="bk-photos-ad-row">
     <div id="marriage_profile_photos" class="bk-photos-ad-row__photos">
@@ -30,16 +32,13 @@
   <%= render 'marriage_profiles/basic_info',
              marriage_profile: marriage_profile %>
   <%= render 'marriage_profiles/academic_information',
-             marriage_profile: marriage_profile if current_active_profile.full_view?(marriage_profile) ||
-      current_active_profile.more_view?(marriage_profile) %>
+             marriage_profile: marriage_profile %>
   <%= render 'marriage_profiles/occupation',
-             marriage_profile: marriage_profile if current_active_profile.full_view?(marriage_profile) ||
-      current_active_profile.more_view?(marriage_profile) %>
+             marriage_profile: marriage_profile %>
   <%= render 'marriage_profiles/appearance',
              marriage_profile: marriage_profile %>
   <%= render 'marriage_profiles/family_details',
-             marriage_profile: marriage_profile if current_active_profile.full_view?(marriage_profile) ||
-      current_active_profile.more_view?(marriage_profile) %>
+             marriage_profile: marriage_profile %>
   <%= render 'marriage_profiles/marriage_information',
              marriage_profile: marriage_profile %>
   <%= render 'marriage_profiles/life_style',
@@ -49,8 +48,7 @@
   <%= render 'marriage_profiles/cultural_values',
              marriage_profile: marriage_profile %>
   <%= render 'marriage_profiles/about_myself',
-             marriage_profile: marriage_profile if current_active_profile.full_view?(marriage_profile) ||
-      current_active_profile.more_view?(marriage_profile) %>
+             marriage_profile: marriage_profile %>
 </div>
 
 <script>
