@@ -1,7 +1,12 @@
 class HomeController < ApplicationController
   before_action :authenticate_user!, 
   :check_current_active_profile, 
-  :check_preference, except: [:landing, :about, :contact, :use_reference, :delete_account, :child_safety]
+  :check_preference, except: [:landing, :about, :contact, :use_reference, :delete_account, :child_safety, :preview_matches]
+
+  # The match preview shows real (blurred) members: limit how often one connection can ask
+  rate_limit to: 40, within: 10.minutes, only: :preview_matches, with: lambda {
+    redirect_to root_path, notice: 'Please register to see more matches.'
+  }
 
   def landing
     # Signed-in members (opening the app, or tapping the logo) go straight to their
@@ -14,6 +19,20 @@ class HomeController < ApplicationController
 
     @user = User.new
     @success_stories = Blog.approved.success_story
+  end
+
+  # Visitors: a few real matches for "I'm looking for a bride aged 24 to 30…", photos blurred,
+  # with a button to register for more
+  def preview_matches
+    return redirect_to(user_homepage(current_user)) if user_signed_in?
+
+    @looking_for = params[:looking_for] == 'groom' ? 'groom' : 'bride'
+    @age_from = (params[:age_from].presence || 22).to_i.clamp(18, 70)
+    @age_to = (params[:age_to].presence || 30).to_i.clamp(@age_from, 75)
+    @religion = params[:religion] if MarriageProfile.religions.key?(params[:religion].to_s)
+    @location = params[:location] if params[:location].present? && District.exists?(name: params[:location])
+    @profiles = PreviewMatches.find(looking_for: @looking_for, age_from: @age_from, age_to: @age_to,
+                                    religion: @religion, location: @location)
   end
 
   def about

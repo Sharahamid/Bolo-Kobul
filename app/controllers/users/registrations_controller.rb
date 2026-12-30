@@ -49,7 +49,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
       clean_up_passwords(resource)
       @user = resource
       flash.now[:warning] = 'Please check your details and press Register again.'
-      render 'home/landing'
+      render signup_page
       return
     end
 
@@ -59,6 +59,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
     if resource.save
       session[:ga_event] = 'sign_up' # reported to Google Analytics on the next page
+      keep_signup_answers
       referral_code = resource.refferel_promo_code.presence || session[:pending_referral_code]
       if referral_code.present?
         resource.earn_bf_by_reference(referral_code)
@@ -86,7 +87,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
       #flash[:danger] = resource.errors.full_messages.first
       #redirect_to root_path(errors: resource.errors.messages, user: resource.attributes) # HERE IS THE PATH YOU WANT TO CHANGE
       @user = resource
-      render 'home/landing'
+      render signup_page
     end
   end
   # GET /resource/edit
@@ -114,6 +115,26 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # end
 
   protected
+
+  # The step-by-step registration page comes back to itself; the home page form to the home page
+  def signup_page
+    params[:wizard].present? ? 'users/registrations/new' : 'home/landing'
+  end
+
+  # Gender, religion and where they live, chosen on the step-by-step page, fill in the
+  # profile form after the code check
+  def keep_signup_answers
+    pre = params[:signup_prefill]
+    return unless pre.respond_to?(:permit)
+
+    pre = pre.permit(:gender, :religion, :present_location).to_h
+    kept = {}
+    kept['gender'] = pre['gender'] if MarriageProfile.genders.key?(pre['gender'].to_s)
+    kept['religion'] = pre['religion'] if MarriageProfile.religions.key?(pre['religion'].to_s)
+    location = pre['present_location'].to_s
+    kept['present_location'] = location if location == 'Outside Bangladesh' || District.exists?(name: location)
+    session[:signup_prefill] = kept if kept.any?
+  end
 
   # If you have extra params to permit, append them to the sanitizer.
   # def configure_sign_up_params

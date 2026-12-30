@@ -1,0 +1,223 @@
+<%# Step-by-step forms (sign-up and the first profile form), one question group per screen.
+    The container has data-bk-wizard and data-bk-titles (a JSON list, one title per step).
+    Each part of the form carries data-bk-step="1", "2"...; the submit row carries
+    data-bk-submit and shows on the last step only. A <select data-bk-pills> is shown as
+    tap buttons (the select stays in the form, so nothing changes for the server).
+    "See all questions on one page" shows the whole form at once. %>
+<style>
+  .bk-wz-top { margin: 0 0 18px; }
+  .bk-wz-count { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; color: #8A6A3A; margin-bottom: 6px; }
+  .bk-wz-all { background: none; border: 0; padding: 0; color: #9A6B00; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
+  .bk-wz-bar { height: 6px; background: #F3E6CC; border-radius: 3px; overflow: hidden; }
+  .bk-wz-bar span { display: block; height: 100%; width: 0; background: #FFB627; border-radius: 3px; transition: width .25s; }
+  .bk-wz-title { font-size: 22px; font-weight: 700; color: #412402; margin: 16px 0 4px; line-height: 1.3; text-align: left; }
+  .bk-wz-sub { font-size: 13px; color: #7A5A2A; margin: 0 0 14px; text-align: left; }
+  .bk-wz-nav { display: flex; gap: 10px; margin-top: 18px; }
+  .bk-wz-nav button { flex: 1; height: 46px; border-radius: 23px; font-size: 15px; font-weight: 600; border: 1px solid #E7C98A; background: #fff; color: #5A3A0A; }
+  .bk-wz-nav .bk-wz-next { background: #FFB627; border-color: #FFB627; color: #412402; }
+  .bk-wz-nav .bk-wz-back[hidden] + .bk-wz-next { flex: 1 1 100%; }
+  [data-bk-wizard].bk-wz-on [data-bk-step]:not(.bk-wz-show) { display: none !important; }
+  [data-bk-wizard].bk-wz-on [data-bk-submit]:not(.bk-wz-show) { display: none !important; }
+  .bk-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 2px; }
+  .bk-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px 8px 10px; border-radius: 22px;
+             border: 1px solid #E3D3B5; background: #fff; color: #412402; font-size: 14px; cursor: pointer; text-align: left; line-height: 1.3; }
+  .bk-pill::before { content: ''; flex: 0 0 22px; height: 22px; border-radius: 50%; background: #EEE6D8; }
+  .bk-pill[aria-pressed="true"], .bk-pill.bk-on { border-color: #E8A317; background: #FFF5DC; font-weight: 600; }
+  .bk-pill[aria-pressed="true"]::before, .bk-pill.bk-on::before { background: #E8A317 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+  .bk-pill:focus-visible { outline: 2px solid #9A6B00; outline-offset: 2px; }
+  .bk-pill-label { display: block; font-size: 14px; font-weight: 600; color: #412402; margin: 10px 0 2px; text-align: left; }
+  .bk-pill-err { display: block; color: #B42318; font-size: 12.5px; margin-top: 4px; text-align: left; }
+  .bk-pill-src { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none; }
+</style>
+<script>
+  (function () {
+    var L = {
+      step: <%= raw t('bkx.steps.step_of').to_json %>,
+      next: <%= raw t('bkx.steps.continue').to_json %>,
+      back: <%= raw t('bkx.steps.back').to_json %>,
+      all: <%= raw t('bkx.steps.see_all').to_json %>,
+      pick: <%= raw t('bkx.steps.please_choose').to_json %>
+    };
+
+    // A <select data-bk-pills> becomes tap buttons; the select keeps the value
+    function pillify(select) {
+      if (select.dataset.bkPilled) return;
+      select.dataset.bkPilled = '1';
+      var box = document.createElement('div');
+      box.className = 'bk-pills';
+      box.setAttribute('role', 'group');
+      if (select.title) box.setAttribute('aria-label', select.title);
+      var prompt = select.options[0] && !select.options[0].value ? select.options[0].textContent.replace(/\*/g, '').trim() : '';
+      var labelText = select.dataset.bkPillLabel || prompt;
+      if (labelText) {
+        var lab = document.createElement('span');
+        lab.className = 'bk-pill-label';
+        lab.textContent = labelText;
+        select.parentNode.insertBefore(lab, select);
+      }
+      Array.prototype.forEach.call(select.options, function (opt) {
+        if (!opt.value) return;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'bk-pill';
+        b.dataset.value = opt.value;
+        b.textContent = opt.textContent.trim();
+        b.addEventListener('click', function () {
+          select.value = opt.value;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        box.appendChild(b);
+      });
+      select.parentNode.insertBefore(box, select.nextSibling);
+      select.classList.add('bk-pill-src');
+      select.tabIndex = -1;
+      function sync() {
+        box.querySelectorAll('.bk-pill').forEach(function (b) {
+          var opt = select.querySelector('option[value="' + b.dataset.value + '"]');
+          if (opt) b.textContent = opt.textContent.trim(); // labels that change (Widow / Widower)
+          b.setAttribute('aria-pressed', b.dataset.value === select.value ? 'true' : 'false');
+        });
+        var err = box.parentNode.querySelector('.bk-pill-err');
+        if (err && select.value) err.remove();
+      }
+      select.form && select.form.addEventListener('change', sync);
+      select.addEventListener('change', sync);
+      sync();
+    }
+
+    function unpill(select) {
+      var box = select.nextSibling;
+      if (box && box.classList && box.classList.contains('bk-pills')) box.remove();
+      var lab = select.previousSibling;
+      if (lab && lab.classList && lab.classList.contains('bk-pill-label')) lab.remove();
+      select.classList.remove('bk-pill-src');
+      select.removeAttribute('tabindex');
+      delete select.dataset.bkPilled;
+    }
+
+    function visible(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+
+    function setup(wz) {
+      var titles = []; try { titles = JSON.parse(wz.dataset.bkTitles || '[]'); } catch (e) {}
+      var subs = []; try { subs = JSON.parse(wz.dataset.bkSubs || '[]'); } catch (e) {}
+      var parts = Array.prototype.slice.call(wz.querySelectorAll('[data-bk-step]'));
+      var total = parts.reduce(function (m, el) { return Math.max(m, +el.dataset.bkStep); }, 0);
+      if (total < 2) return;
+      var submit = wz.querySelector('[data-bk-submit]');
+      var current = 1;
+
+      wz.querySelectorAll('select[data-bk-pills]').forEach(pillify);
+      wz.addEventListener('change', function (e) {
+        var g = e.target.closest && e.target.closest('.bk-pills');
+        var er = g && g.parentNode.querySelector('.bk-pill-err');
+        if (er) er.remove();
+      });
+
+      // Progress, title, and Back / Continue
+      var top = document.createElement('div');
+      top.className = 'bk-wz-top';
+      top.innerHTML = '<div class="bk-wz-count"><span class="bk-wz-n"></span><button type="button" class="bk-wz-all" data-bk-all></button></div>' +
+                      '<div class="bk-wz-bar"><span></span></div><h2 class="bk-wz-title"></h2><p class="bk-wz-sub"></p>';
+      top.querySelector('.bk-wz-all').textContent = L.all;
+      var firstEl = wz.querySelector('[data-bk-step]');
+      firstEl.parentNode.insertBefore(top, firstEl);
+      var nav = document.createElement('div');
+      nav.className = 'bk-wz-nav';
+      nav.innerHTML = '<button type="button" class="bk-wz-back"></button><button type="button" class="bk-wz-next"></button>';
+      nav.querySelector('.bk-wz-back').textContent = L.back;
+      nav.querySelector('.bk-wz-next').textContent = L.next;
+      if (submit) submit.parentNode.insertBefore(nav, submit); else wz.appendChild(nav);
+
+      function show(n, scroll) {
+        current = Math.min(Math.max(n, 1), total);
+        wz.classList.add('bk-wz-on');
+        parts.forEach(function (el) { el.classList.toggle('bk-wz-show', +el.dataset.bkStep === current); });
+        if (submit) submit.classList.toggle('bk-wz-show', current === total);
+        top.querySelector('.bk-wz-n').textContent = L.step.replace('%{n}', current).replace('%{total}', total);
+        top.querySelector('.bk-wz-bar span').style.width = Math.round(current / total * 100) + '%';
+        top.querySelector('.bk-wz-title').textContent = titles[current - 1] || '';
+        var sub = subs[current - 1] || '';
+        var subEl = top.querySelector('.bk-wz-sub');
+        subEl.textContent = sub; subEl.hidden = !sub;
+        nav.querySelector('.bk-wz-back').hidden = current === 1;
+        nav.querySelector('.bk-wz-next').hidden = current === total;
+        nav.hidden = current === total && current === 1;
+        if (current === total) nav.querySelector('.bk-wz-next').hidden = true;
+        if (scroll) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        wz.dispatchEvent(new CustomEvent('bk:step', { detail: { step: current } }));
+      }
+
+      // Everything required in this step must be answered before Continue
+      function stepOk() {
+        var ok = true, firstBad = null;
+        parts.filter(function (el) { return +el.dataset.bkStep === current; }).forEach(function (el) {
+          el.querySelectorAll('input, select, textarea').forEach(function (f) {
+            if (f.disabled || f.type === 'hidden' || f.closest('[hidden]')) return;
+            if (f.classList.contains('bk-pill-src')) {
+              var isRadio = f.type === 'radio';
+              var missing = isRadio ? !(f.form || wz).querySelector('input[name="' + f.name + '"]:checked') : !f.value;
+              if (f.required && missing) {
+                ok = false;
+                var box = isRadio ? f.closest('.bk-pills').parentNode : f.parentNode;
+                if (!box.querySelector('.bk-pill-err')) {
+                  var e = document.createElement('span'); e.className = 'bk-pill-err'; e.textContent = L.pick;
+                  box.appendChild(e);
+                }
+                firstBad = firstBad || box.querySelector('.bk-pill');
+              }
+              return;
+            }
+            if (!visible(f) && f.type !== 'radio') return;
+            if (!f.checkValidity()) { ok = false; firstBad = firstBad || f; }
+          });
+        });
+        if (firstBad) {
+          if (firstBad.reportValidity) firstBad.reportValidity();
+          if (firstBad.focus) firstBad.focus();
+        }
+        return ok;
+      }
+
+      nav.querySelector('.bk-wz-next').addEventListener('click', function () { if (stepOk()) show(current + 1, true); });
+      nav.querySelector('.bk-wz-back').addEventListener('click', function () { show(current - 1, true); });
+      // Enter in a text box moves on instead of sending the form early
+      wz.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' || !wz.classList.contains('bk-wz-on') || current === total) return;
+        if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON') return;
+        e.preventDefault();
+        if (stepOk()) show(current + 1, true);
+      });
+
+      // All questions on one page (also what screen readers and older browsers fall back to)
+      wz.bkShowAll = function () {
+        wz.classList.remove('bk-wz-on');
+        top.remove(); nav.remove();
+        wz.querySelectorAll('select[data-bk-pills]').forEach(unpill);
+      };
+      top.querySelector('[data-bk-all]').addEventListener('click', wz.bkShowAll);
+      wz.bkShow = show;
+
+      // Sending the form with something missing in another step: open that step and point at it
+      var form = wz.tagName === 'FORM' ? wz : wz.querySelector('form') || wz.closest('form');
+      var jumping = false;
+      if (form) form.addEventListener('invalid', function (e) {
+        if (!wz.classList.contains('bk-wz-on') || jumping) return;
+        var holder = e.target.closest('[data-bk-step]');
+        if (!holder) return;
+        jumping = true;
+        show(+holder.dataset.bkStep, true);
+        setTimeout(function () { stepOk(); jumping = false; }, 60);
+      }, true);
+
+      // Back from the server with a message: open the step holding the first problem
+      var start = 1;
+      var bad = Array.prototype.find.call(wz.querySelectorAll('small.text-danger, .bk-field-error'), function (m) { return m.textContent.trim(); });
+      if (bad) { var holder = bad.closest('[data-bk-step]'); if (holder) start = +holder.dataset.bkStep; }
+      else if (wz.dataset.bkStart) start = +wz.dataset.bkStart;
+      show(start, false);
+    }
+
+    function init() { document.querySelectorAll('[data-bk-wizard]').forEach(setup); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  })();
+</script>

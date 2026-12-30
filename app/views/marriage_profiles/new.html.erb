@@ -18,7 +18,10 @@
 	</div>
         <div class="form_input_fields pt-4 pl-2 pr-2">
           <%# Always creates (or, coming back from Preferences, updates) through the same address %>
-          <%= form_for @marriage_profile, url: marriage_profiles_path, method: :post, html: { id: 'new_marriage_profile' } do |f| %>
+          <%= form_for @marriage_profile, url: marriage_profiles_path, method: :post,
+                       html: { id: 'new_marriage_profile', 'data-bk-wizard': true,
+                               'data-bk-titles': (1..5).map { |n| t("bkx.pwz.t#{n}") }.to_json,
+                               'data-bk-subs': (1..5).map { |n| t("bkx.pwz.s#{n}") }.to_json } do |f| %>
             <% if f.object.errors.any? %>
               <div class="bk-form-error" role="alert" style="background:#FDECEC; border:1px solid #F3C4C7; color:#9B1C2C; border-radius:10px; padding:10px 14px; font-size:13.5px; margin-bottom:14px;">
                 <strong><%= t('bkx.form_errors.title', count: f.object.errors.count) %></strong>
@@ -35,9 +38,9 @@
               </div>
             <% end %>
 
-            <%= render 'marriage_profiles/biodata_reader', f: f %>
+            <div data-bk-step="1"><%= render 'marriage_profiles/biodata_reader', f: f %></div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="1">
               <%= f.text_field :name,
                                autofocus: true,
                                autocomplete: f.object.own_name_locked? ? "name" : "off",
@@ -53,7 +56,7 @@
               <small class="text-danger"> <%= f.object.errors[:name].present? ? f.object.errors[:name]&.first : '' %> </small>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="5">
               <%= f.text_field :nid_or_passport,
                                autocomplete: "nid_or_passport",
                                class: 'form-control sign_up-input-field',
@@ -64,7 +67,7 @@
               <small class="text-danger"> <%= f.object.errors[:nid_or_passport].present? ? f.object.errors[:nid_or_passport]&.first : '' %> </small>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="5">
               <div><%= profile_t('upload_id', @marriage_profile) %></div>
               <%# Keeps an already chosen document if the form comes back with an error %>
               <% doc_too_large = f.object.errors[:identification_document].present? %>
@@ -85,21 +88,21 @@
               </small>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="1">
               <%= f.select :gender,
                            enum_options(:marriage_profile, :gender, MarriageProfile::genders.sort_by { |k, v| k }.to_h.keys),
                            {prompt: profile_t('gender_req', @marriage_profile)},
                            required: true,
                            class: 'form-control sign_up-input-field',
-                           data: {toggle: "tooltip", placement: "top" },
+                           data: { bk_pills: true, toggle: "tooltip", placement: "top" },
                            title: profile_t('gender_lock', @marriage_profile) %>
               <small class="text-danger"> <%= f.object.errors[:gender].present? ? f.object.errors[:gender]&.first : '' %> </small>
             </div>
-            <div class="form-group" id="other_gender_field" style="display:none;">
+            <div class="form-group" data-bk-step="1" id="other_gender_field" style="display:none;">
               <%= f.text_field :other_gender, placeholder: profile_t('specify_gender', @marriage_profile), class: 'form-control sign_up-input-field', id: 'other_gender_input' %>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="1">
 	      <%= f.label :date_of_birth, profile_t('date_of_birth', @marriage_profile), class: "form-label", for: 'bk-dob-day' %>
               <%# Day / Month / Year lists instead of the phone's calendar, which opens on today
                   and makes going back 20+ years hard. The years start at the youngest allowed
@@ -142,18 +145,18 @@
               <small class="text-danger"> <%= f.object.errors[:date_of_birth].present? ? f.object.errors[:date_of_birth]&.first : '' %> </small>
             </div>
 
-	    <div class="form-group">
+	    <div class="form-group" data-bk-step="1">
               <%= f.select :marital_status,
                            marital_status_options(@marriage_profile.gender),
                            {prompt: profile_t('marital_status_req', @marriage_profile)},
                            class: 'form-control sign_up-input-field',
                            required: true,
-                           data: {toggle: "tooltip", placement: "top"},
+                           data: { bk_pills: true, toggle: "tooltip", placement: "top"},
                            title: t('form.marital_status') %>
               <small class="text-danger"> <%= f.object.errors[:marital_status].present? ? f.object.errors[:marital_status]&.first : '' %> </small>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="2">
               <%= f.select :religion,
                            enum_options(:marriage_profile, :religion, MarriageProfile::religions.sort_by { |k, v| k }.to_h.keys),
                            {prompt: profile_t('religion_req', @marriage_profile)},
@@ -163,11 +166,11 @@
                            title:t('form.religion') %>
               <small class="text-danger"> <%= f.object.errors[:religion].present? ? f.object.errors[:religion]&.first : '' %> </small>
             </div>
-            <div class="form-group" id="other_religion_field" style="display:none;">
+            <div class="form-group" data-bk-step="2" id="other_religion_field" style="display:none;">
               <%= f.text_field :other_religion, placeholder: profile_t('specify_religion', @marriage_profile), class: 'form-control sign_up-input-field', id: 'other_religion_input' %>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="2">
               <%= f.select :hometown,
                            district_options(District.order_by_name.pluck(:name)),
                            {prompt: profile_t('hometown_req', @marriage_profile)},
@@ -189,7 +192,7 @@
               </div>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="2">
               <%= f.select :present_location,
                            district_options(District.order_by_name.pluck(:name)), {prompt: profile_t('present_location_req', @marriage_profile)},
                            class: 'form-control sign_up-input-field',
@@ -209,7 +212,7 @@
               </div>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="3">
               <div class=" d-flex flex-row">
                 <div class="flex-fill pr-1">
                   <%= f.select :height_ft,
@@ -239,7 +242,7 @@
               </div>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="3">
               <%= f.select :highest_education_level,
                            enum_options(:marriage_profile, :highest_education_level, MarriageProfile::highest_education_levels.sort_by { |k, v| k == 'other' ? 'zzz' : k }.to_h.keys),
                            {prompt: profile_t('education_req', @marriage_profile)},
@@ -249,43 +252,43 @@
                            title:t('form.education_title') %>
               <small class="text-danger"> <%= f.object.errors[:highest_education_level].present? ? f.object.errors[:highest_education_level]&.first : '' %> </small>
             </div>
-            <div class="form-group" id="other_education_field" style="display:none;">
+            <div class="form-group" data-bk-step="3" id="other_education_field" style="display:none;">
               <%= f.text_field :other_education, placeholder: profile_t('specify_education', @marriage_profile), class: 'form-control sign_up-input-field', id: 'other_education_input' %>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="4">
               <%= f.select :family_type,
                            enum_options(:marriage_profile, :family_type, MarriageProfile::family_types.filter { |k, v| k != 'does_not_matter'}.sort_by { |k, v| k }.to_h.keys),
                            {prompt: t('form.family_type_req')},
                            class: 'form-control sign_up-input-field',
                            required: true,
-                           data: {toggle: "tooltip", placement: "top"},
+                           data: { bk_pills: true, toggle: "tooltip", placement: "top"},
                            title: t('form.family_type') %>
               <small class="text-danger"> <%= f.object.errors[:family_type].present? ? f.object.errors[:family_values]&.first : '' %> </small>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="4">
               <%= f.select :family_status,
                            enum_options(:marriage_profile, :family_status, MarriageProfile::family_statuses.filter { |k, v| k != 'does_not_matter' }.sort_by { |k, v| k }.to_h.keys),
                            {prompt: t('form.family_status_req')},
                            class: 'form-control sign_up-input-field',
                            required: true,
-                           data: {toggle: "tooltip", placement: "top"},
+                           data: { bk_pills: true, toggle: "tooltip", placement: "top"},
                            title: t('form.family_status') %>
               <small class="text-danger"> <%= f.object.errors[:family_status].present? ? f.object.errors[:family_status]&.first : '' %> </small>
             </div>
-            <div class="form-group">
+            <div class="form-group" data-bk-step="4">
               <%= f.select :family_values,
                            enum_options(:marriage_profile, :family_values, MarriageProfile::family_values.filter { |k, v| k != 'does_not_matter' }.sort_by { |k, v| k }.to_h.keys),
                            {prompt: t('form.family_values_req')},
                            class: 'form-control sign_up-input-field',
                            required: true,
-                           data: {toggle: "tooltip", placement: "top"},
+                           data: { bk_pills: true, toggle: "tooltip", placement: "top"},
                            title: t('form.family_values') %>
               <small class="text-danger"> <%= f.object.errors[:family_values].present? ? f.object.errors[:family_values]&.first : '' %> </small>
             </div>
 
-            <div class="form-group">
+            <div class="form-group" data-bk-step="4">
               <%= f.select :blood_group,
                            MarriageProfile::blood_groups.sort_by { |k, v| k }.to_h.map { |k, v| [k, k] },
                            {prompt: profile_t('blood_group_req', @marriage_profile)},
@@ -297,7 +300,7 @@
               <small class="text-danger"> <%= f.object.errors[:blood_group].present? ? f.object.errors[:blood_group]&.first : '' %> </small>
             </div>
 
-            <div class="register-btn-section text-center">
+            <div class="register-btn-section text-center" data-bk-submit>
               <button type="submit" class="btn btn-sign_up form-control"> <%= t('form.next') %></button>
             </div>
           <% end %>
@@ -358,6 +361,8 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 </div>
+
+<%= render 'shared/bk_steps' %>
 
 <%# Coming back from Preferences the boxes are filled in, so show each question above its answer %>
 <% if @resuming %>

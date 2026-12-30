@@ -1,0 +1,27 @@
+<%# "I'm looking for a bride aged 24 to 30, Islam, living in Dhaka" -> a preview of real matches
+    with blurred photos (home#preview_matches). Visitors only. %>
+<section class="bk-lookfor" aria-label="<%= t('bkx.lookfor.title') %>">
+  <%= form_tag preview_matches_path, method: :get, class: 'bk-lookfor__form' do %>
+    <div class="bk-lookfor__field">
+      <label for="lf-for"><%= t('bkx.lookfor.looking_for') %></label>
+      <%= select_tag :looking_for, options_for_select([[t('bkx.lookfor.bride'), 'bride'], [t('bkx.lookfor.groom'), 'groom']]), id: 'lf-for' %>
+    </div>
+    <div class="bk-lookfor__field bk-lookfor__ages">
+      <label for="lf-from"><%= t('bkx.lookfor.aged') %></label>
+      <div class="bk-lookfor__agepair">
+        <%= select_tag :age_from, options_for_select(number_options((18..60).map { |a| [a.to_s, a] }), 22), id: 'lf-from', 'aria-label': t('bkx.lookfor.age_from') %>
+        <span><%= t('bkx.lookfor.to') %></span>
+        <%= select_tag :age_to, options_for_select(number_options((18..65).map { |a| [a.to_s, a] }), 30), id: 'lf-to', 'aria-label': t('bkx.lookfor.age_to') %>
+      </div>
+    </div>
+    <div class="bk-lookfor__field">
+      <label for="lf-rel"><%= t('bkx.lookfor.religion') %></label>
+      <%= select_tag :religion, options_for_select(enum_options(:marriage_profile, :religion, MarriageProfile.religions.keys)), prompt: t('bkx.lookfor.any'), id: 'lf-rel' %>
+    </div>
+    <div class="bk-lookfor__field">
+      <label for="lf-loc"><%= t('bkx.lookfor.living_in') %></label>
+      <%= select_tag :location, options_for_select(district_options(District.order_by_name.pluck(:name))), prompt: t('bkx.lookfor.anywhere'), id: 'lf-loc' %>
+    </div>
+    <button type="submit" class="bk-lookfor__go"><%= t('bkx.lookfor.go') %></button>
+  <% end %>
+</section>

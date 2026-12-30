@@ -18,7 +18,7 @@
   (function () {
     var box = document.currentScript.previousElementSibling;
     var form = box.closest('form');
-    var select = form && form.querySelector('select[name="user[created_for]"]');
+    var select = form && form.querySelector('select[name="user[created_for]"], input[name="user[created_for]"]');
     if (!select) return;
     var tick = box.querySelector('input[type="checkbox"]');
     function update() {

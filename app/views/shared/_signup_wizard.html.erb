@@ -1,0 +1,140 @@
+<%# Step-by-step registration (the registration page): who the profile is for, religion and
+    where they live, then the account details. Posts the same fields as the home page form;
+    gender, religion and location are kept for the profile form after the code check. %>
+<%
+  pre = params[:signup_prefill].respond_to?(:permit) ? params[:signup_prefill].permit(:gender, :religion, :present_location).to_h : {}
+  # From the home page search ("I'm looking for a bride…"): the candidate is the other gender
+  pre['gender'] ||= { 'bride' => 'male', 'groom' => 'female' }[params[:looking_for].to_s]
+  pre['religion'] ||= params[:religion].presence
+  pre['present_location'] ||= params[:location].presence
+  bk_for = params[:bk_for].presence
+  fors = [
+    ['self', 'self', nil], ['son', 'parents', 'male'], ['daughter', 'parents', 'female'],
+    ['brother', 'sibling', 'male'], ['sister', 'sibling', 'female'], ['parent', 'children', nil],
+    ['relative', 'relative', nil], ['friend', 'friend', nil], ['colleague', 'colleague', nil],
+    ['matchmaker', 'other_as_matchmaker', nil]
+  ]
+%>
+<div class="sign-up-form bk-signup-wizard">
+  <%= form_for @user || User.new, url: user_registration_path, html: { 'data-bk-wizard': true,
+        'data-bk-titles': [t('bkx.wizard.t1'), t('bkx.wizard.t2'), t('bkx.wizard.t3')].to_json,
+        'data-bk-subs': [t('bkx.wizard.s1'), t('bkx.wizard.s2'), t('bkx.wizard.s3')].to_json } do |f| %>
+    <%= hidden_field_tag :wizard, 1 %>
+    <%= f.hidden_field :created_for, id: 'bk-wz-created-for' %>
+
+    <%# Step 1: who the profile is for, and their gender %>
+    <div data-bk-step="1">
+      <span class="bk-pill-label" id="bk-for-label"><%= t('bkx.wizard.profile_for') %></span>
+      <div class="bk-pills" role="radiogroup" aria-labelledby="bk-for-label">
+        <% fors.each do |key, created_for, gender| %>
+          <label class="bk-pill <%= 'bk-on' if bk_for == key %>">
+            <input type="radio" name="bk_for" value="<%= key %>" required class="bk-pill-src"
+                   data-created-for="<%= created_for %>" data-gender="<%= gender %>" <%= 'checked' if bk_for == key %>>
+            <%= t("bkx.wizard.for.#{key}") %>
+          </label>
+        <% end %>
+      </div>
+      <div id="bk-wz-gender" style="margin-top:6px;">
+        <span class="bk-pill-label" id="bk-gender-label"><%= t('bkx.wizard.gender') %></span>
+        <div class="bk-pills" role="radiogroup" aria-labelledby="bk-gender-label">
+          <% %w[male female].each do |g| %>
+            <label class="bk-pill <%= 'bk-on' if pre['gender'] == g %>">
+              <input type="radio" name="signup_prefill[gender]" value="<%= g %>" required class="bk-pill-src" <%= 'checked' if pre['gender'] == g %>>
+              <%= enum_label(:marriage_profile, :gender, g) %>
+            </label>
+          <% end %>
+        </div>
+      </div>
+      <div style="margin-top:18px;">
+        <%= render 'shared/social_login_buttons', placement: 'signup' %>
+      </div>
+    </div>
+
+    <%# Step 2: religion and where they live %>
+    <div data-bk-step="2">
+      <label class="bk-pill-label" for="bk-wz-religion"><%= t('bkx.wizard.religion') %></label>
+      <%= select_tag 'signup_prefill[religion]',
+                     options_for_select(enum_options(:marriage_profile, :religion, MarriageProfile.religions.keys), pre['religion']),
+                     prompt: t('bkx.wizard.choose'), id: 'bk-wz-religion', required: true, class: 'form-control sign_up-input-field' %>
+      <label class="bk-pill-label" for="bk-wz-location" style="margin-top:14px;"><%= t('bkx.wizard.living_in') %></label>
+      <%= select_tag 'signup_prefill[present_location]',
+                     options_for_select(district_options(District.order_by_name.pluck(:name)) + [[t('bkx.wizard.outside_bd'), 'Outside Bangladesh']], pre['present_location']),
+                     prompt: t('bkx.wizard.choose'), id: 'bk-wz-location', required: true, class: 'form-control sign_up-input-field' %>
+    </div>
+
+    <%# Step 3: the account %>
+    <div data-bk-step="3">
+      <div class="custom-form-group">
+        <label class="bk-pill-label" for="user_name"><span data-bk-name-self><%= t('bkx.wizard.your_name') %></span><span data-bk-name-other hidden><%= t('bkx.wizard.your_own_name') %></span></label>
+        <%= f.text_field :name, required: true, autocomplete: 'name', class: 'form-control sign_up-input-field', placeholder: t('signup.full_name') %>
+        <small class="form-text" data-bk-name-other hidden style="color:#7A5A2A; text-align:left; display:block;"><%= t('bkx.wizard.candidate_later') %></small>
+        <small class="text-danger"><%= f.object.errors.full_messages_for(:name).first %></small>
+      </div>
+      <div class="custom-form-group">
+        <label class="bk-pill-label" for="user_email"><%= t('bkx.wizard.email') %></label>
+        <%= f.email_field :email, required: true, autocomplete: 'email', class: 'form-control sign_up-input-field', placeholder: t('signup.email') %>
+        <small class="text-danger"><%= f.object.errors.full_messages_for(:email).first %></small>
+      </div>
+      <div class="custom-form-group">
+        <label class="bk-pill-label" for="user_phone_number"><%= t('bkx.wizard.mobile') %></label>
+        <%= f.phone_field :phone_number, required: true, autocomplete: 'tel-national', class: 'form-control sign_up-input-field bk-intl-phone', placeholder: t('signup.mobile') %>
+        <small class="text-danger"><%= f.object.errors.full_messages_for(:phone_number).first %></small>
+        <%= render 'shared/intl_phone' %>
+      </div>
+      <div class="custom-form-group">
+        <label class="bk-pill-label" for="user_password"><%= t('bkx.wizard.password') %></label>
+        <div class="password-field-wrapper">
+          <%= f.password_field :password, required: true, autocomplete: 'new-password', class: 'form-control sign_up-input-field',
+                               placeholder: t('signup.password'), minlength: '8', maxlength: '128',
+                               pattern: "(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[^A-Za-z0-9\\s]).{8,}", title: t('signup.password_rule') %>
+          <button type="button" class="password-eye-btn" aria-label="<%= t('a11y.show_password') %>"
+                  onclick="var i=document.getElementById('user_password'); i.type = i.type === 'password' ? 'text' : 'password';">
+            <i class="fas fa-eye" aria-hidden="true"></i>
+          </button>
+        </div>
+        <small class="text-danger"><%= f.object.errors.full_messages_for(:password).first %></small>
+        <%= render 'shared/password_checklist', input_id: 'user_password' %>
+      </div>
+
+      <%= render 'shared/candidate_consent', f: f %>
+
+      <div class="custom-form-group form-check terms_and_condition">
+        <label class="form-check-label">
+          <input class="form-check-input" type="checkbox" required> <%= t('signup.terms_html', terms: link_to(t('signup.terms_of_use'), terms_of_uses_path, target: '_blank'), privacy: link_to(t('signup.privacy_policy'), privacy_policies_path, target: '_blank')) %>
+        </label>
+      </div>
+      <%= render 'shared/signup_guard' %>
+    </div>
+
+    <div class="register-btn-section text-center" data-bk-submit>
+      <%= f.submit t('bkx.wizard.create_account'), class: 'btn btn-sign_up text-white', style: 'background:#FFB627; color:#412402 !important; font-weight:700;' %>
+    </div>
+  <% end %>
+</div>
+<script>
+  (function () {
+    var form = document.querySelector('.bk-signup-wizard form');
+    if (!form) return;
+    var createdFor = document.getElementById('bk-wz-created-for');
+    var genderBox = document.getElementById('bk-wz-gender');
+    function update() {
+      var picked = form.querySelector('input[name="bk_for"]:checked');
+      form.querySelectorAll('.bk-pill').forEach(function (l) {
+        var r = l.querySelector('input'); if (r) l.classList.toggle('bk-on', r.checked);
+      });
+      if (!picked) return;
+      createdFor.value = picked.dataset.createdFor;
+      createdFor.dispatchEvent(new Event('change', { bubbles: true }));
+      // Son, daughter, brother, sister: the gender is already known
+      var g = picked.dataset.gender;
+      genderBox.hidden = !!g;
+      if (g) { var r = form.querySelector('input[name="signup_prefill[gender]"][value="' + g + '"]'); if (r) r.checked = true; }
+      var self = createdFor.value === 'self';
+      form.querySelectorAll('[data-bk-name-self]').forEach(function (e) { e.hidden = !self; });
+      form.querySelectorAll('[data-bk-name-other]').forEach(function (e) { e.hidden = self; });
+    }
+    form.addEventListener('change', update);
+    update();
+  })();
+</script>
+<%= render 'shared/bk_steps' %>

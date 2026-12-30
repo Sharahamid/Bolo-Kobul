@@ -69,6 +69,7 @@ class MarriageProfilesController < ApplicationController
       @resuming = (pending_profile unless params[:fresh].present?)
       @marriage_profile = @resuming || MarriageProfile.new(user: current_user)
       @marriage_profile.name = current_user.name if @resuming.nil? && @marriage_profile.own_name_locked?
+      apply_signup_answers(@marriage_profile) if @resuming.nil?
       # Always ask the server again on Back, so the saved details show
       response.headers['Cache-Control'] = 'no-store'
     end
@@ -84,6 +85,7 @@ class MarriageProfilesController < ApplicationController
     keep_biodata_details(@marriage_profile)
     if @marriage_profile.save
       fill_from_biodata(@marriage_profile)
+      session.delete(:signup_prefill)
       session[:marriage_profile_id] = @marriage_profile.id
       redirect_to new_partner_preference_path
     else
@@ -434,6 +436,19 @@ class MarriageProfilesController < ApplicationController
     profile.update_column(:biodata_data, data.merge('applied' => true))
   rescue StandardError => e
     Rails.logger.error "[biodata] fill failed for profile #{profile.id}: #{e.message}"
+  end
+
+  # Answers from the step-by-step registration (gender, religion, where they live), already
+  # checked when they were kept
+  def apply_signup_answers(profile)
+    pre = session[:signup_prefill]
+    return unless pre.is_a?(Hash)
+
+    profile.gender ||= pre['gender'] if pre['gender'].present?
+    profile.religion ||= pre['religion'] if pre['religion'].present?
+    profile.present_location ||= pre['present_location'] if pre['present_location'].present?
+  rescue ArgumentError
+    nil
   end
 
   def marriage_profile_params

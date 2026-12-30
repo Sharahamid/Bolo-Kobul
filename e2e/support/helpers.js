@@ -71,4 +71,10 @@ async function submitCode(page, code) {
   await Promise.all([page.waitForNavigation(), page.locator('form[action$="/verify"] button[type="submit"]:not([formaction])').first().click()]);
 }
 
-module.exports = { FAKE_SERVICES, seed, login, csrfToken, trackPageErrors, smsLog, registerNewMember, latestCode, submitCode };
+// Step-by-step forms: show every question on one page (the "See all questions" link)
+async function allQuestions(page) {
+  const link = page.locator('[data-bk-all]').first();
+  if (await link.count()) await link.click();
+}
+
+module.exports = { FAKE_SERVICES, seed, login, csrfToken, trackPageErrors, smsLog, registerNewMember, latestCode, submitCode, allQuestions };

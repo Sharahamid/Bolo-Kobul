@@ -1,0 +1,61 @@
+<% content_for :title, t('bkx.preview.page_title') %>
+<% content_for :meta_description, t('bkx.preview.meta') %>
+<%
+  summary = [
+    t("bkx.preview.#{@looking_for}s"),
+    t('bkx.preview.aged', from: local_digits(@age_from.to_s), to: local_digits(@age_to.to_s)),
+    (enum_label(:marriage_profile, :religion, @religion) if @religion),
+    (I18n.locale == :bn ? district_label(@location) : @location if @location)
+  ].compact.join(' · ')
+%>
+<div class="bk-preview">
+  <div class="bk-preview__head">
+    <h1><%= t('bkx.preview.title') %></h1>
+    <p><%= summary %> · <%= link_to t('bkx.preview.change'), root_path(anchor: 'lf-for') %></p>
+  </div>
+
+  <% if @profiles.any? %>
+    <ul class="bk-preview__grid">
+      <% @profiles.each do |p| %>
+        <% ps = p.privacy_setting %>
+        <li class="bk-preview__card">
+          <div class="bk-preview__photo">
+            <% if (url = PreviewMatches.blurred_photo_url(p)) %>
+              <img src="<%= url %>" alt="<%= t('bkx.preview.photo_hidden') %>" width="96" height="96" loading="lazy">
+            <% else %>
+              <span class="bk-preview__silhouette" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="46" height="46"><circle cx="32" cy="24" r="12" fill="#D9C7A3"/><path d="M10 58c2-13 11-20 22-20s20 7 22 20z" fill="#D9C7A3"/></svg>
+              </span>
+            <% end %>
+            <span class="bk-preview__lock" title="<%= t('bkx.preview.photo_hidden') %>" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="13" height="13"><rect x="5" y="11" width="14" height="10" rx="2" fill="#412402"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#412402" stroke-width="2.2" fill="none"/></svg>
+            </span>
+          </div>
+          <div class="bk-preview__facts">
+            <strong>
+              <% if p.date_of_birth.present? && (ps.nil? || ps.date_of_birth_public?) %><%= t('bkx.preview.years', n: local_digits(p.age_in_years.to_s)) %><% else %><%= t("bkx.preview.a_#{@looking_for}") %><% end %><% if p.height_ft.present? && (ps.nil? || ps.height_ft_public?) %> · <%= local_digits("#{p.height_ft}'#{p.height_inch.to_i}\"") %><% end %>
+            </strong>
+            <% if p.present_location.present? %>
+              <span><%= p.present_location == 'Outside Bangladesh' ? (p.present_location_country.presence || t('bkx.wizard.outside_bd')) : (I18n.locale == :bn ? district_label(p.present_location) : p.present_location) %></span>
+            <% end %>
+            <% if p.highest_education_level.present? && (ps.nil? || ps.highest_education_level_public?) %>
+              <span><%= enum_label(:marriage_profile, :highest_education_level, p.highest_education_level) %></span>
+            <% end %>
+            <% if p.religion.present? %><span><%= enum_label(:marriage_profile, :religion, p.religion) %></span><% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="bk-preview__empty"><%= t('bkx.preview.none') %></p>
+  <% end %>
+
+  <div class="bk-preview__cta">
+    <h2><%= t('bkx.preview.cta_title') %></h2>
+    <p><%= t('bkx.preview.cta_text') %></p>
+    <%= link_to t('bkx.preview.cta_button'),
+                new_user_registration_path(looking_for: @looking_for, religion: @religion, location: @location),
+                class: 'bk-preview__btn' %>
+    <p class="bk-preview__note"><%= t('bkx.preview.privacy_note') %></p>
+  </div>
+</div>

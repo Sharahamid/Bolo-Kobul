@@ -23,6 +23,7 @@ Rails.application.routes.draw do
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
   root 'home#landing'
   get '/about', to: 'home#about', as: 'about'
+  get '/matches-preview', to: 'home#preview_matches', as: 'preview_matches'
   get '/contact', to: 'home#contact', as: 'contact'
   # Businesses apply (and pay) for the Wedding Shopping List
   get '/advertise', to: 'listings#new', as: 'advertise'

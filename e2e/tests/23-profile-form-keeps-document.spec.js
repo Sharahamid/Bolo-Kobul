@@ -1,12 +1,13 @@
 const path = require('path');
 const { test, expect } = require('@playwright/test');
-const { registerNewMember, latestCode, submitCode } = require('../support/helpers');
+const { registerNewMember, latestCode, submitCode, allQuestions } = require('../support/helpers');
 
 // If the Basics form comes back with an error, the ID document already chosen is kept
 test('the ID document is kept when the profile form comes back with an error', async ({ page, request }) => {
   const member = await registerNewMember(page, { name: 'Doc Keeper', createdFor: 'parents' });
   await submitCode(page, await latestCode(request, member));
   await page.goto('/marriage_profiles/new?locale=en');
+  await allQuestions(page);
 
   const form = page.locator('form#new_marriage_profile, form[action="/marriage_profiles"]').first();
   const pick = async (name, value) => form.locator(`select[name="marriage_profile[${name}]"]`).selectOption(value);
@@ -62,6 +63,7 @@ test('uploading a profile photo reloads the page and shows the photo', async ({ 
 // Fills in the whole Basics form for a candidate
 async function fillBasics(page, nid) {
   await page.goto('/marriage_profiles/new?locale=en');
+  await allQuestions(page);
   const form = page.locator('form[action="/marriage_profiles"]').first();
   const pick = async (name, value) => form.locator(`select[name="marriage_profile[${name}]"]`).selectOption(value);
   await form.locator('input[name="marriage_profile[name]"]').fill('Candidate Back');
@@ -124,6 +126,7 @@ test('going back from Preferences to Basics keeps both steps: details, document 
   await expect(page.locator('select[name="marriage_profile[hometown]"]')).toHaveValue('Dhaka');
 
   // Change one thing and go on: no "already taken", and the Preferences typed are still there
+  await allQuestions(page);
   await page.locator('select[name="marriage_profile[height_inch]"]').selectOption('6');
   await Promise.all([page.waitForNavigation(), page.locator('form#new_marriage_profile button[type="submit"]').click()]);
   await expect(page).toHaveURL(/partner_preferences\/new/);

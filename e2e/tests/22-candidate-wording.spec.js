@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const { registerNewMember, latestCode, submitCode } = require('../support/helpers');
+const { registerNewMember, latestCode, submitCode, allQuestions } = require('../support/helpers');
 
 // A parent, relative or friend creating a profile is asked about "the candidate", not "you"
 test.describe('Profile form wording', () => {
@@ -17,6 +17,7 @@ test.describe('Profile form wording', () => {
     expect(marital.join(' ')).not.toMatch(/Separated|Married\b/);
 
     // Widow for women, Widower for men
+    await allQuestions(page);
     const gender = page.locator('select[name="marriage_profile[gender]"]');
     const widowed = page.locator('select[name="marriage_profile[marital_status]"] option[value="widow_or_widower"]');
     await expect(widowed).toHaveText('Widow or widower');
@@ -28,6 +29,7 @@ test.describe('Profile form wording', () => {
     await page.goto('/marriage_profiles/new?locale=bn');
     await expect(page.locator('.internal_form_heading')).toHaveText('চলুন, পাত্র/পাত্রীর প্রোফাইল তৈরি করি');
     await expect(page.locator('input[name="marriage_profile[name]"]')).toHaveAttribute('placeholder', 'পাত্র/পাত্রীর পূর্ণ নাম');
+    await allQuestions(page);
     await page.locator('select[name="marriage_profile[gender]"]').selectOption('female');
     await expect(page.locator('select[name="marriage_profile[marital_status]"] option[value="widow_or_widower"]')).toHaveText('বিধবা');
   });
