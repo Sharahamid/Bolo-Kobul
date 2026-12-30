@@ -1049,3 +1049,5 @@ body.bk-menu-open .sidebar {
 .bk-mhero .bk-lookfor { text-align: left; box-shadow: 0 6px 22px rgba(65,36,2,.10); }
 .bk-mhero .bk-hero-join { color: #5B3A10 !important; margin: 14px 0 0; }
 .bk-mhero .bk-hero-join a { color: #A8700A !important; }
+/* Only phones show this banner (computers have the side-by-side one) */
+@media (min-width: 701px) { .bk-mhero { display: none; } }
