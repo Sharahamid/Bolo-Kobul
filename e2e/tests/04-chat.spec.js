@@ -94,7 +94,7 @@ test.describe('Chat', () => {
     await expect(card.locator('.bk-new-message')).toBeVisible();
 
     // Tapping anywhere on the card (not just the name) opens the chat, which marks it read
-    await Promise.all([alice.waitForURL(/\/messages\/.+\/profile/), card.locator('span', { hasText: 'years' }).click()]);
+    await Promise.all([alice.waitForURL(/\/messages\/.+\/profile/), card.locator('.bk-chat-card__facts').click()]);
     await expect(alice.locator('.bk-chat-card .bk-new-message')).toHaveCount(0);
 
     // With the chat open, a new message plays the chime
