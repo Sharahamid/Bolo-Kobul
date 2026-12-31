@@ -310,8 +310,32 @@ en:
       later: "Not now"
 
     market:
+
+      eyebrow: "Wedding Shopping"
+
+      back: "Back to Wedding Shopping"
+
+      from: "Starting from"
+
+      about: "About"
+
+      facilities: "Facilities"
+
+      policy: "Policy"
+
+      experience: "Experience"
+
+      visit_site: "Visit website"
+
+      browse: "Browse by category"
+
+      all: "All"
+
+      listed: "Listed on Bolo Kobul"
+
+      coverage: "Service area"
       visit: "Visit"
-      title: "Marketplace"
+      title: "Wedding Shopping"
       type: "Type"
       location: "Location"
       price_range: "Price Range"
@@ -321,7 +345,7 @@ en:
       none: "No listings found"
       none_text: "Try adjusting your filters"
       view: "View"
-      subtitle: "Discover wedding services near you"
+      subtitle: "Trusted wedding services for your big day"
       listing: "listing"
       listings: "listings"
 

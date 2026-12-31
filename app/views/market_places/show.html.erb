@@ -1,108 +1,82 @@
 <% content_for :title, [@market_place.name, @market_place.market_place_type&.name].compact.join(" | ") %>
 <% content_for :meta_description, strip_tags(@market_place.about.to_s).squish.presence&.truncate(155, separator: ' ') || "#{@market_place.name}: wedding service in Bangladesh, listed on Bolo Kobul." %>
-<div style="background:#f7f5f0; min-height:100vh; padding:24px 0;">
-  <div class="container" style="max-width:960px;">
+<% mp = @market_place %>
+<% images = [mp.image_url, mp.image2_url, mp.image3_url].compact.reject(&:blank?) %>
+<% main_img = images.first || asset_path('bg02.jpg') %>
+<div class="bk-mp">
+  <%= link_to market_places_path, class: 'bk-mp-back' do %>← <%= t('bkx.market.back') %><% end %>
 
-    <%= link_to market_places_path, style: "font-size:12px; color:#854F0B; text-decoration:none; display:inline-block; margin-bottom:14px;" do %>
-      ← Back to Marketplace
-    <% end %>
-
-    <div class="bk-split" style="display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:20px; align-items:flex-start;">
-
-      <!-- Left: details -->
-      <div>
-        <div style="border:0.5px solid #FAC775; border-radius:14px; background:#fff; padding:20px 24px; margin-bottom:14px;">
-          <h2 style="font-size:20px; font-weight:700; color:#412402; margin:0 0 10px;"><%= @market_place.name %></h2>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-            <% if @market_place.cost.present? %>
-              <span style="background:#FFF3CC; color:#854F0B; font-size:12px; padding:4px 12px; border-radius:20px; font-weight:600;">
-                Starting from ৳ <%= number_with_delimiter(@market_place.cost.round(0).to_i) %>
-              </span>
-            <% end %>
-            <% if @market_place.location.present? %>
-              <span style="background:#FFF3CC; color:#854F0B; font-size:12px; padding:4px 12px; border-radius:20px;">
-                <i class="fas fa-map-marker-alt"></i> <%= @market_place.location.humanize %>
-              </span>
-            <% end %>
-          </div>
-          <% if @market_place.about.present? %>
-            <p style="font-size:13px; color:#666; line-height:1.8; margin:0; white-space:pre-line; overflow-wrap:break-word;"><%= @market_place.about %></p>
+  <%# ---- Top: gallery and key facts ---- %>
+  <section class="bk-mp-top">
+    <div class="bk-mp-gallery">
+      <div class="bk-mp-gallery__main">
+        <span class="bk-mp-card__blur" id="mp-main-blur" style="background-image:url('<%= main_img %>')" aria-hidden="true"></span>
+        <%= image_tag main_img, id: 'mp-main-img', alt: mp.name %>
+      </div>
+      <% if images.length > 1 %>
+        <div class="bk-mp-thumbs">
+          <% images.each_with_index do |img_url, i| %>
+            <button type="button" class="bk-mp-thumb<%= ' is-on' if i.zero? %>" onclick="mpSwapImage('<%= img_url %>', this)">
+              <%= image_tag img_url, alt: '' %>
+            </button>
           <% end %>
         </div>
-
-        <% if @market_place.facility.present? %>
-          <div style="border:0.5px solid #FAC775; border-radius:10px; background:#fff; padding:16px; margin-bottom:12px;">
-            <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#633806; margin-bottom:8px;">
-              <i class="fas fa-star" style="color:#FFB627;"></i> Facilities
-            </div>
-            <p style="font-size:13px; color:#666; line-height:1.8; margin:0; white-space:pre-line; overflow-wrap:break-word;"><%= @market_place.facility %></p>
-          </div>
-        <% end %>
-
-        <% if @market_place.policy.present? %>
-          <div style="border:0.5px solid #FAC775; border-radius:10px; background:#fff; padding:16px; margin-bottom:12px;">
-            <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#633806; margin-bottom:8px;">
-              <i class="fas fa-file-alt" style="color:#FFB627;"></i> Policy
-            </div>
-            <p style="font-size:13px; color:#666; line-height:1.8; margin:0; white-space:pre-line; overflow-wrap:break-word;"><%= @market_place.policy %></p>
-          </div>
-        <% end %>
-
-        <% if @market_place.experience.present? %>
-          <div style="border:0.5px solid #FAC775; border-radius:10px; background:#fff; padding:16px; margin-bottom:12px;">
-            <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#633806; margin-bottom:8px;">
-              <i class="fas fa-award" style="color:#FFB627;"></i> Experience
-            </div>
-            <p style="font-size:13px; color:#666; line-height:1.8; margin:0; white-space:pre-line; overflow-wrap:break-word;"><%= @market_place.experience %></p>
-          </div>
-        <% end %>
-      </div>
-
-      <!-- Right: gallery + visit -->
-      <div class="bk-mp-gallery">
-        <!-- Main image -->
-        <div style="border-radius:12px; overflow:hidden; margin-bottom:10px; border:0.5px solid #FAC775; background:#fff8ee; display:flex; align-items:center; justify-content:center; min-height:280px;">
-          <%= image_tag "#{@market_place.image_url.present? ? @market_place.image_url : 'bg02.jpg'}",
-                        id: "mp-main-img",
-                        style: "width:100%; max-height:360px; object-fit:contain; display:block; background:#fff8ee;",
-                        class: "img-responsive" %>
-        </div>
-
-        <!-- Thumbnails -->
-        <% images = [@market_place.image_url, @market_place.image2_url, @market_place.image3_url].compact.reject(&:blank?) %>
-        <% if images.length > 1 %>
-          <div style="display:flex; gap:8px; margin-bottom:12px;">
-            <% images.each do |img_url| %>
-              <div onclick="mpSwapImage('<%= img_url %>')"
-                   style="flex:1; border-radius:8px; overflow:hidden; border:0.5px solid #FAC775; cursor:pointer; background:#fff8ee; display:flex; align-items:center; justify-content:center; min-height:70px;">
-                <%= image_tag img_url,
-                              style: "width:100%; max-height:90px; object-fit:contain; display:block; background:#fff8ee;" %>
-              </div>
-            <% end %>
-          </div>
-        <% end %>
-
-        <!-- Visit -->
-        <% if @market_place.link.present? %>
-          <div style="border:0.5px solid #FAC775; border-radius:10px; background:#fffaf0; padding:12px 16px;">
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-              <i class="fas fa-globe" style="color:#FFB627; font-size:16px;"></i>
-              <p style="font-size:11px; color:#aaa; margin:0; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;"><%= t('bkx.market.visit') %></p>
-            </div>
-            <%= link_to @market_place.link, @market_place.link,
-                        target: '_blank',
-                        style: "font-size:13px; color:#854F0B; font-weight:600; text-decoration:none; word-break:break-all; display:block;" %>
-          </div>
-        <% end %>
-      </div>
-
+      <% end %>
     </div>
-    <%= render 'home/landing/campaign' unless user_signed_in? %>
-  </div>
+
+    <div class="bk-mp-facts">
+      <% if mp.market_place_type %>
+        <%= link_to market_type_label(mp.market_place_type.name), market_places_path(market_place_type: mp.market_place_type.name), class: 'bk-mp-eyebrow bk-mp-eyebrow--light' %>
+      <% end %>
+      <h1><%= mp.name %></h1>
+      <ul class="bk-mp-meta">
+        <% if mp.location.present? %><li><i class="fas fa-map-marker-alt"></i><%= mp.location.humanize %></li><% end %>
+        <% if mp.service_coverage.present? %><li><i class="fas fa-route"></i><%= t('bkx.market.coverage') %>: <%= mp.service_coverage %></li><% end %>
+        <li><i class="fas fa-check-circle"></i><%= t('bkx.market.listed') %></li>
+      </ul>
+      <% if mp.cost.present? && mp.cost.to_i > 0 %>
+        <div class="bk-mp-price">
+          <span><%= t('bkx.market.from') %></span>
+          <strong>৳ <%= local_digits(number_with_delimiter(mp.cost.round(0).to_i)) %></strong>
+          <% if mp.costing_unit.present? %><small>/ <%= mp.costing_unit %></small><% end %>
+        </div>
+      <% end %>
+      <% if mp.link.present? %>
+        <%= link_to mp.link, target: '_blank', rel: 'noopener', class: 'bk-mp-visit' do %>
+          <i class="fas fa-globe"></i> <%= t('bkx.market.visit_site') %> →
+        <% end %>
+        <p class="bk-mp-link"><%= mp.link.sub(%r{\Ahttps?://}, '').sub(%r{/\z}, '') %></p>
+      <% end %>
+    </div>
+  </section>
+
+  <%# ---- Details ---- %>
+  <% if mp.about.present? %>
+    <section class="bk-mp-box bk-mp-box--about">
+      <h2><span><i class="fas fa-heart"></i></span><%= t('bkx.market.about') %></h2>
+      <p><%= mp.about %></p>
+    </section>
+  <% end %>
+  <% boxes = [[:facility, 'fa-star', t('bkx.market.facilities')], [:policy, 'fa-file-alt', t('bkx.market.policy')], [:experience, 'fa-award', t('bkx.market.experience')]].select { |f, _, _| mp.send(f).present? } %>
+  <% if boxes.any? %>
+    <div class="bk-mp-boxes bk-mp-boxes--<%= boxes.size %>">
+      <% boxes.each do |field, icon, label| %>
+        <section class="bk-mp-box">
+          <h2><span><i class="fas <%= icon %>"></i></span><%= label %></h2>
+          <p><%= mp.send(field) %></p>
+        </section>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= render 'home/landing/campaign' unless user_signed_in? %>
 </div>
+<%= render 'market_places/styles' %>
 
 <script>
-function mpSwapImage(url) {
+function mpSwapImage(url, btn) {
   document.getElementById('mp-main-img').src = url;
+  document.getElementById('mp-main-blur').style.backgroundImage = "url('" + url + "')";
+  document.querySelectorAll('.bk-mp-thumb').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
 }
 </script>

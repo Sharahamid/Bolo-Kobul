@@ -75,3 +75,18 @@ for (const [label, height] of [['HOMEBROWSER', 664], ['HOMEAPP', 780]]) {
     await ctx.close();
   });
 }
+
+// Wedding Shopping: list page and a business page
+test('wedding shopping pages show the new design', async ({ page }) => {
+  const { market_place_id } = seed();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/market_places?locale=en');
+  await expect(page.locator('.bk-mp-card').first()).toBeVisible();
+  await snap(page, 'MPLIST');
+  await page.goto(`/market_places/${market_place_id}?locale=en`);
+  await expect(page.locator('.bk-mp-facts h1')).toHaveText('E2E Trip & Deal');
+  await snap(page, 'MPSHOW');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await snap(page, 'MPSHOWPHONE');
+});

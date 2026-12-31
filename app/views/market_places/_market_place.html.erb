@@ -1,26 +1,27 @@
-<div style="border:0.5px solid #FAC775; border-radius:12px; background:#fffaf0; overflow:hidden; display:flex; flex-direction:column;">
-  <a href="<%= market_place_path market_place %>" style="text-decoration:none;">
-    <div style="height:160px; overflow:hidden; background:#f0e8d0;">
-      <%= image_tag "#{market_place.image_url.present? ? market_place.image_url : 'bg02.jpg'}",
-                    style: "width:100%; height:160px; object-fit:cover;",
-                    class: "img-responsive" %>
-    </div>
-    <div style="padding:12px;">
-      <h4 style="font-size:13px; font-weight:700; color:#633806; margin:0 0 4px;"><%= market_place.name.truncate(30) %></h4>
-      <p style="font-size:11px; color:#aaa; margin:0 0 8px; display:flex; align-items:center; gap:4px;">
-        <i class="fas fa-map-marker-alt" style="color:#EF9F27;"></i> <%= market_place.location %>
-      </p>
-      <% if market_place.service_coverage.present? %>
-        <p style="font-size:11px; color:#888; margin:0 0 8px;"><%= market_place.service_coverage.truncate(50) %></p>
+<% img = market_place.image_url.presence || asset_path('bg02.jpg') %>
+<%= link_to market_place_path(market_place), class: 'bk-mp-card' do %>
+  <div class="bk-mp-card__media">
+    <span class="bk-mp-card__blur" style="background-image:url('<%= img %>')" aria-hidden="true"></span>
+    <%= image_tag img, alt: market_place.name, loading: 'lazy' %>
+    <% if market_place.market_place_type %>
+      <span class="bk-mp-card__tag"><%= market_type_label(market_place.market_place_type.name) %></span>
+    <% end %>
+  </div>
+  <div class="bk-mp-card__body">
+    <h3><%= market_place.name.truncate(40) %></h3>
+    <% if market_place.location.present? %>
+      <p class="bk-mp-card__loc"><i class="fas fa-map-marker-alt"></i><%= market_place.location.humanize %></p>
+    <% end %>
+    <% if market_place.service_coverage.present? %>
+      <p class="bk-mp-card__cov"><%= market_place.service_coverage.truncate(60) %></p>
+    <% end %>
+    <div class="bk-mp-card__foot">
+      <% if market_place.cost.present? && market_place.cost.to_i > 0 %>
+        <span class="bk-mp-card__price"><small><%= t('bkx.market.from') %></small> ৳ <%= local_digits(number_with_delimiter(market_place.cost.round(0).to_i)) %></span>
+      <% else %>
+        <span></span>
       <% end %>
-      <div style="display:flex; align-items:center; justify-content:space-between;">
-        <% if market_place.cost.present? %>
-          <span style="font-size:13px; font-weight:700; color:#854F0B;">৳ <%= number_with_delimiter(market_place.cost.round(0).to_i) %></span>
-        <% else %>
-          <span></span>
-        <% end %>
-        <span style="background:#FAEEDA; color:#854F0B; border:0.5px solid #FFB627; border-radius:6px; padding:4px 10px; font-size:11px; font-weight:600;"><%= t('bkx.market.view') %> →</span>
-      </div>
+      <span class="bk-mp-card__go"><%= t('bkx.market.view') %> →</span>
     </div>
-  </a>
-</div>
+  </div>
+<% end %>

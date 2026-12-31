@@ -82,6 +82,17 @@ service = AssistedService.create!(name: 'E2E Personalized Matchmaking', page_tit
 AssistedService.create!(name: 'E2E Profile Verification', page_title: 'Profile Verification', price: 2_000, display_order: 2,
   page_content: '<p>We check your identity documents and add a Verified badge.</p>')
 
+# A Wedding Shopping listing with two pictures
+MarketPlace.where("name LIKE 'E2E %'").destroy_all
+honeymoon = MarketPlaceType.find_or_create_by!(name: 'Honeymoon')
+listing = MarketPlace.new(name: 'E2E Trip & Deal', cost: 10_000, status: :approved, location: 'khulna', market_place_type: honeymoon,
+  service_coverage: 'All over Bangladesh', link: 'https://www.tripndeal.com',
+  about: "We plan honeymoons that feel made for you.\n\nBeaches, cities or mountains: we take care of the details.",
+  facility: "Flights and hotels\nVisa help", policy: 'Free changes up to 7 days before travel.', experience: '10 years of honeymoon planning.')
+listing.image.attach(io: File.open(FIXTURES.join('test-id-card.png')), filename: 'listing.png')
+listing.image2.attach(io: File.open(FIXTURES.join('test-id-card.png')), filename: 'listing2.png')
+listing.save!
+
 admin = AdminUser.find_or_initialize_by(email: 'admin@example.com')
 admin.password = admin.password_confirmation = PASSWORD
 admin.role = 'super_admin' if admin.respond_to?(:role=)
@@ -92,6 +103,6 @@ puts({
              dave: dave_profile.slug, erin: erin_profile.slug },
   unique_ids: { carol: carol_profile.unique_id, erin: erin_profile.unique_id },
   bob_family_member_id: bob_family.id, bob_academic_information_id: bob_education.id,
-  alice_user_slug: alice.slug, assisted_service_id: service.id,
+  alice_user_slug: alice.slug, assisted_service_id: service.id, market_place_id: listing.id,
   password: PASSWORD, admin: admin.email
 }.to_json)
