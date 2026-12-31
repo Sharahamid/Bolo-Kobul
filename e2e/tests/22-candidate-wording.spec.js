@@ -8,7 +8,7 @@ test.describe('Profile form wording', () => {
     await submitCode(page, await latestCode(request, member));
 
     await page.goto('/marriage_profiles/new?locale=en');
-    await expect(page.locator('.internal_form_heading')).toHaveText("Great! Let's create the candidate's profile");
+    await expect(page.locator('.bk-joinbar h1')).toHaveText("Great! Let's create the candidate's profile");
     await expect(page.locator('input[name="marriage_profile[name]"]')).toHaveAttribute('placeholder', "Candidate's Full Name");
     await expect(page.locator('input[name="marriage_profile[nid_or_passport]"]')).toHaveAttribute('placeholder', "Candidate's NID or Passport No.");
     // "Separated" is not offered as a marital status
@@ -27,7 +27,7 @@ test.describe('Profile form wording', () => {
     await expect(widowed).toHaveText('Widower');
 
     await page.goto('/marriage_profiles/new?locale=bn');
-    await expect(page.locator('.internal_form_heading')).toHaveText('চলুন, পাত্র/পাত্রীর প্রোফাইল তৈরি করি');
+    await expect(page.locator('.bk-joinbar h1')).toHaveText('চলুন, পাত্র/পাত্রীর প্রোফাইল তৈরি করি');
     await expect(page.locator('input[name="marriage_profile[name]"]')).toHaveAttribute('placeholder', 'পাত্র/পাত্রীর পূর্ণ নাম');
     await allQuestions(page);
     await page.locator('select[name="marriage_profile[gender]"]').selectOption('female');
@@ -38,7 +38,7 @@ test.describe('Profile form wording', () => {
     const member = await registerNewMember(page, { name: 'Self Tester' });
     await submitCode(page, await latestCode(request, member));
     await page.goto('/marriage_profiles/new?locale=en');
-    await expect(page.locator('.internal_form_heading')).toHaveText("Great! Let's create your profile");
+    await expect(page.locator('.bk-joinbar h1')).toHaveText("Great! Let's create your profile");
     await expect(page.locator('input[name="marriage_profile[name]"]')).toHaveAttribute('placeholder', 'Full Name');
   });
 });
