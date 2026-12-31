@@ -12,7 +12,7 @@ async function jsonLd(page) {
 
 // Home page: every picture has a description, the mandalas are the small WebP files,
 // the business heading wording, and the organisation details for Google
-test('home page has image descriptions, small mandalas and organisation details', async ({ page }) => {
+test('home page has image descriptions, small mandalas and organisation details', async ({ page, browser, baseURL }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/?locale=en');
   const missing = await page.$$eval('img', (imgs) => imgs.filter((i) => !(i.getAttribute('alt') || '').trim()).map((i) => i.src));
@@ -23,6 +23,16 @@ test('home page has image descriptions, small mandalas and organisation details'
   const org = (await jsonLd(page)).find((d) => d['@type'] === 'Organization');
   expect(org.name).toBe('Bolo Kobul');
   expect(org.logo).toContain('icon-512.png');
+
+  // On a phone nothing makes the page wider than the screen
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, baseURL, ignoreHTTPSErrors: true });
+  const p = await phone.newPage();
+  await p.goto('/?locale=en');
+  await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await p.waitForTimeout(800);
+  const wide = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(wide).toBeLessThanOrEqual(1);
+  await phone.close();
 });
 
 // FAQ page: questions and answers in Google's FAQ format
