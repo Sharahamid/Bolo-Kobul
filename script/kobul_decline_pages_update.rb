@@ -29,8 +29,17 @@ RULES = [
   [/#{Q}প্রত্যাখ্যান#{Q}#{S}চাপুন,#{S}প্রেরক#{S}বাটারফ্লাই#{S}ফেরত#{S}পাবেন।/,
    '“প্রত্যাখ্যান” চাপুন; প্রেরকের বাটারফ্লাই খরচ হয়ে যায়, ফেরত যায় না।'],
   [/#{Q}প্রত্যাখ্যান#{Q}#{S}চাপুন।#{S}১ম#{S}কবুলের#{S}ক্ষেত্রে#{S}প্রেরক#{S}বাটারফ্লাই#{S}ফেরত#{S}পান।/,
-   '“প্রত্যাখ্যান” চাপুন; প্রেরকের বাটারফ্লাই খরচ হয়ে যায়, ফেরত যায় না।']
+   '“প্রত্যাখ্যান” চাপুন; প্রেরকের বাটারফ্লাই খরচ হয়ে যায়, ফেরত যায় না।'],
+  [/Tap#{S}Reject,#{S}and#{S}the#{S}sender#{S}gets#{S}their#{S}butterflies#{S}back\./,
+   "Tap Reject. The Kobul ends there, and the sender's butterfly counts as used (it is not returned)."],
+  [/Your#{S}butterfly#{S}is#{S}held#{S}while#{S}you#{S}wait#{S}for#{S}a#{S}reply,#{S}and#{S}it#{S}comes#{S}back#{S}if#{S}they#{S}decline#{S}or#{S}you#{S}cancel\./,
+   'Your butterfly is held while you wait for a reply. It comes back if you cancel or the Kobul expires unanswered, but not if they decline.'],
+  [/উত্তরের#{S}অপেক্ষায়#{S}থাকার#{S}সময়#{S}প্রজাপতি#{S}আটকে#{S}থাকে,#{S}আর#{S}প্রত্যাখ্যান#{S}বা#{S}বাতিল#{S}হলে#{S}ফেরত#{S}আসে।/,
+   'উত্তরের অপেক্ষায় থাকার সময় প্রজাপতি আটকে থাকে। বাতিল করলে বা উত্তর ছাড়াই মেয়াদ শেষ হলে ফেরত আসে, তবে প্রত্যাখ্যান হলে নয়।']
 ].freeze
+
+# Sentences already worded the new way are not listed again
+DONE_WORDING = /not returned|not if they decline|counts as used|ফেরত যায় না|প্রত্যাখ্যান হলে নয়/
 
 # Sentences that may still need hand wording after the rules above
 LOOK = [
@@ -60,7 +69,7 @@ end
 
 def sentences_to_look_at(html)
   text = Nokogiri::HTML::DocumentFragment.parse(html.to_s).text.gsub(/[\s\u00A0]+/, ' ')
-  text.split(/(?<=[.?!।])\s+/).select { |s| LOOK.any? { |re| s =~ re } }
+  text.split(/(?<=[.?!।])\s+/).select { |s| s !~ DONE_WORDING && LOOK.any? { |re| s =~ re } }
 end
 
 updates = []
