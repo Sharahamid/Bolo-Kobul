@@ -180,3 +180,22 @@ test('dashboard shows the new design', async ({ page }) => {
   await page.reload();
   await snap(page, 'DASHPHONE');
 });
+
+// Settings, notifications and registration
+test('settings, notifications and registration show the new design', async ({ page, browser, baseURL }) => {
+  await login(page, 'bob@example.com');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const [url, label] of [['/privacy_settings', 'SETACCOUNT'], ['/marriage_profiles/blocked_profiles', 'SETBLOCKED'], ['/users/notifications', 'NOTIFS'], ['/customer_supports', 'SUPPORTLIST']]) {
+    await page.goto(`${url}?locale=en`);
+    await snap(page, label);
+  }
+  const fresh = await browser.newContext({ viewport: { width: 1280, height: 900 }, baseURL, ignoreHTTPSErrors: true });
+  const p = await fresh.newPage();
+  await p.goto('/users/sign_up?locale=en');
+  await expect(p.locator('.bk-joinbar')).toBeVisible();
+  await snap(p, 'JOINCOMPUTER');
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.reload();
+  await snap(p, 'JOINPHONE');
+  await fresh.close();
+});

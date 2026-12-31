@@ -3,6 +3,7 @@
     Phones: a single column. %>
 <div class="bk-signup-page">
   <div class="bk-signup-card">
+    <%= render 'shared/bk_join_banner', step: 1, title: t('bkx.joinbar.signup_title'), sub: t('bkx.joinbar.signup_sub') %>
     <% if session[:pending_referral_code].present? %>
       <div class="bk-signup-ref"><%= t('signup.referral_applied') %></div>
     <% end %>

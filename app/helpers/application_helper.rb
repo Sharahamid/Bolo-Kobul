@@ -110,7 +110,20 @@ module ApplicationHelper
     end
     # Older notifications ended with "<3": shown as a gold heart instead
     content = content.to_s.gsub(/\s*<3\z/, ' 💛')
+    content = current_kobul_wording(content)
     I18n.locale == :bn ? bangla_notification(content) : content
+  end
+
+  # Notifications saved before 31 Dec 2026 talk about a 1st and 2nd Kobul. Now an accepted
+  # Kobul opens the chat straight away, so the old wording is shown the current way.
+  def current_kobul_wording(content)
+    content.to_s
+           .gsub(/accepted your (?:1st )?Kobul! Send a 2nd Kobul to start chatting\./, 'accepted your Kobul! You can chat now.')
+           .gsub(/\.\s*Send (?:a )?2nd Kobul to start chatting\.?/, '. You can chat now.')
+           .gsub(/did not accept your 2nd Kobul/, 'did not accept your Kobul')
+           .gsub(/(cancel{1,2}ed your) 2nd Kobul/, '\1 Kobul')
+           .gsub(/'s 2nd Kobul request/, "'s Kobul request")
+           .gsub(/\b(?:1st|2nd) Kobul\b/, 'Kobul')
   end
 
   # A time shown in the viewer's own time zone: public/local-times.js rewrites it in the

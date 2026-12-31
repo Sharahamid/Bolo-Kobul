@@ -253,6 +253,16 @@ en:
       pick: "Choose a chat to start talking"
       pick_text: "Your conversations appear on the left."
       no_msgs: "Say hello! This is the start of your chat."
+    notif:
+      sub: "New Kobuls, accepted Kobuls, messages and account news."
+      unread: "%{count} unread"
+    joinbar:
+      step: "Step %{n} of 3"
+      s1: "Account"
+      s2: "Your profile"
+      s3: "Partner preferences"
+      signup_title: "Join Bolo Kobul — it's free"
+      signup_sub: "Three Kobuls. One lifetime."
     how:
       eyebrow: "The 3 Kobul journey"
       start_title: "Getting started"

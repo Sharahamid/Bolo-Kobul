@@ -1,0 +1,51 @@
+<%# One look for the settings pages (Account settings, Privacy, Block list, My reports,
+    Refer a friend): dark card headers, gold accents, rounder cards. %>
+<% unless @bk_settings_css %>
+<% @bk_settings_css = true %>
+<style>
+  .privacy-settings { gap: 20px; align-items: flex-start; padding: 18px 0 30px; font-family: 'Plus Jakarta Sans', Poppins, sans-serif; }
+  .privacy-settings .left-sidebar-section { flex: 0 0 260px; max-width: 260px; }
+  .privacy-settings .right-section { flex: 1 1 auto; min-width: 0; }
+
+  /* Left menu */
+  .bk-set-menu { background: #fff; border: 1px solid #F1E6C8; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 28px rgba(65,36,2,.06); position: sticky; top: 16px; }
+  .bk-set-menu__head { padding: 18px 18px 16px; background: radial-gradient(130% 180% at 0% 0%, #6B3A06 0%, #412402 65%, #2E1901 100%); }
+  .bk-set-menu__head small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFC94D; }
+  .bk-set-menu__head strong { display: block; font-size: 17px; font-weight: 800; color: #fff; margin-top: 2px; }
+  .bk-set-menu__list { padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+  .bk-set-menu__list a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; font-size: 13.5px; font-weight: 600; color: #6b5b45 !important; text-decoration: none !important; }
+  .bk-set-menu__list a i { width: 30px; height: 30px; border-radius: 10px; background: #FFF3D6; color: #A86E00; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+  .bk-set-menu__list a:hover { background: #FFF8E6; }
+  .bk-set-menu__list a.is-on { background: #412402; color: #FFE2A8 !important; }
+  .bk-set-menu__list a.is-on i { background: #FFB627; color: #412402; }
+
+  /* Cards: the gold headers become dark, bodies cream, inner cards rounder */
+  .privacy-settings .right-section > div > div[style*="border-radius:14px"],
+  .privacy-settings .right-section > .mb-4 > div,
+  .privacy-settings .right-section > div[style*="border-radius:14px"] { border: 1px solid #F1E6C8 !important; border-radius: 22px !important; box-shadow: 0 10px 28px rgba(65,36,2,.06) !important; }
+  .privacy-settings .right-section [style*="linear-gradient(135deg,#FFB627,#ffca5e)"] {
+    background: radial-gradient(130% 180% at 0% 0%, #6B3A06 0%, #412402 65%, #2E1901 100%) !important; padding: 18px 22px !important; }
+  .privacy-settings .right-section [style*="linear-gradient(135deg,#FFB627,#ffca5e)"] span:not([style*="background"]),
+  .privacy-settings .right-section [style*="linear-gradient(135deg,#FFB627,#ffca5e)"] h3,
+  .privacy-settings .right-section [style*="linear-gradient(135deg,#FFB627,#ffca5e)"] h2 { color: #fff !important; font-size: 17px !important; font-weight: 800 !important; }
+  .privacy-settings .right-section [style*="linear-gradient(135deg,#FFB627,#ffca5e)"] p { color: #F6DDAA !important; }
+  .privacy-settings .right-section [style*="linear-gradient(135deg,#FFB627,#ffca5e)"] > i,
+  .privacy-settings .right-section [style*="linear-gradient(135deg,#FFB627,#ffca5e)"] > div > i { color: #FFC94D !important; }
+  .privacy-settings .right-section [style*="background:#fffaf0"] { background: #FFFCF7 !important; padding: 18px !important; }
+  .privacy-settings .right-section [style*="border:0.5px solid #FAC775; border-radius:10px"] { border: 1px solid #F1E6C8 !important; border-radius: 16px !important; padding: 14px 16px !important; }
+  .privacy-settings .right-section [style*="background:#FFF3CC; border-radius:8px"] { border-radius: 10px !important; }
+  .privacy-settings .right-section a[style*="background:#FFB627"], .privacy-settings .right-section button[style*="background:#FFB627"] {
+    background: linear-gradient(135deg, #FFB627, #FFD06A) !important; border-radius: 999px !important; font-weight: 800 !important; box-shadow: 0 4px 12px rgba(255,182,39,.3); }
+  .privacy-settings .right-section [style*="background:#633806; color:#FAC775"] { background: #FFB627 !important; color: #412402 !important; font-size: 12px !important; font-weight: 800 !important; }
+
+  @media (max-width: 767.98px) {
+    .privacy-settings { flex-direction: column; padding: 10px 0 24px; gap: 12px; }
+    .privacy-settings .left-sidebar-section { flex: none; max-width: none; width: 100%; margin-bottom: 0 !important; }
+    .bk-set-menu { position: static; }
+    .bk-set-menu__list { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+    .bk-set-menu__list a { flex: 1 1 calc(50% - 6px); padding: 8px 10px; font-size: 12.5px; }
+    .bk-set-menu__list a i { width: 26px; height: 26px; font-size: 12px; }
+    .privacy-settings .right-section [style*="grid-template-columns:1fr 1fr 1fr"] { grid-template-columns: 1fr !important; }
+  }
+</style>
+<% end %>

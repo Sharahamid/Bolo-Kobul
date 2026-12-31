@@ -67,7 +67,10 @@
     .order(created_at: :asc).first
   notif_collection << oldest_unread if oldest_unread.present?
 %>
-<%= render 'shared/push_settings' %>
+<div class="bk-kit bk-kit--narrow bk-notif-page">
+<%= render 'shared/bk_hero', icon: 'fa-bell', title: t('nav.notifications'),
+           sub: t('bkx.notif.sub'), pill: (current_user.notifications.unread.count.positive? ? t('bkx.notif.unread', count: local_digits(current_user.notifications.unread.count)) : nil) %>
+<div class="bk-notif-settings"><%= render 'shared/push_settings' %></div>
 <% if current_user.notifications.unread.exists? %>
   <div class="bk-notif-markall">
     <button type="button" id="bk-mark-all" data-url="<%= mark_all_notifications_read_users_path(format: :json) %>"><i class="fas fa-check-double"></i> <%= t('notifications_page.mark_all') %></button>
@@ -78,3 +81,18 @@
              locals: { notification: notif,
                        pinned: (oldest_unread.present? && i == notif_collection.length - 1) } %>
 <% end %>
+</div>
+<style>
+  .bk-notif-page .bk-notif-settings { margin-top: 16px; }
+  .bk-notif-page .bk-notif-settings > * { border-radius: 20px !important; }
+  .bk-notif-page .bk-notif-markall { margin: 14px 2px 4px; }
+  .bk-notif-page .bk-notif-markall button { background: #fff; border: 1px solid #EBD9B0; border-radius: 999px; padding: 8px 16px; font-size: 13px; color: #8A5A00; }
+  .bk-notif-page .notification-box.bk-notif { margin: 10px 0 0 !important; background: #fff !important; border: 1px solid #F1E6C8 !important; border-radius: 18px !important;
+    padding: 14px 16px !important; box-shadow: none !important; transition: background .15s; }
+  .bk-notif-page .notification-box.bk-notif:hover { background: #FFFCF5 !important; }
+  .bk-notif-page .notification-box.notification-unread { background: linear-gradient(135deg, #FFF8E6, #FFFDF7) !important; border-color: #F1D48A !important; border-left: 4px solid #E8A317 !important; }
+  .bk-notif-page .bk-notif-text { font-size: 14px !important; color: #5a4a35 !important; line-height: 1.55; }
+  .bk-notif-page .notification-unread .bk-notif-text { color: #412402 !important; font-weight: 600; }
+  .bk-notif-page .bk-notif-text a { color: #A86E00 !important; font-weight: 700; }
+  .bk-notif-page .bk-notif-time { font-size: 11.5px !important; color: #a8998a !important; margin-top: 4px; }
+</style>

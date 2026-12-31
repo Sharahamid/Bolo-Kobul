@@ -1,0 +1,46 @@
+<%# Dark banner on the three registration stages, with a 1-2-3 progress strip.
+    Locals: step (1 account, 2 profile, 3 preferences), title, sub (optional) %>
+<div class="bk-joinbar">
+  <span class="bk-joinbar__eyebrow"><%= t('bkx.joinbar.step', n: local_digits(step)) %></span>
+  <h1><%= title %></h1>
+  <% if local_assigns[:sub].present? %><p><%= sub %></p><% end %>
+  <ol class="bk-joinbar__steps">
+    <% 1.upto(3) do |n| %>
+      <li class="<%= 'is-done' if n < step %><%= ' is-on' if n == step %>">
+        <span><% if n < step %><i class="fas fa-check"></i><% else %><%= local_digits(n) %><% end %></span>
+        <small><%= t("bkx.joinbar.s#{n}") %></small>
+      </li>
+    <% end %>
+  </ol>
+</div>
+<% unless @bk_joinbar_css %>
+  <% @bk_joinbar_css = true %>
+  <style>
+    .bk-joinbar { position: relative; width: 100%; box-sizing: border-box; border-radius: 22px; padding: 22px 22px 18px; margin: 0 0 18px; text-align: center;
+      background: radial-gradient(120% 160% at 50% 0%, #6B3A06 0%, #412402 60%, #2E1901 100%); font-family: 'Plus Jakarta Sans', Poppins, sans-serif; }
+    .bk-joinbar__eyebrow { display: inline-block; background: rgba(255,182,39,.16); color: #FFC94D; border: 1px solid rgba(255,182,39,.35); border-radius: 999px;
+      padding: 3px 12px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .bk-joinbar h1 { font-family: inherit; font-size: 22px !important; font-weight: 800; color: #fff !important; margin: 10px 0 4px !important; line-height: 1.25; }
+    .bk-joinbar p { font-size: 13.5px; color: #F6DDAA; margin: 0; }
+    .bk-joinbar__steps { position: relative; list-style: none; margin: 16px auto 0; padding: 0; max-width: 420px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .bk-joinbar__steps::before { content: ''; position: absolute; left: 16%; right: 16%; top: 15px; border-top: 2px dashed rgba(255,201,77,.35); }
+    .bk-joinbar__steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .bk-joinbar__steps span { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;
+      background: #2E1901; color: #C9AE7E; border: 2px solid rgba(255,201,77,.35); }
+    .bk-joinbar__steps li.is-on span { background: linear-gradient(135deg, #FFB627, #FFD877); color: #412402; border-color: transparent; box-shadow: 0 0 0 5px rgba(255,182,39,.18); }
+    .bk-joinbar__steps li.is-done span { background: #FFB627; color: #412402; border-color: transparent; }
+    .bk-joinbar__steps small { font-size: 11.5px; color: #E9CB8E; }
+    .bk-joinbar__steps li.is-on small { color: #fff; font-weight: 700; }
+    /* Profile and preferences stages: the wizard shows its own step titles, and the privacy note is a soft card */
+    .basic_info .form_title { display: none !important; }
+    .basic_info .alert[style*="rgb(255,182,39)"] { background: #FFF8E6 !important; color: #7A5A2A !important; border: 1px solid #F7DFA6 !important; border-radius: 14px; font-size: 13.5px !important; }
+    .basic_info { padding-top: 18px; }
+    @media (max-width: 575.98px) {
+      .bk-joinbar { padding: 16px 12px 14px; border-radius: 18px; margin-bottom: 12px; }
+      .bk-joinbar h1 { font-size: 18px !important; }
+      .bk-joinbar p { font-size: 12.5px; }
+      .bk-joinbar__steps { margin-top: 12px; }
+      .bk-joinbar__steps small { font-size: 10.5px; }
+    }
+  </style>
+<% end %>
