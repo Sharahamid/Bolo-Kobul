@@ -16,7 +16,7 @@
 #
 
 class ButterflyConfig < ApplicationRecord
-  DEFAULT_KOBUL1_EXPIRY_DAYS = 7
+  DEFAULT_KOBUL1_EXPIRY_DAYS = 15
   # The receiver is reminded this many days before an unanswered Kobul expires
   REMINDER_DAYS_BEFORE = 2
 
@@ -24,7 +24,7 @@ class ButterflyConfig < ApplicationRecord
                                  if: -> { has_attribute?(:kobul1_expiry_days) }
 
   # Days an unanswered Kobul stays open before it expires and the butterflies go back.
-  # Falls back to 7 if the setting is missing, so expiry never stops working.
+  # Falls back to 15 if the setting is missing, so expiry never stops working.
   def self.kobul1_expiry_days
     days = last&.try(:kobul1_expiry_days).to_i
     days.positive? ? days : DEFAULT_KOBUL1_EXPIRY_DAYS

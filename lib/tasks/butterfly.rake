@@ -1,5 +1,5 @@
 namespace :butterfly do
-  desc 'Kobuls expire after the days set in admin (Butterfly prices; 7 by default); the butterflies are returned'
+  desc 'Kobuls expire after the days set in admin (Butterfly prices; 15 by default); the butterflies are returned'
   task :return_after_7_days => :environment do
     #
     # Check Kobul-1 expirations

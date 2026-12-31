@@ -75,3 +75,31 @@ test('every blog card shows a picture', async ({ page }) => {
   expect(broken).toBe(0);
   await snap(page, 'BLOGCOVERS');
 });
+
+// A declined Kobul counts as used: the sender's butterfly is not returned
+function kobulState(mode) {
+  const { execSync } = require('child_process');
+  const seedCommand = process.env.E2E_SEED_COMMAND || 'bundle exec rails runner e2e/support/seed.rb';
+  const out = execSync(seedCommand.replace('e2e/support/seed.rb', `e2e/support/kobul_decline.rb ${mode}`),
+                       { cwd: require('path').join(__dirname, '..', '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const [balance, held, pending] = out.trim().split('\n').pop().split(' ');
+  return { balance: Number(balance), held: Number(held), pending: pending === 'true' };
+}
+
+test('a declined Kobul uses the butterfly (no return)', async ({ page }) => {
+  const { members } = seed();
+  const before = kobulState('setup');
+  expect(before.pending).toBe(true);
+  expect(before.held).toBeGreaterThan(0);
+  await login(page, 'bob@example.com');
+  await page.goto(`/marriage_profiles/${members.bob}/profile_info`);
+  const token = await page.locator('meta[name="csrf-token"]').getAttribute('content');
+  const res = await page.request.patch(`/marriage_profiles/${members.carol}/reject_request`, {
+    headers: { 'X-CSRF-Token': token }, maxRedirects: 0,
+  });
+  expect(res.status()).toBeLessThan(400);
+  const after = kobulState('state');
+  expect(after.pending).toBe(false);
+  expect(after.held).toBe(0);
+  expect(after.balance).toBe(before.balance); // not given back
+});

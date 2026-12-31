@@ -269,7 +269,9 @@ class MarriageProfilesController < ApplicationController
   def reject_request
     current_active_profile.decline_request(@marriage_profile)
     ProfilePass.record!(current_active_profile, @marriage_profile)
-    @marriage_profile.unblock_blocked_butterflies if @marriage_profile.respond_to?(:unblock_blocked_butterflies)
+    # A declined Kobul counts as used: the sender's held butterflies are not returned
+    # (they come back only if the sender cancels or the Kobul expires unanswered)
+    @marriage_profile.use_with_blocked_butterflies if @marriage_profile.respond_to?(:use_with_blocked_butterflies)
     @marriage_profile.user.notifications.create(
       content: "Sorry, #{current_active_profile.unique_id} did not accept your Kobul! Do not give up — keep exploring!",
       notifiable: @marriage_profile,

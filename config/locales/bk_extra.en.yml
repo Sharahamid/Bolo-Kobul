@@ -212,7 +212,7 @@ en:
       butterflies: "%{n} butterflies"
       butterfly: "%{n} butterfly"
       about: "about ৳%{amount}"
-      price_note: "1 butterfly = ৳%{price}. Buy as many as you need. The Kobul butterfly comes back if they decline."
+      price_note: "1 butterfly = ৳%{price}. Buy as many as you need. A Kobul's butterfly comes back if you cancel it or it expires unanswered."
       cta: "Join free"
 
     low_bf:
@@ -299,7 +299,7 @@ en:
         s3_title: "Search and save favorites"
         s3_text: "Browse matches and use the filters. Save the profiles you like to your favorites and come back to them anytime."
         s4_title: "1st Kobul — Kobul to Talk"
-        s4_text: "Like someone? Send them a Kobul. It uses %{b1}, held until they reply — and returned if they decline or you cancel."
+        s4_text: "Like someone? Send them a Kobul. It uses %{b1}, held until they reply. It is used if they decline, and comes back if you cancel or it expires unanswered."
         s5_title: "Kobul accepted — chat opens"
         s5_text: "Accepting uses %{b1} from them too. Once they accept, a private chat opens straight away, and you can see each other's other photos, company name and family members' names."
         s6_title: "Get to know each other"
@@ -500,7 +500,7 @@ en:
       what_butterflies: "What are butterflies?"
       send1:
         title: "Send a Kobul to %{id}?"
-        back: "↩️ You get it back if they decline or you cancel"
+        back: "↩️ You get it back if you cancel or it expires unanswered (not if they decline)"
         then: "💬 If they accept, a private chat opens and you both see each other's full profiles"
         ok: "Send Kobul"
       send2:
@@ -522,7 +522,7 @@ en:
     bf_help:
       title: "What are butterflies? 🦋"
       l1: "Butterflies are how you send and accept Kobuls on Bolo Kobul."
-      l2: "A Kobul uses %{n1}. If they accept, a private chat opens and you both see each other's full profile. It comes back if they decline or you cancel."
+      l2: "A Kobul uses %{n1}. If they accept, a private chat opens and you both see each other's full profile. It is used if they decline, and comes back if you cancel or it expires unanswered."
       l3: "Accepting a Kobul uses butterflies too. Chatting has no extra cost."
       l4: "Balance = butterflies you can use now. In process = butterflies on hold for Kobuls waiting for a reply."
       l5: "Members who register for themselves (Self) get %{free} free butterflies."
@@ -535,7 +535,7 @@ en:
       c2_title: "Chat safely"
       c2_text: "Your name and phone number always stay hidden. Share your number only when you're ready."
       c3_title: "Butterflies — how Kobuls work"
-      c3_text: "Each Kobul uses butterflies. You have %{balance} now. A Kobul's butterfly comes back if they decline."
+      c3_text: "Each Kobul uses butterflies. You have %{balance} now. A Kobul's butterfly comes back if you cancel it or it expires unanswered."
       alerts: "Turn on alerts so you never miss a Kobul"
       next: "Next"
       start: "Start exploring"

@@ -210,14 +210,14 @@ en:
     favourite: Favorite
     block: Block
     tip:
-      send_kobul_1: "Kobul · uses %{b1}, held until they reply and returned if they decline or you cancel. If they accept, a private chat opens and you both see photos, education, work, family and About Me."
+      send_kobul_1: "Kobul · uses %{b1}, held until they reply. Used if they decline; returned if you cancel or it expires unanswered. If they accept, a private chat opens and you both see photos, education, work, family and About Me."
       sent_kobul_1: "Kobul sent · your %{b1} is on hold until they reply"
       send_kobul_2: "2nd Kobul · uses %{b2} to ask to chat. Chat opens when they accept. Not returned if declined or canceled."
       kobul_2_pending: "2nd Kobul sent · waiting for their reply. Chat opens when they accept."
       accept_kobul_2: "Accept · uses %{b2} and opens chat. Phone numbers stay private."
       cancel_kobul_1: "Cancel your Kobul · your butterfly comes back"
       cancel_kobul_2: "Cancel your 2nd Kobul · the butterflies used are not returned"
-      reject_1: "Decline · their butterfly goes back to them. They won't see your photos or details."
+      reject_1: "Decline · their Kobul ends here. They won't see your photos or details."
       reject_2: "Decline · chat won't open, and the Kobul connection is removed too"
       save_favourite: Save to favorites
       remove_favourite: Remove from favorites
@@ -901,7 +901,7 @@ en:
     kobul1_declined:
       title: Your Kobul was not accepted this time
       p1: We understand this is disappointing, but please do not lose heart. Finding the right match takes time, and the perfect person for you is still out there.
-      p2: Your butterflies have been returned to you. Use them to explore more profiles and keep sending — every Kobul brings you one step closer to finding your soulmate!
+      p2: "Explore more profiles and keep sending — every Kobul brings you one step closer to finding your soulmate!"
       tip: Completing your profile with a photo and detailed information significantly increases your chances of getting accepted. Make sure your profile shows the best version of you!
     did_you_know: Did you know?
     explore_more: Explore More Profiles

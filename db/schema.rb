@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_31_030000) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -231,7 +231,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_030000) do
     t.float "bk_plus_price", default: 0.0
     t.integer "bk_plus_days", default: 30
     t.integer "bk_plus_butterflies", default: 5
-    t.integer "kobul1_expiry_days", default: 7, null: false
+    t.integer "kobul1_expiry_days", default: 15, null: false
   end
 
   create_table "chat_friendships", force: :cascade do |t|
