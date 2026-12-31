@@ -9,7 +9,7 @@
     end}",
                   class: "img-thumbnail rounded-circle", style: "object-fit:cover; width:174px; height:174px;",
                   loading: "lazy", width: 174, height: 174,
-                  alt: success_story.title
+                  alt: (success_story.title.presence || t("bkx.alt.story"))
     %>
   </div>
   <div class="story-title text-center">

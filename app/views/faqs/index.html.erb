@@ -1,4 +1,5 @@
 <% content_for :title, "Frequently Asked Questions" %>
+<% content_for :head, faq_json_ld(@faqs) %>
 <% content_for :meta_description do %>Got questions? Find answers about Bolo Kobul's features, membership, payments, and how the 3 Kobul system works.<% end %>
 <% search = capture do %>
   <div class="bk-faq-searchbox">

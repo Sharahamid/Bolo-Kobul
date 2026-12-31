@@ -57,14 +57,29 @@ class Blog < ApplicationRecord
     normal: { resize_to_limit: [1200, 1200] }  # the full story page
   }.freeze
 
+  # The post's own photo, or '' when it has none (or its file has gone missing)
   def image_url(size = :normal)
-    return '' unless image.attached?
+    return '' unless photo_available?
 
     helpers = Rails.application.routes.url_helpers
     return helpers.rails_blob_path(image, only_path: true) unless image.variable?
 
     variant = image.variant(IMAGE_SIZES.fetch(size, IMAGE_SIZES[:normal]).merge(quality: 82, strip: true))
     helpers.rails_representation_path(variant, only_path: true)
+  end
+
+  def photo_available?
+    image.attached? && image.blob.service.exist?(image.blob.key)
+  rescue StandardError
+    false
+  end
+
+  # Every post shows a picture: its own photo, or one of four Bolo Kobul cover designs
+  # (the same one each time for the same post)
+  COVERS = 4
+  def cover_path(size = :normal)
+    url = image_url(size)
+    url.present? ? url : "blog_covers/cover_#{(id.to_i % COVERS) + 1}.webp"
   end
 
   # Articles on almost the same topic always point to each other first ("You may also like")

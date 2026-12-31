@@ -90,19 +90,26 @@ namespace :butterfly do
   end
 
   desc "Remind users with incomplete profiles"
+  # Runs weekly, but each profile gets at most one reminder every two weeks and three in
+  # all. Each reminder names one section that is still missing (a different one each time
+  # when more than one is missing) and links straight to it.
   task profile_incomplete_reminder: :environment do
-    MarriageProfile.all.each do |profile|
-      progress = profile.profile_completeness.to_i
-      next if progress >= 80
+    sent = 0
+    MarriageProfile.where('completeness_reminders_sent < ?', MarriageProfile::COMPLETENESS_REMINDER_LIMIT)
+                   .where('completeness_reminded_at IS NULL OR completeness_reminded_at < ?', MarriageProfile::COMPLETENESS_REMINDER_GAP.ago)
+                   .find_each do |profile|
       next if profile.user.nil?
-      profile.user.notifications.create(
-        content: "Your profile is #{progress}% complete. A complete profile gets much more attention! <a href='/marriage_profiles/#{profile.slug}/profile_info' style='color:#FFB627;font-weight:600;'>Complete Profile</a>",
-        notifiable: profile,
-        will_email: false,
-        will_sms: false
-      )
+      next if profile.profile_completeness.to_i >= 80
+
+      content = profile.completeness_reminder_text
+      next if content.nil?
+
+      profile.user.notifications.create(content: content, notifiable: profile, will_email: false, will_sms: false)
+      profile.update_columns(completeness_reminders_sent: profile.completeness_reminders_sent + 1,
+                             completeness_reminded_at: Time.current)
+      sent += 1
     end
-    puts "Profile reminders sent"
+    puts "Profile reminders sent: #{sent}"
   end
 
   desc "Send weekly profile view summary to each user"

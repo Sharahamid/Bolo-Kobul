@@ -369,6 +369,29 @@ class MarriageProfile < ApplicationRecord
                       .map { |item| item[:key].to_s.delete_suffix('_2').to_sym }.uniq
   end
 
+  COMPLETENESS_REMINDER_LIMIT = 3
+  COMPLETENESS_REMINDER_GAP = 13.days # weekly task, so this means "every other week"
+
+  # English name of a missing section, as the dashboard checklist shows it
+  def completeness_section_label(section)
+    key = { education: academic_informations.exists? ? :education_more : :education,
+            family: family_members.exists? ? :family_more : :family }[section] || section
+    I18n.t("dashboard.todo.#{key}", locale: :en)
+  end
+
+  # "Your profile is 45% complete. Next, add Education ..." naming one missing section.
+  # Reminder 1 names the first missing section, reminder 2 the next, and so on.
+  def completeness_reminder_text
+    todo = sections_to_update
+    return nil if todo.empty?
+
+    section = todo[completeness_reminders_sent.to_i % todo.size]
+    label = completeness_section_label(section)
+    link = "/marriage_profiles/#{slug}/profile_info#update-#{section.to_s.dasherize}"
+    "Your profile is #{profile_completeness.to_i}% complete. Next, add your #{label} " \
+      "so families can get to know you better. <a href='#{link}' style='color:#FFB627;font-weight:600;'>Add #{label}</a>"
+  end
+
   def progress_recalculate
     percentage = 20 + completeness_items.select { |item| item[:done] }.sum { |item| item[:points] }
     update_column(:profile_completeness, percentage) if persisted? && profile_completeness != percentage

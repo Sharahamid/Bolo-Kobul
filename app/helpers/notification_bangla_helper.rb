@@ -89,8 +89,17 @@ module NotificationBanglaHelper
      'আপনার টিকিট নং #\1-এ নতুন আপডেট আছে। \2বিস্তারিত দেখুন</a>']
   ].freeze
 
+  # "complete your profile" reminder that names one missing section
+  SECTION_REMINDER = /\AYour profile is (\d+)% complete\. Next, add your (.+?) so families can get to know you better\. #{LINK}Add \2<\/a>\z/
+
   def bangla_notification(text)
     text = text.to_s.strip
+    if (m = text.match(SECTION_REMINDER))
+      en = I18n.t('dashboard.todo', locale: :en)
+      key = en.is_a?(Hash) ? en.key(m[2]) : nil
+      label = key ? I18n.t("dashboard.todo.#{key}", locale: :bn) : m[2]
+      return "আপনার প্রোফাইল #{local_digits(m[1])}% সম্পূর্ণ। এবার আপনার #{label} যোগ করুন, যাতে পরিবারগুলো আপনাকে আরও ভালোভাবে জানতে পারে। #{m[3]}#{label} যোগ করুন</a>"
+    end
     NOTIFICATION_BANGLA.each do |pattern, bangla|
       match = text.match(pattern)
       next unless match

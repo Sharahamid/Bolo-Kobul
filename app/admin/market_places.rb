@@ -8,7 +8,7 @@ ActiveAdmin.register MarketPlace do
 
   permit_params :name , :status, :cost, :costing_unit, :facility, :link,
                 :policy, :experience, :about, :service_coverage, :image, :image2, :image3, :location, :market_place_type_id,
-                :contact_name, :contact_phone, :contact_email, :listed_until
+                :contact_name, :contact_phone, :contact_email, :listed_until, :display_order
 
   scope :all, default: true
   scope('Waiting for approval (paid)') { |s| s.pending.where.not(paid_at: nil) }
@@ -22,6 +22,7 @@ ActiveAdmin.register MarketPlace do
     column :name
     column :market_place_type
     column :location
+    column('Order', &:display_order)
     column :status do |m|
       status_tag(m.status, class: m.approved? ? 'yes' : 'no')
     end
@@ -85,6 +86,7 @@ ActiveAdmin.register MarketPlace do
       input :name, as: :string
       input :status, as: :select, hint: 'Set to Approved to put it on the site. A paid online listing then stays up for 1 year and the business gets an email.'
       input :market_place_type
+      input :display_order, hint: 'Order on the Wedding Shopping page: smaller numbers come first (10, 20, 30 …). To put a listing between two others, give it a number in between, e.g. 15.'
       input :cost, as: :number
       input :costing_unit, as: :string
       input :location, as: :select, collection: District&.all&.map{|d| ["#{d&.name&.humanize}", d.name]}

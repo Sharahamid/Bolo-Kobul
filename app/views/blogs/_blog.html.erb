@@ -1,7 +1,7 @@
 <%# The picture is always a square (covers are made square), so nothing is cut off %>
 <%= link_to blog_path(blog), class: 'bk-bl-card' do %>
   <span class="bk-bl-thumb">
-    <%= image_tag "#{blog.image_url.present? ? blog.image_url(:card) : 'bg01.jpg'}", loading: 'lazy', alt: blog.title %>
+    <%= image_tag blog.cover_path(:card), loading: 'lazy', alt: blog.title %>
   </span>
   <span class="bk-bl-body">
     <% if blog.story_type.present? && blog.story_type != 'success_story' %>

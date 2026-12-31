@@ -1,7 +1,7 @@
 <%# Own title, description and preview picture, so Google and link previews show this article %>
 <% content_for :title, @blog.title %>
 <% content_for :meta_description, strip_tags(@blog.story.to_s).squish.truncate(155, separator: ' ') %>
-<% if @blog.image.attached? %><% content_for :og_image, request.base_url + @blog.image_url %><% end %>
+<% content_for :og_image, (@blog.photo_available? ? request.base_url + @blog.image_url : image_url(@blog.cover_path)) %>
 <% content_for :og_type, "article" %>
 <div style="background:#f7f5f0; min-height:100vh; padding:24px 0;">
   <div class="container" style="max-width:860px;">
@@ -18,7 +18,7 @@
 
       <!-- Image -->
       <div style="width:100%; background:#fff8ee; display:flex; align-items:center; justify-content:center;">
-        <%= image_tag "#{@blog.image_url.present? ? @blog.image_url : 'bg01.jpg'}",
+        <%= image_tag @blog.cover_path,
                       style: "width:100%; max-height:380px; object-fit:contain; background:#fff8ee; display:block;",
                       class: "img-responsive" %>
       </div>
@@ -48,7 +48,7 @@
             <div class="bk-related-grid">
               <% related.each do |post| %>
                 <%= link_to blog_path(post), class: 'bk-related-card' do %>
-                  <%= image_tag(post.image_url.present? ? post.image_url(:card) : 'bg01.jpg', alt: '', loading: 'lazy', width: 300, height: 300) %>
+                  <%= image_tag(post.cover_path(:card), alt: '', loading: 'lazy', width: 300, height: 300) %>
                   <span class="bk-related-text">
                     <span class="bk-related-kind"><%= post.success_story? ? t('blog_related.story') : (post.story_type.to_s.humanize.presence || t('blog_related.article')) %></span>
                     <span class="bk-related-title"><%= post.title %></span>

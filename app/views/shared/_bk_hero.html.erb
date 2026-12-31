@@ -2,8 +2,8 @@
     pill (small line under the text, optional), extra (HTML under the text, optional) %>
 <%= render 'shared/bk_kit' %>
 <section class="bk-kit-hero">
-  <%= image_tag 'weddingbusiness_mandala_left.svg', alt: '', class: 'bk-kit-hero__art bk-kit-hero__art--l', 'aria-hidden': true %>
-  <%= image_tag 'weddingbusiness_mandala_right.svg', alt: '', class: 'bk-kit-hero__art bk-kit-hero__art--r', 'aria-hidden': true %>
+  <%= image_tag 'weddingbusiness_mandala_left.webp', alt: '', class: 'bk-kit-hero__art bk-kit-hero__art--l', 'aria-hidden': true %>
+  <%= image_tag 'weddingbusiness_mandala_right.webp', alt: '', class: 'bk-kit-hero__art bk-kit-hero__art--r', 'aria-hidden': true %>
   <div class="bk-kit-hero__in">
     <% if local_assigns[:icon] %><div class="bk-kit-hero__icon"><i class="fas <%= icon %>"></i></div><% end %>
     <% if local_assigns[:eyebrow] %><span class="bk-kit-eyebrow"><%= eyebrow %></span><% end %>

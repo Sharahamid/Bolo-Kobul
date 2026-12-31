@@ -25,5 +25,5 @@ class MarketPlaceType < ApplicationRecord
 
   # Only categories that have at least one live listing (empty ones are hidden
   # from the Wedding Shopping menu and the filter until a listing is approved)
-  scope :with_listings, -> { where(id: MarketPlace.live.select(:market_place_type_id)) }
+  scope :with_listings, -> { where(id: MarketPlace.live.reorder(nil).select(:market_place_type_id)) }
 end

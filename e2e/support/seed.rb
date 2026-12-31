@@ -105,6 +105,8 @@ Faq.where("title LIKE 'E2E %'").destroy_all
 Faq.create!(title: 'E2E How It Works', display_order: 1,
   content: '<p><strong>How does Bolo Kobul work?</strong></p><p>Create a free profile and send a Kobul.</p><p><strong>What are butterflies?</strong></p><p>Butterflies are used to send Kobuls.</p>')
 Faq.create!(title: 'E2E Chat', display_order: 2, content: '<p><strong>Who can I chat with?</strong></p><p>Anyone whose Kobul you accepted.</p>')
+Blog.where("title LIKE 'E2E %'").destroy_all
+Blog.create!(title: 'E2E Story without a photo', email: 'e2e@example.com', story: '<p>We met on Bolo Kobul.</p>', status: :approved, story_type: :blog)
 TermsOfUse.where("title LIKE '%E2E%'").destroy_all
 [['1 E2E Introduction', 'Welcome to Bolo Kobul.'], ['2.1 E2E Membership', 'Membership is free.'], ['2.2 E2E Kobuls', 'A Kobul stays open for 7 days.']].each_with_index do |(title, text), i|
   TermsOfUse.create!(title: title, content: "<p>#{text}</p>", display_order: 900 + i)

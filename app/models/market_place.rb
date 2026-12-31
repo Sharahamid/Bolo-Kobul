@@ -39,7 +39,7 @@ class MarketPlace < ApplicationRecord
 
   # Shown on the site: approved, and its year not over yet (listings added by the admin
   # without an end date stay up until the admin changes them)
-  scope :live, -> { approved.where('listed_until IS NULL OR listed_until > ?', Time.current) }
+  scope :live, -> { approved.where('listed_until IS NULL OR listed_until > ?', Time.current).order(:display_order, :id) }
 
   before_save :start_listing_year
   after_update_commit :email_business_when_approved

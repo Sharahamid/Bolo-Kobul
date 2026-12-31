@@ -263,6 +263,15 @@ en:
       s3: "Partner preferences"
       signup_title: "Join Bolo Kobul — it's free"
       signup_sub: "Three Kobuls. One lifetime."
+    alt:
+      divider: "Decorative gold line"
+      mandala: "Decorative mandala pattern"
+      couple: "A bride and groom on their wedding day"
+      story: "A couple who met on Bolo Kobul"
+    share:
+      wa_button: "Share with a parent on WhatsApp"
+      wa_note: "Private link: it opens only for logged-in members."
+      wa_text: "Assalamu alaikum, please have a look at this profile on Bolo Kobul (Profile ID: %{id}). Log in to view it: %{url}"
     how:
       eyebrow: "The 3 Kobul journey"
       start_title: "Getting started"

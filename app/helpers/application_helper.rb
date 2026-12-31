@@ -1,4 +1,53 @@
 module ApplicationHelper
+  # Google's format (schema.org JSON-LD) for the organisation: lets search results show
+  # the Bolo Kobul name and logo
+  def organization_json_ld
+    data = {
+      '@context' => 'https://schema.org',
+      '@type' => 'Organization',
+      'name' => 'Bolo Kobul',
+      'alternateName' => 'বলো কবুল',
+      'url' => 'https://bolokobul.com',
+      'logo' => 'https://bolokobul.com/icons/icon-512.png',
+      'description' => 'Bolo Kobul is a Bangladeshi matrimony platform for meaningful, family-friendly matchmaking.',
+      'sameAs' => ['https://www.facebook.com/BoloKobulLtd', 'https://www.instagram.com/bolokobul/']
+    }
+    json_ld_tag(data)
+  end
+
+  # Google's FAQ format, built from the questions and answers on the FAQ page. In each
+  # FAQ section a question is a line ending in "?"; its answer is the text after it.
+  def faq_json_ld(faqs)
+    items = faqs.flat_map { |faq| faq_pairs(faq.content) }
+    return ''.html_safe if items.empty?
+
+    json_ld_tag('@context' => 'https://schema.org', '@type' => 'FAQPage',
+                'mainEntity' => items.map { |q, a| { '@type' => 'Question', 'name' => q,
+                                                     'acceptedAnswer' => { '@type' => 'Answer', 'text' => a } } })
+  end
+
+  def faq_pairs(html)
+    blocks = Nokogiri::HTML.fragment(html.to_s).css('p, li, h2, h3, h4, h5, h6')
+                           .reject { |el| el.ancestors.any? { |a| %w[p li].include?(a.name) } }
+    pairs = []
+    blocks.each do |el|
+      text = el.text.gsub(/\s+/, ' ').strip
+      next if text.empty?
+
+      if text.end_with?('?', '؟')
+        pairs << [text, +'']
+      elsif pairs.any?
+        pairs.last[1] << ' ' unless pairs.last[1].empty?
+        pairs.last[1] << text
+      end
+    end
+    pairs.reject { |_q, a| a.empty? }
+  end
+
+  def json_ld_tag(data)
+    tag.script(data.to_json.gsub('</', '<\\/').html_safe, type: 'application/ld+json')
+  end
+
   # Form wording for a marriage profile: "Full Name" on the member's own profile,
   # "Candidate's Full Name" when a parent, relative or friend creates it (form.candidate.*).
   # A key without a dot is a form.* key ("heading" -> form.heading / form.candidate.heading);
