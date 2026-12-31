@@ -1,0 +1,21 @@
+<%# Small "turn on alerts" bell in the header. Hidden until public/push-notifications.js
+    finds this device can get notifications and they are not on yet. %>
+<% unless @bk_push_chip_css %>
+  <% @bk_push_chip_css = true %>
+  <style>
+    .bk-push-chip { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #F1D48A; background: #FFF8E6; color: #8A5A00;
+      border-radius: 999px; padding: 6px 12px 6px 10px; font-size: 12.5px; font-weight: 700; line-height: 1; cursor: pointer; white-space: nowrap; }
+    .bk-push-chip:hover { background: #FFF0CC; }
+    .bk-push-chip[hidden] { display: none !important; }
+    .bk-push-chip__bell { position: relative; display: inline-flex; color: #C99A16; font-size: 14px; }
+    .bk-push-chip__bell::after { content: ''; position: absolute; right: -3px; top: -2px; width: 7px; height: 7px; border-radius: 50%; background: #FF596C; border: 1.5px solid #FFF8E6; }
+    .bk-push-chip--icon { padding: 0; width: 34px; height: 34px; justify-content: center; }
+    .bk-push-chip--icon .bk-push-chip__txt { display: none; }
+    .bk-nav-push { display: flex; align-items: center; }
+  </style>
+<% end %>
+<button type="button" class="bk-push-chip<%= ' bk-push-chip--icon' if local_assigns[:icon_only] %>" data-push-chip hidden
+        title="<%= t('push.chip_title') %>" aria-label="<%= t('push.chip') %>">
+  <span class="bk-push-chip__bell"><i class="fas fa-bell"></i></span>
+  <span class="bk-push-chip__txt"><%= t('push.chip') %></span>
+</button>

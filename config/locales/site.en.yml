@@ -476,6 +476,10 @@ en:
   deletion_banner:
     text_html: Your account will be deleted permanently on %{date}.
   push:
+    chip: "Turn on alerts"
+    chip_title: "Get a notification when someone sends you a Kobul, accepts yours or messages you"
+    signup_opt: "Notify me on this device when someone sends me a Kobul or messages me"
+    signup_denied: "Notifications are blocked in this browser. You can allow them later in the browser's settings."
     prompt_title: Never miss a Kobul
     prompt_body: Get a notification when someone sends you a Kobul, accepts yours or messages you.
     not_now: Not now

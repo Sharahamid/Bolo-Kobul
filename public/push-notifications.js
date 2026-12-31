@@ -5,7 +5,6 @@
   if (!keyMeta || !keyMeta.content) return;
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return;
 
-  // Until notifications are on, the prompt shows once a day: on the first page of the day
   var SHOWN_DAY_KEY = 'bkPushPromptShownDay';
   var prompt = document.getElementById('bk-push-prompt');
 
@@ -93,31 +92,20 @@
     subscribe().catch(function () {});
     return;
   }
-  if (Notification.permission === 'denied' || !prompt) return;
+  if (Notification.permission === 'denied') return;
 
-  // On chat pages the prompt shows on every visit (once per browsing session after
-  // "Not now"), since that's where members miss replies; elsewhere once a day.
-  var onChatPage = !!document.getElementById('message_text') || /\/messages?(\/|$|\?)/.test(location.pathname);
-  function chatPromptDismissed() {
-    try { return sessionStorage.getItem('bkPushChatDismissed') === '1'; } catch (e) { return false; }
-  }
-  // Right after a Kobul is sent or accepted (a happy moment) it always shows
-  var happyMoment = prompt.hasAttribute('data-happy');
-  if (!happyMoment && (onChatPage ? chatPromptDismissed() : !firstVisitToday())) return;
-
-  prompt.hidden = false;
-
-  prompt.querySelector('[data-push-enable]').addEventListener('click', function () {
-    hidePrompt();
-    Promise.resolve(Notification.requestPermission())
-      .then(function (permission) {
-        if (permission === 'granted') return subscribe();
-      })
-      .catch(function () {});
-  });
-
-  prompt.querySelector('[data-push-dismiss]').addEventListener('click', function () {
-    hidePrompt();
-    if (onChatPage) { try { sessionStorage.setItem('bkPushChatDismissed', '1'); } catch (e) {} }
+  // Not on yet: a small bell button in the header ("Turn on alerts") asks when tapped
+  var chips = document.querySelectorAll('[data-push-chip]');
+  function hideChips() { chips.forEach(function (c) { c.hidden = true; }); }
+  chips.forEach(function (chip) {
+    chip.hidden = false;
+    chip.addEventListener('click', function () {
+      Promise.resolve(Notification.requestPermission())
+        .then(function (permission) {
+          if (permission !== 'default') hideChips();
+          if (permission === 'granted') return subscribe();
+        })
+        .catch(function () {});
+    });
   });
 })();

@@ -59,7 +59,7 @@
   <% push_enabled = user_signed_in? && WebPushService.configured? %>
   <% if push_enabled %>
     <meta name="vapid-public-key" content="<%= WebPushService.public_key %>">
-    <script src="/push-notifications.js?v=7" defer></script>
+    <script src="/push-notifications.js?v=8" defer></script>
   <% end %>
   <script src="/local-times.js?v=2" defer></script>
   <script>
@@ -144,7 +144,6 @@
 <%= render 'shared/header' %>
 <%= render 'shared/flash_message' %>
 <%= render 'shared/deletion_banner' %>
-<%= render 'shared/push_prompt' if push_enabled %>
 <%= render 'shared/bk_sheets' if user_signed_in? %>
 <%# Message from the team (Admin > Users > Edit); waits on the first-visit welcome cards %>
 <%= render 'shared/team_message' if user_signed_in? && current_user.admin_message_waiting? && current_user.welcome_seen_at.present? %>

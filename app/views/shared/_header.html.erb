@@ -15,6 +15,7 @@
             <%= render 'shared/language_switch', variant: 'compact' %>
             <% if user_signed_in? %>
               <%# Phones: a bell for notifications here; Logout lives at the bottom of the side menu %>
+              <%= render 'shared/push_chip', icon_only: true if WebPushService.configured? %>
               <% head_unread = current_user.notifications.unread.count %>
               <a class="bk-head-bell" href="<%= notifications_users_path %>" aria-label="<%= t('nav.notifications') %>" title="<%= t('nav.notifications') %>">
                 <i class="fas fa-bell"></i>

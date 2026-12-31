@@ -84,6 +84,45 @@
         <label class="bk-pill-label" for="user_email"><%= t('bkx.wizard.email') %></label>
         <%= f.email_field :email, required: true, autocomplete: 'email', class: 'form-control sign_up-input-field', placeholder: t('signup.email') %>
         <small class="text-danger"><%= f.object.errors.full_messages_for(:email).first %></small>
+        <% if WebPushService.configured? %>
+          <%# Asks this browser for permission when ticked; once the account exists, the site
+              saves this device for notifications by itself (public/push-notifications.js) %>
+          <label class="bk-notify-opt" data-push-signup hidden>
+            <input type="checkbox" id="bk-notify-signup">
+            <span class="bk-notify-opt__box"><i class="fas fa-check"></i></span>
+            <span class="bk-notify-opt__text"><i class="fas fa-bell"></i> <%= t('push.signup_opt') %></span>
+          </label>
+          <small class="bk-notify-opt__note" data-push-signup-note hidden><%= t('push.signup_denied') %></small>
+          <style>
+            .bk-notify-opt { display: flex; align-items: flex-start; gap: 10px; margin: 10px 0 0; padding: 10px 12px; border: 1px solid #F1D48A; border-radius: 12px;
+              background: #FFF8E6; cursor: pointer; text-align: left; font-weight: 400; }
+            .bk-notify-opt[hidden] { display: none; }
+            .bk-notify-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+            .bk-notify-opt__box { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid #D9B56A; background: #fff; display: inline-flex;
+              align-items: center; justify-content: center; color: transparent; font-size: 11px; margin-top: 1px; }
+            .bk-notify-opt input:checked + .bk-notify-opt__box { background: #412402; border-color: #412402; color: #FFB627; }
+            .bk-notify-opt__text { font-size: 13px; color: #5a4a35; line-height: 1.45; }
+            .bk-notify-opt__text i { color: #C99A16; margin-right: 2px; }
+            .bk-notify-opt__note { display: block; margin: 6px 2px 0; font-size: 12px; color: #8A5A00; text-align: left; }
+          </style>
+          <script>
+            (function () {
+              var opt = document.querySelector('[data-push-signup]');
+              var note = document.querySelector('[data-push-signup-note]');
+              if (!opt || !('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) return;
+              if (Notification.permission === 'denied') return;
+              opt.hidden = false;
+              var box = opt.querySelector('input');
+              if (Notification.permission === 'granted') { box.checked = true; return; }
+              box.addEventListener('change', function () {
+                if (!box.checked) return;
+                Promise.resolve(Notification.requestPermission()).then(function (permission) {
+                  if (permission !== 'granted') { box.checked = false; if (permission === 'denied') note.hidden = false; }
+                }).catch(function () { box.checked = false; });
+              });
+            })();
+          </script>
+        <% end %>
       </div>
       <div class="custom-form-group">
         <label class="bk-pill-label" for="user_phone_number"><%= t('bkx.wizard.mobile') %></label>

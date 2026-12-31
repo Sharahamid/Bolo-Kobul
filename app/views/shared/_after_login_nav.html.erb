@@ -33,6 +33,9 @@
     </li>
   <% end %>
 
+  <% if WebPushService.configured? %>
+    <li class="nav-item p-2 bk-nav-push"><%= render 'shared/push_chip' %></li>
+  <% end %>
   <li class="nav-item p-2 flex-fill">
     <a class="nav-link" href="<%= (current_user.present? && current_active_profile.present?) ? search_page_marriage_profile_path(current_active_profile) : '#' %>">
       <i class="fa fa-search" aria-hidden="true"></i>
