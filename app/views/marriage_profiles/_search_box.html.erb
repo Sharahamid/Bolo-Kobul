@@ -67,7 +67,7 @@
             <strong><%= t('settings.advanced_search') %>
               <em class="bk-sp-adv__state"><%= advanced ? t('bkx.searchpg.on') : t('bkx.searchpg.off') %></em></strong>
             <span><%= t('bkx.searchpg.adv_text') %></span>
-            <small>🦋 <%= t('settings.cost', cost: t('settings.butterflies', count: adv_cost).sub(adv_cost.to_s, local_digits(adv_cost))) %></small>
+            <small><%= t('settings.cost', cost: t('settings.butterflies', count: adv_cost).sub(adv_cost.to_s, local_digits(adv_cost))) %></small>
           </div>
           <%= button_tag type: 'submit', form: 'bk-adv-toggle-form', class: "bk-sp-adv__btn#{' is-on' if advanced}" do %>
             <i class="fas fa-toggle-<%= advanced ? 'on' : 'off' %>"></i> <%= advanced ? t('bkx.searchpg.turn_off') : t('bkx.searchpg.turn_on') %>
