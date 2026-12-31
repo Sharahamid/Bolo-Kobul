@@ -60,7 +60,7 @@
     <% end %>
 
     <%= form_with url: '#', method: :patch, local: true, id: 'bk-block-only-form' do %>
-      <button type="submit" class="bk-report-only-block" data-confirm="<%= t('report.just_block_confirm') %>"><%= t('report.just_block') %></button>
+      <button type="submit" class="bk-report-only-block" id="bk-block-only-btn" disabled data-confirm="<%= t('report.just_block_confirm') %>"><%= t('report.just_block') %></button>
     <% end %>
   </div>
 </div>
@@ -71,7 +71,9 @@
     form.reset();
     document.getElementById('bk-report-profile').value = profileId;
     document.getElementById('bk-report-profile-id').textContent = uniqueId;
-    document.getElementById('bk-block-only-form').action = blockUrl;
+    // The "Just block" button only works once it knows which profile to block
+    document.getElementById('bk-block-only-form').action = blockUrl || '';
+    document.getElementById('bk-block-only-btn').disabled = !blockUrl;
     bkReportChanged();
     document.getElementById('bk-report-modal').style.display = 'flex';
   }

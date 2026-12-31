@@ -8,6 +8,7 @@ namespace :butterfly do
     expired_friendships.each do |friendship|
       marriage_profile = friendship.friendable
       marriage_profile.unblock_blocked_butterflies
+      KobulEvent.record!(:expired, marriage_profile, friendship.friend)
       marriage_profile.user.notifications.create(
         content: "Your Kobul expired without a response. Keep exploring — your soulmate is waiting!",
         notifiable: marriage_profile,

@@ -1,0 +1,21 @@
+# Security scan: Brakeman (common Rails security mistakes) and bundler-audit (code
+# libraries with known security holes). Run by hand from the Actions tab.
+name: security-check
+on:
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: false
+      - name: Install scanners
+        run: gem install brakeman bundler-audit --no-document
+      - name: Brakeman
+        run: brakeman -q --no-pager --no-progress -w2 -f text || true
+      - name: Library check
+        run: bundle-audit check --update || true

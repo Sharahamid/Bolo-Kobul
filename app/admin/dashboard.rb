@@ -13,10 +13,11 @@ ActiveAdmin.register_page "Dashboard" do
     new_this_month     = User.where(created_at: Date.current.beginning_of_month..Time.current).count
     new_this_year      = User.where(created_at: Date.current.beginning_of_year..Time.current).count
 
-    kobul1_sent        = Friendship.count rescue 0
-    kobul1_pending     = Friendship.pending.count rescue 0
-    kobul1_accepted    = Friendship.accepted.count rescue 0
-    kobul1_declined    = Friendship.declined.count rescue 0
+    # From the Kobul step record (a Kobul is deleted when declined or cancelled)
+    kobul1_sent        = KobulEvent.count_of(:sent)
+    kobul1_pending     = (Friendship.where(status: 0).count rescue 0)
+    kobul1_accepted    = KobulEvent.count_of(:accepted)
+    kobul1_declined    = KobulEvent.count_of(:declined)
 
     pair_key           = Arel.sql("LEAST(marriage_profile_id, chat_friend_id)::text || '-' || GREATEST(marriage_profile_id, chat_friend_id)::text")
     accepted_pairs     = (ChatFriendship.where(status: :accepted).distinct.pluck(pair_key) rescue [])
@@ -66,7 +67,7 @@ ActiveAdmin.register_page "Dashboard" do
         month:       d.strftime("%b %y"),
         users:       User.where(created_at: d.beginning_of_month..d.end_of_month).count,
         revenue:     Order.success.where(created_at: d.beginning_of_month..d.end_of_month).sum(:total_amount).to_f.round(0),
-        connections: (Friendship.where(status: 1, updated_at: d.beginning_of_month..d.end_of_month).count rescue 0),
+        connections: KobulEvent.count_of(:accepted, d.beginning_of_month..d.end_of_month),
         chats:       (ChatFriendship.where(status: 2, updated_at: d.beginning_of_month..d.end_of_month).distinct.count(pair_key) rescue 0)
       }
     end
@@ -164,12 +165,12 @@ ActiveAdmin.register_page "Dashboard" do
         </div>
         <div class="bk-stat">
           <div class="val">#{number_with_delimiter(kobul1_sent)}</div>
-          <div class="lbl">Butterflies sent (1st Kobul)</div>
+          <div class="lbl">Kobuls sent</div>
           <div class="sub">#{number_with_delimiter(kobul1_accepted)} accepted &nbsp;|&nbsp; #{number_with_delimiter(kobul1_declined)} declined</div>
         </div>
         <div class="bk-stat">
           <div class="val">#{number_with_delimiter(kobul1_accepted)}</div>
-          <div class="lbl">1st Kobul connections</div>
+          <div class="lbl">Kobuls accepted (chats opened)</div>
           <div class="sub">#{number_with_delimiter(kobul1_pending)} still pending</div>
         </div>
         <div class="bk-stat">

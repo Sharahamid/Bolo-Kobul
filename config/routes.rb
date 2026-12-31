@@ -22,6 +22,9 @@ Rails.application.routes.draw do
 
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
   root 'home#landing'
+  # Short addresses for sharing the site in one language: bolokobul.com/bn and /en
+  get '/bn', to: redirect('/?locale=bn')
+  get '/en', to: redirect('/?locale=en')
   get '/about', to: 'home#about', as: 'about'
   get '/matches-preview', to: 'home#preview_matches', as: 'preview_matches'
   get '/matches-preview/photo/:token.jpg', to: 'home#preview_photo', as: 'preview_photo', constraints: { token: /[0-9a-f]{24}/ }, format: false

@@ -501,7 +501,7 @@ en:
       send1:
         title: "Send a Kobul to %{id}?"
         back: "↩️ You get it back if you cancel or it expires unanswered (not if they decline)"
-        then: "💬 If they accept, a private chat opens and you both see each other's full profiles"
+        then: "💬 If they accept, a private chat opens and you can see each other's other photos and family names"
         ok: "Send Kobul"
       send2:
         title: "Ask %{id} to chat?"
@@ -511,7 +511,7 @@ en:
       accept1:
         title: "Accept %{id}'s Kobul?"
         back: "↩️ Not ready? You can decline instead, at no cost"
-        then: "💬 A private chat opens and you both see each other's full profiles"
+        then: "💬 A private chat opens, and you can see each other's other photos and family names"
         ok: "Accept and chat"
       accept2:
         title: "Accept %{id}'s chat request?"
@@ -522,7 +522,7 @@ en:
     bf_help:
       title: "What are butterflies? 🦋"
       l1: "Butterflies are how you send and accept Kobuls on Bolo Kobul."
-      l2: "A Kobul uses %{n1}. If they accept, a private chat opens and you both see each other's full profile. It is used if they decline, and comes back if you cancel or it expires unanswered."
+      l2: "A Kobul uses %{n1}. If they accept, a private chat opens and you can see each other's other photos and family names. It is used if they decline, and comes back if you cancel or it expires unanswered."
       l3: "Accepting a Kobul uses butterflies too. Chatting has no extra cost."
       l4: "Balance = butterflies you can use now. In process = butterflies on hold for Kobuls waiting for a reply."
       l5: "Members who register for themselves (Self) get %{free} free butterflies."

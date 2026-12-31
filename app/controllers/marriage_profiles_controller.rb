@@ -177,6 +177,7 @@ class MarriageProfilesController < ApplicationController
       sending_request = current_active_profile.friend_request(@marriage_profile)
       if sending_request.present?
         current_active_profile.block_butterflies
+        KobulEvent.record!(:sent, current_active_profile, @marriage_profile)
         current_user.notifications.create(
           content: "Your Kobul has been sent successfully. We will notify you as soon as they respond. <a href='#{profile_info_marriage_profile_path(@marriage_profile)}' style='color:#FFB627;font-weight:600;'>View Profile</a>",
           notifiable: @marriage_profile,
@@ -227,6 +228,7 @@ class MarriageProfilesController < ApplicationController
     end
 
     friendship.accept! if friendship.respond_to?(:accept!)
+    KobulEvent.record!(:accepted, @marriage_profile, current_active_profile)
     # Accepting a Kobul opens the chat for both members (no 2nd Kobul)
     current_active_profile.open_chat_with!(@marriage_profile)
 
@@ -267,7 +269,15 @@ class MarriageProfilesController < ApplicationController
   end
 
   def reject_request
+    # Only the receiver can decline, and only while the Kobul is still waiting. Without this
+    # check the address could be called again and again (charging or messaging the sender).
+    unless Friendship.exists?(friendable: @marriage_profile, friend: current_active_profile, status: :pending)
+      flash[:alert] = "No pending request"
+      return redirect_to(dashboard_marriage_profile_path(current_active_profile))
+    end
+
     current_active_profile.decline_request(@marriage_profile)
+    KobulEvent.record!(:declined, @marriage_profile, current_active_profile)
     ProfilePass.record!(current_active_profile, @marriage_profile)
     # A declined Kobul counts as used: the sender's held butterflies are not returned
     # (they come back only if the sender cancels or the Kobul expires unanswered)
@@ -290,12 +300,20 @@ class MarriageProfilesController < ApplicationController
     redirect_to dashboard_marriage_profile_path(current_active_profile)
   end
 
-  def cancel_request 
+  def cancel_request
+    # Only the sender can cancel, and only while the Kobul is still waiting. Without this
+    # check the address could be called again and again to get free butterflies back.
+    unless Friendship.exists?(friendable: current_active_profile, friend: @marriage_profile, status: :pending)
+      flash[:alert] = "No pending request"
+      return redirect_back(fallback_location: dashboard_marriage_profile_path(current_active_profile))
+    end
+
     current_active_profile.decline_request(@marriage_profile)
     current_active_profile.unblock_blocked_butterflies
-    
+    KobulEvent.record!(:cancelled, current_active_profile, @marriage_profile)
+
     current_active_profile.user.notifications.create(
-      content: "You have canceled your Kobul request to #{current_active_profile.unique_id}. Your butterfly is on its way back!",
+      content: "You have canceled your Kobul request to #{@marriage_profile.unique_id}. Your butterfly is on its way back!",
       notifiable: @marriage_profile,
       will_email: false,
       will_sms: false 

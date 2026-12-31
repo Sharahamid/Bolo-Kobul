@@ -261,6 +261,11 @@ class MarriageProfile < ApplicationRecord
     return if other.nil? || other.id == id
 
     transaction do
+      # A Kobul still waiting between the two would otherwise keep its butterflies "held"
+      # forever. Blocking someone you sent a Kobul to works like cancelling it (yours come
+      # back); blocking someone who sent you one works like declining it (theirs are used).
+      unblock_blocked_butterflies if Friendship.exists?(friendable_id: id, friend_id: other.id, status: :pending)
+      other.use_with_blocked_butterflies if Friendship.exists?(friendable_id: other.id, friend_id: id, status: :pending)
       [[self, other], [other, self]].each do |one, two|
         friendship = HasFriendship::Friendship.find_or_initialize_by(friendable_type: 'MarriageProfile', friendable_id: one.id, friend_id: two.id)
         friendship.update_columns(status: 3, blocker_id: id, updated_at: Time.current) if friendship.persisted?

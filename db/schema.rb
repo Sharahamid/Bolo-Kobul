@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2027_01_01_000000) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_010000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -425,6 +425,14 @@ ActiveRecord::Schema[8.1].define(version: 2027_01_01_000000) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "kobul_events", force: :cascade do |t|
+    t.string "kind", null: false
+    t.integer "sender_id"
+    t.integer "receiver_id"
+    t.datetime "created_at", null: false
+    t.index ["kind", "created_at"], name: "index_kobul_events_on_kind_and_created_at"
   end
 
   create_table "life_styles", force: :cascade do |t|

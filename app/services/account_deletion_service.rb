@@ -21,6 +21,11 @@ class AccountDeletionService
       # Conversations with other members (their messages too: a chat needs two people)
       ChatRoom.where(id: ChatRoomUser.where(marriage_profile_id: profile_ids).select(:chat_room_id)).destroy_all
 
+      # Members still waiting on a Kobul they sent to this account get their butterflies back
+      Friendship.where(friend_id: profile_ids, status: :pending).where.not(friendable_id: profile_ids).find_each do |kobul|
+        kobul.friendable&.unblock_blocked_butterflies
+      end
+
       # Other members' Kobuls, favourites and requests that point at these profiles
       Friendship.where(friend_id: profile_ids).or(Friendship.where(friendable_id: profile_ids)).delete_all
       ChatFriendship.where(chat_friend_id: profile_ids).delete_all

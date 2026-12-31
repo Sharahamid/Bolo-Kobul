@@ -210,7 +210,7 @@ en:
     favourite: Favorite
     block: Block
     tip:
-      send_kobul_1: "Kobul · uses %{b1}, held until they reply. Used if they decline; returned if you cancel or it expires unanswered. If they accept, a private chat opens and you both see photos, education, work, family and About Me."
+      send_kobul_1: "Kobul · uses %{b1}, held until they reply. Used if they decline; returned if you cancel or it expires unanswered. If they accept, a private chat opens and you can see each other's other photos, company name and family members' names."
       sent_kobul_1: "Kobul sent · your %{b1} is on hold until they reply"
       send_kobul_2: "2nd Kobul · uses %{b2} to ask to chat. Chat opens when they accept. Not returned if declined or canceled."
       kobul_2_pending: "2nd Kobul sent · waiting for their reply. Chat opens when they accept."
@@ -222,7 +222,7 @@ en:
       save_favourite: Save to favorites
       remove_favourite: Remove from favorites
       send_chat: "Accept · uses %{b2} and opens chat. Phone numbers stay private."
-      send_view: "Accept · uses %{b1}. A private chat opens straight away and you both see photos, education, work, family and About Me."
+      send_view: "Accept · uses %{b1}. A private chat opens straight away, and you can see each other's other photos, company name and family members' names."
       remove_chat_request: Remove this chat request
       block: Block this profile
     confirm:
