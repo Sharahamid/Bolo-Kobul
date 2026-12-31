@@ -1,13 +1,14 @@
+<%= render 'shared/bk_kit' %>
 <%= form_for customer_support do |f| %>
 
   <!-- Issue type -->
   <div style="margin-bottom:14px;">
-    <label style="font-size:12px; font-weight:600; color:#633806; display:block; margin-bottom:6px;"><%= t('support.issue_type') %></label>
+    <label class="bk-kit-label"><%= t('support.issue_type') %></label>
     <%= f.select :issue_type,
                  IssueType.order(:name).pluck(:name).map { |name| [choice_label(:issue_types, name), name] },
                  { prompt: t('support.select_issue') },
                  required: true,
-                 style: "width:100%; background:#fafaf8; border:0.5px solid #FAC775; border-radius:8px; padding:10px 14px; font-size:13px; color:#555; box-sizing:border-box;" %>
+                 class: "bk-kit-input" %>
     <small style="color:#e53e3e; font-size:11px;">
       <%= f.object.errors[:issue_type].present? ? f.object.errors.full_messages_for(:issue_type).first : '' %>
     </small>
@@ -15,11 +16,11 @@
 
   <!-- Description -->
   <div style="margin-bottom:14px;">
-    <label style="font-size:12px; font-weight:600; color:#633806; display:block; margin-bottom:6px;"><%= t('support.description_req') %></label>
+    <label class="bk-kit-label"><%= t('support.description_req') %></label>
     <%= f.text_area :description,
                     required: true,
                     placeholder: t('support.describe'),
-                    style: "width:100%; background:#fafaf8; border:0.5px solid #FAC775; border-radius:8px; padding:10px 14px; font-size:13px; color:#555; min-height:110px; resize:vertical; box-sizing:border-box;" %>
+                    class: "bk-kit-input" %>
     <small style="color:#e53e3e; font-size:11px;">
       <%= f.object.errors[:description].present? ? f.object.errors.full_messages_for(:description).first : '' %>
     </small>
@@ -27,9 +28,9 @@
 
   <!-- File upload -->
   <div style="margin-bottom:20px;">
-    <label style="font-size:12px; font-weight:600; color:#633806; display:block; margin-bottom:6px;"><%= t('support.attach_image') %></label>
-    <div style="background:#fafaf8; border:0.5px dashed #FAC775; border-radius:8px; padding:14px; text-align:center;">
-      <i class="fas fa-paperclip" style="color:#EF9F27; font-size:20px; margin-bottom:6px; display:block;"></i>
+    <label class="bk-kit-label"><%= t('support.attach_image') %></label>
+    <div class="bk-cs-drop">
+      <span class="bk-cs-drop__icon"><i class="fas fa-paperclip"></i></span>
       <p style="font-size:12px; color:#aaa; margin:0 0 8px;"><%= t('support.upload_hint') %></p>
       <%= f.file_field :customer_attachment,
                        'data-bk-max': 2,
@@ -43,7 +44,7 @@
   </div>
 
   <!-- Submit -->
-  <button type="submit" style="width:100%; background:linear-gradient(135deg,#FFB627,#ffca5e); color:#412402; border:none; border-radius:8px; padding:12px; font-size:14px; font-weight:700; cursor:pointer;">
+  <button type="submit" class="bk-kit-btn" style="width:100%;">
     <%= t('support.submit') %>
   </button>
 
@@ -59,3 +60,9 @@
     });
   }
 </script>
+
+<style>
+  .bk-cs-drop { background: #FFFCF5; border: 1.5px dashed #E8CF97; border-radius: 16px; padding: 18px; text-align: center; }
+  .bk-cs-drop__icon { width: 44px; height: 44px; border-radius: 50%; background: #FFF3D6; color: #A86E00; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 8px; }
+  .bk-cs-drop input[type=file] { max-width: 100%; }
+</style>

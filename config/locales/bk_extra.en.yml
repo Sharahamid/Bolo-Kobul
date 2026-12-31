@@ -238,6 +238,14 @@ en:
       turn_off: "Turn off"
       on: "On"
       off: "Off"
+    kit:
+      legal: "Legal"
+      help: "Help centre"
+      safety: "Your safety"
+      support: "Customer support"
+      stories: "Stories and tips"
+      contact: "Get in touch"
+      refer: "Invite friends"
     how:
       eyebrow: "The 3 Kobul journey"
       start_title: "Getting started"

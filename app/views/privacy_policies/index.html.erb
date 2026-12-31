@@ -1,102 +1,12 @@
 <% content_for :title, "Privacy Policy" %>
 <% content_for :meta_description do %>Learn how Bolo Kobul collects, uses, and protects your personal data. Your privacy is our priority — read our full Privacy Policy here.<% end %>
-<div style="background:#f7f5f0; min-height:100vh; padding:24px 0;">
-  <div class="container" style="max-width:960px;">
-    <div style="border:0.5px solid #eee; border-radius:14px; overflow:hidden; box-shadow:1px 3px 9px rgba(0,0,0,0.07);">
-
-      <!-- Header -->
-      <div style="background:linear-gradient(135deg,#FFB627,#ffca5e); padding:28px 24px; text-align:center;">
-        <h2 style="font-size:24px; font-weight:700; color:#412402; margin:0 0 6px;"><%= t('pages.privacy.title') %></h2>
-        <p style="font-size:13px; color:#633806; margin:0;"><%= t('pages.privacy.sub') %></p>
-        <%# Set automatically: the latest time any section was changed in admin %>
-        <% if (changed = @privacy_policies.map(&:updated_at).compact.max) %>
-          <p style="display:inline-block; font-size:12px; font-weight:600; color:#412402; background:rgba(255,255,255,.55); border-radius:999px; padding:4px 14px; margin:10px 0 0;">
-            <%= t('pages.last_updated', date: local_date(changed.in_time_zone('Asia/Dhaka').to_date)) %>
-          </p>
-        <% end %>
-      </div>
-
-      <!-- Intro banner -->
-      <div style="background:#fffaf0; border-bottom:0.5px solid #FAC775; padding:14px 20px; font-size:13px; color:#633806; line-height:1.7;">
-        <%= t('pages.privacy.intro') %>
-      </div>
-
-      <!-- Two column body -->
-      <div class="bk-doc-body" style="display:flex; min-height:420px;">
-
-        <!-- Left: index -->
-        <div class="bk-doc-nav" style="width:210px; flex-shrink:0; background:#fafaf8; padding:14px 10px; border-right:0.5px solid #eee;">
-          <p style="font-size:11px; font-weight:700; color:#8a7a66; text-transform:uppercase; letter-spacing:0.06em; margin:0 0 10px; padding:0 4px;"><%= t('pages.sections') %></p>
-          <% @privacy_policies.each_with_index do |policy, index| %>
-            <div class="bk-pp-nav" data-index="<%= index %>" onclick="bkShowPp(<%= index %>)"
-                 style="padding:8px 10px; border-radius:8px; margin-bottom:4px; cursor:pointer; display:flex; align-items:center; gap:8px; <%= index == 0 ? 'background:#FAEEDA; border-left:3px solid #FFB627;' : '' %>">
-              <span style="font-size:11px; background:#FFF3CC; color:#854F0B; padding:1px 7px; border-radius:10px; flex-shrink:0; white-space:nowrap;"><%= policy.title.match(/^\d+\.\d+/) ? policy.title.match(/^\d+\.\d+/)[0] : (policy.title.match(/^\d+/) ? policy.title.match(/^\d+/)[0] : (index + 1)) %></span>
-              <span class="bk-pp-nav-label" style="font-size:12px; color:<%= index == 0 ? '#633806' : '#6b5a45' %>; font-weight:<%= index == 0 ? '600' : '400' %>; line-height:1.4;"><%= policy.title.gsub(/^\d+\.?\d*\.?\s*/, '') %></span>
-            </div>
-          <% end %>
-        </div>
-
-        <!-- Right: content -->
-        <div class="bk-doc-main" style="flex:1; padding:24px; background:#fff;">
-          <% @privacy_policies.each_with_index do |policy, index| %>
-            <div class="bk-pp-content" data-index="<%= index %>" style="<%= index == 0 ? '' : 'display:none;' %>">
-              <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
-                <div style="width:32px; height:32px; background:#FFB627; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#412402; flex-shrink:0;">
-                  <%= policy.title.match(/^\d+\.\d+/) ? policy.title.match(/^\d+\.\d+/)[0] : (policy.title.match(/^\d+/) ? policy.title.match(/^\d+/)[0] : (index + 1)) %>
-                </div>
-                <h3 style="font-size:16px; font-weight:700; color:#633806; margin:0;"><%= policy.title.gsub(/^\d+\.?\d*\.?\s*/, '') %></h3>
-              </div>
-              <div style="font-size:13px; color:#555; line-height:1.9;">
-                <div class="bk-rich-text"><%= doc_html(policy.content) %></div>
-              </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:28px; padding-top:16px; border-top:0.5px solid #eee;">
-                <% if index > 0 %>
-                  <button onclick="bkShowPp(<%= index - 1 %>)" style="background:#FFF3CC; color:#854F0B; border:0.5px solid #FFB627; border-radius:8px; padding:8px 16px; font-size:12px; font-weight:600; cursor:pointer;">
-                    <%= t('pages.previous') %>
-                  </button>
-                <% else %>
-                  <span></span>
-                <% end %>
-                <% if index < @privacy_policies.count - 1 %>
-                  <button onclick="bkShowPp(<%= index + 1 %>)" style="background:#FFB627; color:#412402; border:none; border-radius:8px; padding:8px 20px; font-size:12px; font-weight:600; cursor:pointer;">
-                    <%= t('pages.next_title', title: @privacy_policies[index + 1]&.title.gsub(/^\d+\.?\d*\.?\s*/, '')) %>
-                  </button>
-                <% else %>
-                  <span style="font-size:12px; color:#aaa;"><%= t('pages.privacy.end') %></span>
-                <% end %>
-              </div>
-            </div>
-          <% end %>
-        </div>
-
-      </div>
-    </div>
-  </div>
+<% changed = @privacy_policies.map(&:updated_at).compact.max %>
+<% sections = @privacy_policies.each_with_index.map do |policy, i|
+     num = policy.title.to_s[/\A\d+(\.\d+)?/] || (i + 1).to_s
+     { num: local_digits(num), title: policy.title.to_s.sub(/\A\d+\.?\d*\.?\s*/, ''), html: doc_html(policy.content) }
+   end %>
+<div class="bk-kit">
+  <%= render 'shared/bk_hero', eyebrow: t('bkx.kit.legal'), icon: 'fa-user-shield', title: t('pages.privacy.title'), sub: t('pages.privacy.sub'), pill: (changed ? t('pages.last_updated', date: local_date(changed.in_time_zone('Asia/Dhaka').to_date)) : nil) %>
+  <%= render 'shared/bk_kit' %><div class="bk-kit-intro"><%= t('pages.privacy.intro') %></div>
+  <%= render 'shared/bk_doc', sections: sections, menu_label: t('pages.sections') %>
 </div>
-
-<script>
-function bkShowPp(index) {
-  document.querySelectorAll('.bk-pp-content').forEach(function(el) {
-    el.style.display = 'none';
-  });
-  var content = document.querySelector('.bk-pp-content[data-index="' + index + '"]');
-  if (content) content.style.display = 'block';
-
-  document.querySelectorAll('.bk-pp-nav').forEach(function(el) {
-    var i = parseInt(el.getAttribute('data-index'));
-    var label = el.querySelector('.bk-pp-nav-label');
-    if (i === index) {
-      el.style.background = '#FAEEDA';
-      el.style.borderLeft = '3px solid #FFB627';
-      label.style.color = '#633806';
-      label.style.fontWeight = '600';
-    } else {
-      el.style.background = '';
-      el.style.borderLeft = '';
-      label.style.color = '#6b5a45';
-      label.style.fontWeight = '400';
-    }
-  });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-</script>

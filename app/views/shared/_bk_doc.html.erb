@@ -1,0 +1,57 @@
+<%# Document page body: side menu (computers) or "jump to" list (phones) + every section as a card.
+    Locals: sections = [{ num:, title:, html: }], menu_label, section_class / body_class (optional, for page scripts),
+    top (optional HTML shown above the sections) %>
+<%= render 'shared/bk_kit' %>
+<div class="bk-doc2">
+  <nav class="bk-doc2__menu" aria-label="<%= menu_label %>">
+    <p><%= menu_label %></p>
+    <% sections.each_with_index do |s, i| %>
+      <a href="#bk-doc-<%= i %>" class="bk-doc2__link<%= ' is-on' if i.zero? %>" data-i="<%= i %>"><span><%= s[:num] %></span><%= s[:title] %></a>
+    <% end %>
+  </nav>
+  <div>
+    <div class="bk-doc2__jump">
+      <label class="bk-kit-label" for="bk-doc-jump"><%= menu_label %></label>
+      <select id="bk-doc-jump" class="bk-kit-input" onchange="bkDocGo(this.value)">
+        <% sections.each_with_index do |s, i| %><option value="<%= i %>"><%= s[:num] %>. <%= s[:title] %></option><% end %>
+      </select>
+    </div>
+    <%= local_assigns[:top] %>
+    <div class="bk-doc2__list">
+      <% sections.each_with_index do |s, i| %>
+        <section class="bk-doc2__sec <%= local_assigns[:section_class] %>" id="bk-doc-<%= i %>" data-index="<%= i %>">
+          <div class="bk-doc2__head"><span class="bk-doc2__num"><%= s[:num] %></span><h2><%= s[:title] %></h2></div>
+          <div class="bk-kit-prose bk-rich-text <%= local_assigns[:body_class] %>"><%= s[:html] %></div>
+        </section>
+      <% end %>
+    </div>
+  </div>
+</div>
+<script>
+  function bkDocGo(i, quiet) {
+    var el = document.getElementById('bk-doc-' + i);
+    if (!el) return;
+    if (!quiet) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 16, behavior: 'smooth' });
+  }
+  (function () {
+    var links = document.querySelectorAll('.bk-doc2__link');
+    var jump = document.getElementById('bk-doc-jump');
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); bkDocGo(a.getAttribute('data-i')); });
+    });
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var i = en.target.getAttribute('data-index');
+        links.forEach(function (a) {
+          var on = a.getAttribute('data-i') === i;
+          a.classList.toggle('is-on', on);
+          if (on) { var m = a.parentNode; if (a.offsetTop < m.scrollTop || a.offsetTop > m.scrollTop + m.clientHeight - 40) m.scrollTop = a.offsetTop - 60; }
+        });
+        if (jump) jump.value = i;
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.bk-doc2__sec').forEach(function (s) { io.observe(s); });
+  })();
+</script>

@@ -1,20 +1,17 @@
 <% content_for :title, 'Child Safety Standards' %>
-<% h2 = 'font-size:16px; color:#412402; font-weight:700; margin:20px 0 8px;' %>
-<% link = 'color:#B97A00;' %>
-<div style="background:#f7f5f0; min-height:70vh; padding:24px 16px;">
-  <div style="max-width:720px; margin:0 auto; background:#fff; border:0.5px solid #FAC775; border-radius:12px; overflow:hidden;">
-    <div style="background:linear-gradient(135deg,#FFB627,#ffca5e); padding:16px 20px;">
-      <h1 style="font-size:20px; color:#412402; font-weight:700; margin:0;">Child Safety Standards</h1>
-      <p style="font-size:12px; color:#633806; margin:4px 0 0;">Bolo Kobul · bolokobul.com and the Bolo Kobul app · Last updated 8 October 2026</p>
-    </div>
-    <div style="padding:20px; font-size:14px; color:#444; line-height:1.7;">
+<% h2 = '' %>
+<% link = '' %>
+<div class="bk-kit bk-kit--narrow">
+  <%= render 'shared/bk_hero', eyebrow: t('bkx.kit.safety'), icon: 'fa-child', title: 'Child Safety Standards',
+             sub: 'Bolo Kobul · bolokobul.com and the Bolo Kobul app', pill: 'Last updated 8 October 2026' %>
+  <div class="bk-kit-card bk-kit-prose bk-cs" style="margin-top:18px;">
       <p>Bolo Kobul is a matrimonial service for adults in Bangladesh and around the world. We have
         <strong>zero tolerance for child sexual abuse and exploitation (CSAE)</strong>, including child sexual abuse
         material (CSAM), and for any attempt to involve a child in marriage. These standards apply to our website and to
         the Bolo Kobul app.</p>
 
       <h2 style="<%= h2 %>">1. Adults only</h2>
-      <ul style="list-style:disc; padding-left:20px; margin:0 0 12px;">
+      <ul>
         <li>Every member, and every person a profile is created for, must be <strong>18 or older</strong>.</li>
         <li>A profile cannot be created with a date of birth under 18.</li>
         <li>Members verify their identity with a national ID card (NID) or passport, which our team checks.</li>
@@ -22,7 +19,7 @@
       </ul>
 
       <h2 style="<%= h2 %>">2. What is never allowed</h2>
-      <ul style="list-style:disc; padding-left:20px; margin:0 0 12px;">
+      <ul>
         <li>Sharing, requesting or linking to child sexual abuse material of any kind.</li>
         <li>Sexualising, grooming, contacting or soliciting anyone under 18.</li>
         <li>Arranging, promoting or seeking a marriage for anyone below the legal age of marriage, including
@@ -31,7 +28,7 @@
       </ul>
 
       <h2 style="<%= h2 %>">3. How we keep children safe</h2>
-      <ul style="list-style:disc; padding-left:20px; margin:0 0 12px;">
+      <ul>
         <li>Age checks at sign-up and identity document review.</li>
         <li>Nobody can send a private message until both members have accepted each other.</li>
         <li>Report &amp; Block on every profile, with a dedicated <em>Under 18 or child safety concern</em> reason.</li>
@@ -39,7 +36,7 @@
       </ul>
 
       <h2 style="<%= h2 %>">4. How to report a concern</h2>
-      <ul style="list-style:disc; padding-left:20px; margin:0 0 12px;">
+      <ul>
         <li><strong>In the app or on the website:</strong> open the profile, tap the three-dot menu (⋮), choose
           <strong>Report &amp; Block</strong> and select <strong>Under 18 or child safety concern</strong>.</li>
         <li><strong>By email:</strong> <a href="mailto:support@bolokobul.com?subject=Child%20safety%20concern" style="<%= link %>">support@bolokobul.com</a>
@@ -49,7 +46,7 @@
       </ul>
 
       <h2 style="<%= h2 %>">5. What we do when we receive a report</h2>
-      <ul style="list-style:disc; padding-left:20px; margin:0 0 12px;">
+      <ul>
         <li>Child safety reports are treated as urgent and reviewed the same day, and always within 24 hours.</li>
         <li>We remove the content and suspend or delete the accounts involved.</li>
         <li>We keep the relevant evidence securely, as the law requires.</li>
@@ -68,5 +65,8 @@
         For reports, please use <a href="mailto:support@bolokobul.com?subject=Child%20safety%20concern" style="<%= link %>">support@bolokobul.com</a>
         or the in-app report.</p>
     </div>
-  </div>
 </div>
+<style>
+  .bk-cs h2 { display: flex; align-items: center; gap: 10px; font-size: 18px !important; padding-top: 16px; margin-top: 18px !important; border-top: 1px solid #F5EEDF; }
+  .bk-cs > p:first-child { font-size: 15px; background: #FFF8E6; border: 1px solid #F7DFA6; border-radius: 16px; padding: 14px 16px; }
+</style>

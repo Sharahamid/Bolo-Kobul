@@ -1,99 +1,26 @@
 <% content_for :title, "Frequently Asked Questions" %>
 <% content_for :meta_description do %>Got questions? Find answers about Bolo Kobul's features, membership, payments, and how the 3 Kobul system works.<% end %>
-<div style="background:#f7f5f0; min-height:100vh; padding:24px 0;">
-  <div class="container" style="max-width:960px;">
-    <div style="border:0.5px solid #eee; border-radius:14px; overflow:hidden; box-shadow:1px 3px 9px rgba(0,0,0,0.07);">
-
-      <!-- Header -->
-      <div style="background:linear-gradient(135deg,#FFB627,#ffca5e); padding:28px 24px; text-align:center;">
-        <h2 style="font-size:24px; font-weight:700; color:#412402; margin:0 0 6px;"><%= t('pages.faq.title') %></h2>
-        <p style="font-size:13px; color:#633806; margin:0;"><%= t('pages.faq.sub') %></p>
-        <div style="max-width:520px; margin:16px auto 0; position:relative;">
-          <i class="fas fa-search" style="position:absolute; left:16px; top:50%; transform:translateY(-50%); color:#B07A12; font-size:14px;"></i>
-          <input type="search" id="bk-faq-search" autocomplete="off" placeholder="<%= t('pages.faq.search_placeholder') %>"
-                 style="width:100%; box-sizing:border-box; border:none; border-radius:999px; padding:12px 44px 12px 42px; font-size:14px; color:#412402; background:#fff; box-shadow:0 2px 8px rgba(65,36,2,0.12); outline:none;">
-          <button type="button" id="bk-faq-clear" aria-label="<%= t('pages.faq.search_clear') %>" style="display:none; position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:#854F0B; font-size:18px; cursor:pointer; line-height:1;">&times;</button>
-        </div>
-      </div>
-
-      <!-- Two column body -->
-      <div class="bk-doc-body" style="display:flex; min-height:420px;">
-
-        <!-- Left: index -->
-        <div class="bk-doc-nav" style="width:210px; flex-shrink:0; background:#fafaf8; padding:14px 10px; border-right:0.5px solid #eee;">
-          <p style="font-size:11px; font-weight:700; color:#8a7a66; text-transform:uppercase; letter-spacing:0.06em; margin:0 0 10px; padding:0 4px;"><%= t('pages.sections') %></p>
-          <% @faqs.each_with_index do |faq, index| %>
-            <div class="bk-faq-nav" data-index="<%= index %>" onclick="bkShowFaq(<%= index %>)"
-                 style="padding:8px 10px; border-radius:8px; margin-bottom:4px; cursor:pointer; display:flex; align-items:flex-start; gap:8px; <%= index == 0 ? 'background:#FAEEDA; border-left:3px solid #FFB627;' : '' %>">
-              <span style="font-size:11px; background:#FFF3CC; color:#854F0B; padding:1px 7px; border-radius:10px; flex-shrink:0; white-space:nowrap; margin-top:2px;"><%= index + 1 %></span>
-              <span class="bk-faq-nav-label" style="font-size:12px; color:<%= index == 0 ? '#633806' : '#6b5a45' %>; font-weight:<%= index == 0 ? '600' : '400' %>; line-height:1.4;"><%= faq.title %></span>
-            </div>
-          <% end %>
-        </div>
-
-        <!-- Right: content -->
-        <div class="bk-doc-main" style="flex:1; padding:24px; background:#fff;">
-          <div id="bk-faq-results" style="display:none;"></div>
-          <% @faqs.each_with_index do |faq, index| %>
-            <div class="bk-faq-content" data-index="<%= index %>" style="<%= index == 0 ? '' : 'display:none;' %>">
-              <div style="display:flex; align-items:flex-start; gap:12px; margin-bottom:16px;">
-                <div style="width:32px; height:32px; background:#FFB627; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#412402; flex-shrink:0; margin-top:2px;">
-                  <%= index + 1 %>
-                </div>
-                <h3 style="font-size:16px; font-weight:700; color:#633806; margin:0; line-height:1.5;"><%= faq.title %></h3>
-              </div>
-              <div class="bk-rich-text bk-faq-body" style="padding-left:44px;">
-                <%= doc_html(faq.content) %>
-              </div>
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:28px; padding-top:16px; border-top:0.5px solid #eee;">
-                <% if index > 0 %>
-                  <button onclick="bkShowFaq(<%= index - 1 %>)" style="background:#FFF3CC; color:#854F0B; border:0.5px solid #FFB627; border-radius:8px; padding:8px 16px; font-size:12px; font-weight:600; cursor:pointer;">
-                    <%= t('pages.previous') %>
-                  </button>
-                <% else %>
-                  <span></span>
-                <% end %>
-                <% if index < @faqs.count - 1 %>
-                  <button onclick="bkShowFaq(<%= index + 1 %>)" style="background:#FFB627; color:#412402; border:none; border-radius:8px; padding:8px 20px; font-size:12px; font-weight:600; cursor:pointer;">
-                    <%= t('pages.faq.next') %>
-                  </button>
-                <% else %>
-                  <span style="font-size:12px; color:#aaa;"><%= t('pages.faq.end') %></span>
-                <% end %>
-              </div>
-            </div>
-          <% end %>
-        </div>
-
-      </div>
-    </div>
+<% search = capture do %>
+  <div class="bk-faq-searchbox">
+    <i class="fas fa-search"></i>
+    <input type="search" id="bk-faq-search" autocomplete="off" placeholder="<%= t('pages.faq.search_placeholder') %>">
+    <button type="button" id="bk-faq-clear" aria-label="<%= t('pages.faq.search_clear') %>">&times;</button>
   </div>
+<% end %>
+<% sections = @faqs.each_with_index.map { |faq, i| { num: local_digits(i + 1), title: faq.title, html: doc_html(faq.content) } } %>
+<div class="bk-kit">
+  <%= render 'shared/bk_hero', eyebrow: t('bkx.kit.help'), icon: 'fa-question', title: t('pages.faq.title'), sub: t('pages.faq.sub'), extra: search %>
+  <%= render 'shared/bk_doc', sections: sections, menu_label: t('pages.sections'), section_class: 'bk-faq-content', body_class: 'bk-faq-body',
+             top: tag.div(id: 'bk-faq-results', style: 'display:none;') %>
 </div>
 
 <script>
-function bkShowFaq(index) {
-  document.querySelectorAll('.bk-faq-content').forEach(function(el) {
-    el.style.display = 'none';
-  });
-  var content = document.querySelector('.bk-faq-content[data-index="' + index + '"]');
-  if (content) content.style.display = 'block';
-
-  document.querySelectorAll('.bk-faq-nav').forEach(function(el) {
-    var i = parseInt(el.getAttribute('data-index'));
-    var label = el.querySelector('.bk-faq-nav-label');
-    if (i === index) {
-      el.style.background = '#FAEEDA';
-      el.style.borderLeft = '3px solid #FFB627';
-      label.style.color = '#633806';
-      label.style.fontWeight = '600';
-    } else {
-      el.style.background = '';
-      el.style.borderLeft = '';
-      label.style.color = '#6b5a45';
-      label.style.fontWeight = '400';
-    }
-  });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+// Show every section again (after a search) and, unless quiet, go to one of them
+function bkShowFaq(index, quiet) {
+  document.querySelectorAll('.bk-faq-content').forEach(function (el) { el.style.display = ''; });
+  var results = document.getElementById('bk-faq-results');
+  if (results) { results.style.display = 'none'; }
+  if (!quiet) bkDocGo(index);
 }
 </script>
 
@@ -108,6 +35,12 @@ function bkShowFaq(index) {
   .bk-faq-item > summary:hover { color:#854F0B; }
   .bk-faq-answer { padding:0 0 14px; }
   .bk-faq-answer > :last-child { margin-bottom:0; }
+  .bk-faq-searchbox { position: relative; max-width: 540px; margin: 0 auto; }
+  .bk-faq-searchbox i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #B07A12; font-size: 15px; }
+  .bk-faq-searchbox input { width: 100%; box-sizing: border-box; border: 0; border-radius: 999px; padding: 14px 46px; font-size: 15px; color: #412402;
+    background: #fff; box-shadow: 0 10px 26px rgba(0,0,0,.25); outline: none; }
+  .bk-faq-searchbox button { display: none; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #854F0B; font-size: 20px; cursor: pointer; line-height: 1; }
+  #bk-faq-results { margin-bottom: 14px; }
   #bk-faq-results .bk-faq-hit { border:0.5px solid #F1E2B5; border-radius:10px; padding:14px 16px; margin-bottom:12px; background:#FFFDF7; }
   #bk-faq-results .bk-faq-hit-tag { font-size:11px; color:#854F0B; background:#FFF3CC; padding:2px 10px; border-radius:999px; display:inline-block; margin-bottom:8px; }
   #bk-faq-results .bk-faq-hit-q { font-weight:700; color:#633806; font-size:14px; margin-bottom:6px; }
@@ -129,7 +62,7 @@ function bkShowFaq(index) {
   var lastIndex = 0;
   document.querySelectorAll('.bk-faq-content').forEach(function (section) {
     var index = parseInt(section.getAttribute('data-index'), 10);
-    var title = (section.querySelector('h3') || {}).textContent || '';
+    var title = (section.querySelector('h2') || {}).textContent || '';
     var body = section.querySelector('.bk-faq-body');
     if (!body) return;
     var blocks = Array.prototype.slice.call(body.children);
@@ -184,7 +117,7 @@ function bkShowFaq(index) {
   }
   function showNormal() {
     results.style.display = 'none'; results.innerHTML = '';
-    bkShowFaq(lastIndex);
+    bkShowFaq(lastIndex, true);
   }
   function run() {
     var q = input.value.trim();

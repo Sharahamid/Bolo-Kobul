@@ -1,28 +1,70 @@
 <% content_for :title, "Contact Us" %>
 <% content_for :meta_description, "Get in touch with the Bolo Kobul team for help with your profile, membership, safety concerns or partnerships." %>
-<div style="background:#f7f5f0; min-height:100vh; padding:24px 0;">
-  <div class="container">
-    <div class="bk-two-col" style="display:grid; grid-template-columns:<%= about_page_ad? ? "1fr 280px" : "1fr" %>; gap:20px; align-items:flex-start;">
-      <div>
-        <%= render 'shared/contact_content', contact: @contact %>
+<% contact = @contact %>
+<div class="bk-kit">
+  <%= render 'shared/bk_hero', eyebrow: t('bkx.kit.contact'), icon: 'fa-envelope-open-text', title: t('contact.title'), sub: t('contact.sub') %>
 
-        <%# Businesses: apply for the Wedding Shopping List (/advertise) %>
-        <div style="margin-top:20px; border:0.5px solid #eee; border-radius:14px; overflow:hidden; box-shadow:1px 3px 9px rgba(0,0,0,0.07); background:#412402;">
-          <div style="padding:24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
-            <div style="flex:1 1 320px; min-width:0;">
-              <p style="font-size:11px; font-weight:700; color:#FAC775; text-transform:uppercase; letter-spacing:0.08em; margin:0 0 6px;"><i class="fas fa-store" style="margin-right:6px;"></i><%= t('nav.wedding_shopping') %></p>
-              <h3 style="font-size:19px; font-weight:700; color:#FFB627; margin:0 0 8px;"><%= t('listing.contact_title') %></h3>
-              <p style="font-size:13px; color:#f3e3c3; line-height:1.7; margin:0;"><%= t('listing.contact_text', price: taka(MarketPlace::LISTING_PRICE)) %></p>
-            </div>
-            <a href="<%= advertise_path %>" style="background:#FFB627; color:#412402; border-radius:8px; padding:11px 24px; font-size:14px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:8px; white-space:nowrap;">
-              <i class="fas fa-plus-circle"></i> <%= t('listing.contact_button') %>
-            </a>
+  <div class="bk-ct<%= ' bk-ct--ad' if about_page_ad? %>">
+    <div class="bk-ct__main">
+      <% if contact&.heading.present? || contact&.content.present? %>
+        <section class="bk-kit-card bk-kit-card--soft">
+          <h2 class="bk-ct__h"><span><i class="fas fa-bullhorn"></i></span><%= contact&.heading %></h2>
+          <p class="bk-kit-prose" style="margin:0; white-space:pre-line;"><%= contact&.content %></p>
+        </section>
+      <% end %>
+
+      <div class="bk-ct__grid">
+        <% if contact&.contact.present? %>
+          <a class="bk-ct__tile" href="mailto:<%= contact.contact %>">
+            <span class="bk-ct__icon"><i class="fas fa-envelope"></i></span>
+            <small><%= t('contact.email') %></small>
+            <strong><%= contact.contact %></strong>
+          </a>
+        <% end %>
+        <% if contact&.address.present? %>
+          <div class="bk-ct__tile">
+            <span class="bk-ct__icon"><i class="fas fa-map-marker-alt"></i></span>
+            <small><%= t('contact.office') %></small>
+            <strong><%= contact.address %></strong>
           </div>
-        </div>
+        <% end %>
+        <a class="bk-ct__tile" href="/customer_supports/new">
+          <span class="bk-ct__icon"><i class="fas fa-headset"></i></span>
+          <small><%= t('contact.concern') %></small>
+          <strong><%= t('contact.write') %> →</strong>
+        </a>
       </div>
-      <div class="bk-side-ad">
-        <%= render partial: 'shared/ad_for_about_page' %>
+
+      <%# Businesses: apply for the Wedding Shopping List (/advertise) %>
+      <div class="bk-kit-cta">
+        <div>
+          <span style="font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#E9CB8E; margin:0 0 4px;"><i class="fas fa-store"></i> <%= t('nav.wedding_shopping') %></span>
+          <strong><%= t('listing.contact_title') %></strong>
+          <span><%= t('listing.contact_text', price: taka(MarketPlace::LISTING_PRICE)) %></span>
+        </div>
+        <a href="<%= advertise_path %>" class="bk-kit-btn"><i class="fas fa-plus-circle"></i> <%= t('listing.contact_button') %></a>
       </div>
     </div>
+    <% if about_page_ad? %>
+      <aside class="bk-side-ad bk-ct__ad"><%= render partial: 'shared/ad_for_about_page' %></aside>
+    <% end %>
   </div>
 </div>
+<style>
+  .bk-ct { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 18px; align-items: start; }
+  .bk-ct--ad { grid-template-columns: minmax(0, 1fr) 260px; }
+  .bk-ct__main { display: flex; flex-direction: column; gap: 16px; }
+  .bk-ct__main .bk-kit-cta { margin-top: 0; }
+  .bk-ct__h { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; color: #412402; margin: 0 0 10px; }
+  .bk-ct__h span { width: 36px; height: 36px; border-radius: 11px; background: #FFF3D6; color: #A86E00; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+  .bk-ct__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .bk-ct__tile { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid #F1E6C8; border-radius: 20px; padding: 18px 20px;
+    text-decoration: none !important; transition: transform .15s, box-shadow .15s; }
+  a.bk-ct__tile:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(65,36,2,.09); }
+  .bk-ct__icon { width: 44px; height: 44px; border-radius: 13px; background: linear-gradient(135deg, #FFB627, #FFD877); color: #412402; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 17px; margin-bottom: 8px; }
+  .bk-ct__tile small { font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #B08A45; }
+  .bk-ct__tile strong { font-size: 15px; color: #412402; word-break: break-word; }
+  .bk-ct__ad { position: sticky; top: 16px; }
+  @media (max-width: 991.98px) { .bk-ct--ad { grid-template-columns: minmax(0, 1fr); } .bk-ct__ad { position: static; } }
+</style>

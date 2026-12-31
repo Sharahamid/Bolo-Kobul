@@ -1,0 +1,15 @@
+<%# Dark page banner. Locals: title, sub (optional), eyebrow (optional), icon (Font Awesome name, optional),
+    pill (small line under the text, optional), extra (HTML under the text, optional) %>
+<%= render 'shared/bk_kit' %>
+<section class="bk-kit-hero">
+  <%= image_tag 'weddingbusiness_mandala_left.svg', alt: '', class: 'bk-kit-hero__art bk-kit-hero__art--l', 'aria-hidden': true %>
+  <%= image_tag 'weddingbusiness_mandala_right.svg', alt: '', class: 'bk-kit-hero__art bk-kit-hero__art--r', 'aria-hidden': true %>
+  <div class="bk-kit-hero__in">
+    <% if local_assigns[:icon] %><div class="bk-kit-hero__icon"><i class="fas <%= icon %>"></i></div><% end %>
+    <% if local_assigns[:eyebrow] %><span class="bk-kit-eyebrow"><%= eyebrow %></span><% end %>
+    <h1><%= title %></h1>
+    <% if local_assigns[:sub].present? %><p><%= sub %></p><% end %>
+    <% if local_assigns[:pill].present? %><span class="bk-kit-pill"><%= pill %></span><% end %>
+    <% if local_assigns[:extra].present? %><div class="bk-kit-hero__extra"><%= extra %></div><% end %>
+  </div>
+</section>

@@ -132,3 +132,22 @@ test('profile edit pop-up shows the new design', async ({ page }) => {
     console.log(`PREVIEW-${label} ${shot.toString('base64')} END-PREVIEW`);
   }
 });
+
+// Help, legal and contact pages share one look: dark banner, side menu, section cards
+test('help and legal pages show the new design', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const [url, label] of [['/faqs', 'FAQ'], ['/terms_of_uses', 'TERMS'], ['/contact', 'CONTACT'], ['/child-safety', 'CHILD'], ['/blogs', 'BLOGS']]) {
+    await page.goto(`${url}?locale=en`);
+    await expect(page.locator('.bk-kit-hero h1')).toBeVisible();
+    await snap(page, `KIT${label}`);
+  }
+  // FAQ search still finds answers, and questions still open with a tap
+  await page.goto('/faqs?locale=en');
+  await page.locator('#bk-faq-search').fill('butterflies');
+  await expect(page.locator('#bk-faq-results .bk-faq-hit').first()).toBeVisible();
+  await page.locator('#bk-faq-clear').click();
+  await expect(page.locator('.bk-faq-content').first()).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await snap(page, 'KITFAQPHONE');
+});

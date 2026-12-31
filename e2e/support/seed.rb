@@ -100,6 +100,16 @@ About.create!(content_type: 'Who we are', display_order: 1,
 About.create!(content_type: 'What we do', display_order: 2,
   content: '<p><strong>Three Kobuls. One lifetime.</strong></p><ul><li>Kobul to Talk</li><li>Kobul to Commit</li><li>Kobul for Life</li></ul>')
 
+# FAQ and Terms sections for the help and legal pages
+Faq.where("title LIKE 'E2E %'").destroy_all
+Faq.create!(title: 'E2E How It Works', display_order: 1,
+  content: '<p><strong>How does Bolo Kobul work?</strong></p><p>Create a free profile and send a Kobul.</p><p><strong>What are butterflies?</strong></p><p>Butterflies are used to send Kobuls.</p>')
+Faq.create!(title: 'E2E Chat', display_order: 2, content: '<p><strong>Who can I chat with?</strong></p><p>Anyone whose Kobul you accepted.</p>')
+TermsOfUse.where("title LIKE '%E2E%'").destroy_all
+[['1 E2E Introduction', 'Welcome to Bolo Kobul.'], ['2.1 E2E Membership', 'Membership is free.'], ['2.2 E2E Kobuls', 'A Kobul stays open for 7 days.']].each_with_index do |(title, text), i|
+  TermsOfUse.create!(title: title, content: "<p>#{text}</p>", display_order: 900 + i)
+end
+
 admin = AdminUser.find_or_initialize_by(email: 'admin@example.com')
 admin.password = admin.password_confirmation = PASSWORD
 admin.role = 'super_admin' if admin.respond_to?(:role=)
