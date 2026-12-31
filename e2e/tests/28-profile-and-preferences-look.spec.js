@@ -123,7 +123,7 @@ test('profile edit pop-up shows the new design', async ({ page }) => {
   for (const [label, w, h] of [['FORMCOMPUTER', 1280, 900], ['FORMPHONE', 390, 844]]) {
     await page.setViewportSize({ width: w, height: h });
     await page.goto(`/marriage_profiles/${members.bob}/profile_info?locale=en`);
-    await page.locator('a[href*="life_style"]').first().click();
+    await page.locator('a[href*="/life_styles/"]:visible').first().click();
     const modal = page.locator('#global_update_modal_sm');
     await expect(modal.locator('.check-box-lbl-item').first()).toBeVisible();
     await modal.locator('.check-box-lbl-item').first().click();
