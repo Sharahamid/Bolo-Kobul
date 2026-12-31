@@ -103,3 +103,24 @@ test('a declined Kobul uses the butterfly (no return)', async ({ page }) => {
   expect(after.held).toBe(0);
   expect(after.balance).toBe(before.balance); // not given back
 });
+
+// Cancelling twice must not give the butterfly back twice (the cancel address only works
+// while the Kobul is still waiting)
+test('a cancelled Kobul returns the butterfly once only', async ({ page }) => {
+  const { members } = seed();
+  const before = kobulState('setup');
+  expect(before.held).toBeGreaterThan(0);
+  await login(page, 'carol@example.com');
+  await page.goto(`/marriage_profiles/${members.carol}/profile_info`);
+  const token = await page.locator('meta[name="csrf-token"]').getAttribute('content');
+  for (let i = 0; i < 2; i += 1) {
+    const res = await page.request.patch(`/marriage_profiles/${members.bob}/cancel_request`, {
+      headers: { 'X-CSRF-Token': token }, maxRedirects: 0,
+    });
+    expect(res.status()).toBeLessThan(400);
+  }
+  const after = kobulState('state');
+  expect(after.pending).toBe(false);
+  expect(after.held).toBe(0);
+  expect(after.balance).toBe(before.balance + before.held); // back once, not twice
+});
