@@ -189,6 +189,9 @@ test('settings, notifications and registration show the new design', async ({ pa
     await page.goto(`${url}?locale=en`);
     await snap(page, label);
   }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/users/notifications?locale=en');
+  await snap(page, 'NOTIFSPHONE');
   const fresh = await browser.newContext({ viewport: { width: 1280, height: 900 }, baseURL, ignoreHTTPSErrors: true });
   const p = await fresh.newPage();
   await p.goto('/users/sign_up?locale=en');
