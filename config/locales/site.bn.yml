@@ -1274,20 +1274,20 @@ bn:
     no_of_children_req: সন্তানের সংখ্যা*
     name_req: নাম*
     want_child: সন্তান চান?
-    travel: 'ভ্রমণ:'
-    read: 'বই পড়া:'
-    music: 'সংগীত:'
-    living_with: 'যাদের সঙ্গে থাকেন:'
-    languages_spoken: 'যেসব ভাষায় কথা বলেন:'
-    interest: 'আগ্রহ:'
-    hobby: 'শখ:'
+    travel: 'ভ্রমণ'
+    read: 'বই পড়া'
+    music: 'সংগীত'
+    living_with: 'যাদের সঙ্গে থাকেন'
+    languages_spoken: 'যেসব ভাষায় কথা বলেন'
+    interest: 'আগ্রহ'
+    hobby: 'শখ'
     have_children: সন্তান আছে?
-    fitness_activity: 'শরীরচর্চা:'
-    tv_show: 'টিভি অনুষ্ঠান:'
-    sports_show: 'খেলা দেখা:'
-    movie: 'সিনেমা:'
-    dress_style: 'পোশাকের ধরন:'
-    cuisine: 'প্রিয় খাবার:'
+    fitness_activity: 'শরীরচর্চা'
+    tv_show: 'টিভি অনুষ্ঠান'
+    sports_show: 'খেলা দেখা'
+    movie: 'সিনেমা'
+    dress_style: 'পোশাকের ধরন'
+    cuisine: 'প্রিয় খাবার'
     add_occupation: পেশা যোগ করুন
     edit_occupation: পেশা সম্পাদনা
     add_academic_information: শিক্ষাগত তথ্য যোগ করুন

@@ -25,3 +25,78 @@
 
 
 <%= render 'shared/auto_labels', container: '#global_update_modal_sm .modal-content', watch: true %>
+
+<%# One look for every profile edit pop-up (Basic Info, Life Style, Appearance, Family ...) %>
+<style>
+  #global_update_modal_sm .modal-dialog { max-width: 580px; margin-top: 4vh; }
+  #global_update_modal_sm .modal-content { border: 0; border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px rgba(46,25,1,.35);
+    font-family: 'Plus Jakarta Sans', Poppins, sans-serif; background: #FFFCF7; }
+  #global_update_modal_sm .modal-header { position: relative; align-items: center; border: 0; padding: 20px 24px;
+    background: radial-gradient(130% 180% at 0% 0%, #6B3A06 0%, #412402 65%, #2E1901 100%); }
+  #global_update_modal_sm .modal-title { font-family: inherit; font-size: 19px; font-weight: 800; color: #fff; margin: 0; }
+  #global_update_modal_sm .modal-header .close { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); margin: 0; padding: 0;
+    width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.12); color: #FFE2A8; opacity: 1; text-shadow: none;
+    font-size: 22px; line-height: 34px; text-align: center; }
+  #global_update_modal_sm .modal-header .close:hover { background: rgba(255,255,255,.22); }
+  #global_update_modal_sm .modal-body { padding: 20px 24px 6px; }
+  #global_update_modal_sm .form_input_fields { padding: 0 !important; }
+  #global_update_modal_sm .form-group { margin-bottom: 16px; }
+
+  /* Questions */
+  #global_update_modal_sm .bk-auto-label, #global_update_modal_sm .form-group > label:not(.check-box-lbl-item),
+  #global_update_modal_sm .modal-body label[for]:not(.check-box-lbl-item) {
+    display: block; font-size: 12.5px; font-weight: 700; color: #633806; margin: 0 0 6px 2px; }
+  #global_update_modal_sm .form-group > br { display: none; }
+
+  /* Boxes */
+  #global_update_modal_sm .modal-body input.form-control, #global_update_modal_sm .modal-body select.form-control,
+  #global_update_modal_sm .modal-body input[type=text], #global_update_modal_sm .modal-body input[type=number],
+  #global_update_modal_sm .modal-body input[type=email], #global_update_modal_sm .modal-body input[type=date] {
+    height: 46px; border: 1px solid #EBD9B0; border-radius: 12px; background-color: #fff; color: #412402; font-size: 14.5px; padding: 0 14px; box-shadow: none; }
+  #global_update_modal_sm .modal-body textarea, #global_update_modal_sm .modal-body textarea.form-control {
+    min-height: 96px; border: 1px solid #EBD9B0; border-radius: 12px; background: #fff; color: #412402; font-size: 14.5px; padding: 12px 14px; box-shadow: none; }
+  #global_update_modal_sm .modal-body .form-control:focus, #global_update_modal_sm .modal-body textarea:focus {
+    border-color: #E8A317; box-shadow: 0 0 0 3px rgba(255,182,39,.2); outline: none; }
+  #global_update_modal_sm .modal-body select.form-control { padding-right: 34px; }
+  #global_update_modal_sm .bootstrap-select > .dropdown-toggle { height: 46px; border: 1px solid #EBD9B0 !important; border-radius: 12px !important;
+    background: #fff !important; color: #412402 !important; font-size: 14.5px; padding: 0 14px; display: flex; align-items: center; box-shadow: none !important; }
+  #global_update_modal_sm .bootstrap-select .dropdown-menu { border-radius: 14px; border-color: #EBD9B0; box-shadow: 0 14px 30px rgba(65,36,2,.16); }
+  #global_update_modal_sm .bootstrap-select .dropdown-item.active, #global_update_modal_sm .bootstrap-select .dropdown-item:active { background: #FFF3D6; color: #412402; }
+
+  /* Tick boxes become tap-to-choose pills */
+  #global_update_modal_sm .form-group .d-sm-flex.flex-wrap, #global_update_modal_sm .form-group .flex-wrap { display: flex !important; flex-wrap: wrap; gap: 8px; }
+  #global_update_modal_sm .check-box-lbl-item { position: relative; flex: 0 0 auto !important; padding: 0 !important; margin: 0; cursor: pointer; }
+  #global_update_modal_sm .check-box-lbl-item input[type=checkbox], #global_update_modal_sm .check-box-lbl-item input[type=radio] {
+    position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  #global_update_modal_sm .check-box-lbl-item .ck-box-lbl { display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border: 1px solid #EBD9B0;
+    border-radius: 999px; background: #fff; color: #5a4a35; font-size: 13.5px; font-weight: 600; line-height: 1.2; transition: background .15s, border-color .15s; }
+  #global_update_modal_sm .check-box-lbl-item:hover .ck-box-lbl { border-color: #E8A317; background: #FFFAF0; }
+  #global_update_modal_sm .check-box-lbl-item input:checked + .ck-box-lbl { background: #412402; border-color: #412402; color: #FFB627; }
+  #global_update_modal_sm .check-box-lbl-item input:checked + .ck-box-lbl::before { content: '✓'; font-weight: 800; }
+  #global_update_modal_sm .check-box-lbl-item input:focus-visible + .ck-box-lbl { box-shadow: 0 0 0 3px rgba(255,182,39,.35); }
+
+  /* Error notes */
+  #global_update_modal_sm small.text-danger { display: block; margin: 4px 0 0 4px; font-size: 12px; }
+  #global_update_modal_sm small.text-danger:empty { display: none; }
+
+  /* Buttons */
+  #global_update_modal_sm .modal-footer { border: 0; padding: 14px 24px 22px; gap: 10px; background: transparent; }
+  #global_update_modal_sm .modal-footer > * { margin: 0; }
+  #global_update_modal_sm .modal-footer .btn-danger { background: #fff !important; color: #8A5A00 !important; border: 1px solid #EBD9B0 !important;
+    border-radius: 999px; padding: 10px 22px; font-size: 14px; font-weight: 700; box-shadow: none; }
+  #global_update_modal_sm .modal-footer .btn-warning, #global_update_modal_sm .modal-footer input[type=submit] {
+    background: linear-gradient(135deg, #FFB627, #FFD06A) !important; color: #412402 !important; border: 0 !important; border-radius: 999px;
+    padding: 10px 26px; font-size: 14px; font-weight: 800; box-shadow: 0 6px 16px rgba(255,182,39,.35); }
+
+  @media (max-width: 575.98px) {
+    #global_update_modal_sm .modal-dialog { margin: 10px; max-width: none; }
+    #global_update_modal_sm .modal-content { border-radius: 20px; }
+    #global_update_modal_sm .modal-header { padding: 16px 18px; }
+    #global_update_modal_sm .modal-title { font-size: 17px; }
+    #global_update_modal_sm .modal-body { padding: 16px 16px 4px; }
+    #global_update_modal_sm .modal-footer { padding: 12px 16px 18px; }
+    #global_update_modal_sm .modal-footer > * { flex: 1 1 0; }
+    #global_update_modal_sm .modal-body input.form-control, #global_update_modal_sm .modal-body select.form-control { height: 44px; font-size: 14px; }
+    #global_update_modal_sm .check-box-lbl-item .ck-box-lbl { font-size: 13px; padding: 7px 13px; }
+  }
+</style>

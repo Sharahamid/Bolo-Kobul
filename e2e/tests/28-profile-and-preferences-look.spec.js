@@ -115,3 +115,20 @@ test('search page shows the new design', async ({ page }) => {
   await page.reload();
   await snap(page, 'SEARCHPHONE');
 });
+
+// Edit pop-ups: dark header, labeled boxes, tick boxes as pills, gold Save button
+test('profile edit pop-up shows the new design', async ({ page }) => {
+  const { members } = seed();
+  await login(page, 'bob@example.com');
+  for (const [label, w, h] of [['FORMCOMPUTER', 1280, 900], ['FORMPHONE', 390, 844]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto(`/marriage_profiles/${members.bob}/profile_info?locale=en`);
+    await page.locator('a[href*="life_style"]').first().click();
+    const modal = page.locator('#global_update_modal_sm');
+    await expect(modal.locator('.check-box-lbl-item').first()).toBeVisible();
+    await modal.locator('.check-box-lbl-item').first().click();
+    await page.waitForTimeout(400);
+    const shot = await page.screenshot({ type: 'jpeg', quality: 55 });
+    console.log(`PREVIEW-${label} ${shot.toString('base64')} END-PREVIEW`);
+  }
+});

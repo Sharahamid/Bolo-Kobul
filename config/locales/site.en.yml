@@ -785,20 +785,20 @@ en:
     no_of_children_req: No of Children*
     name_req: Name*
     want_child: Want Child?
-    travel: 'Travel : '
-    read: 'Read :'
-    music: 'Music :'
-    living_with: 'Living With : '
-    languages_spoken: 'Languages Spoken :'
-    interest: 'Interest:'
-    hobby: 'Hobby:'
+    travel: 'Travel'
+    read: 'Read'
+    music: 'Music'
+    living_with: 'Living With'
+    languages_spoken: 'Languages Spoken'
+    interest: 'Interest'
+    hobby: 'Hobby'
     have_children: Have Children?
-    fitness_activity: 'Fitness Activity:'
-    tv_show: 'TV Show :'
-    sports_show: 'Sports Show:'
-    movie: 'Movie : '
-    dress_style: 'Dress Style :'
-    cuisine: 'Cuisine:'
+    fitness_activity: 'Fitness Activity'
+    tv_show: 'TV Show'
+    sports_show: 'Sports Show'
+    movie: 'Movie'
+    dress_style: 'Dress Style'
+    cuisine: 'Cuisine'
     add_occupation: Add Occupation
     edit_occupation: Edit Occupation
     add_academic_information: Add Academic Information
