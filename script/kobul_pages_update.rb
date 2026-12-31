@@ -235,8 +235,16 @@ def replace_in_html(html, old, new)
   frag = Nokogiri::HTML::DocumentFragment.parse(html.to_s)
   re = pattern_for(old.strip.empty? ? old : old)
   node = frag.xpath('.//text()').find { |t| t.text =~ re }
-  return [html, false] unless node
-  node.content = node.text.sub(re, new)
+  if node
+    node.content = node.text.sub(re, new)
+    return [frag.to_html, true]
+  end
+  # The sentence has bold/italic words inside it, so it is split into pieces:
+  # use the smallest element that holds the whole sentence and rewrite its text
+  # (that one line loses its bold words; everything else stays as it was).
+  el = frag.xpath('.//*').select { |e| e.text =~ re }.min_by { |e| e.text.length }
+  return [html, false] unless el
+  el.content = el.text.sub(re, new)
   [frag.to_html, true]
 end
 
