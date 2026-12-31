@@ -32,3 +32,15 @@ test('profile sections are open cards and preferences show as summary cards', as
   await snap(p, 'PROFILEPHONE');
   await phone.close();
 });
+
+// How It Works: hero with the three Kobuls, getting-started cards and the journey timeline
+test('how it works page shows the three Kobul journey', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/how_it_works?locale=en');
+  await expect(page.locator('.bk-hw-trio__item')).toHaveCount(3);
+  await expect(page.locator('.bk-hw-line__item--kobul')).toHaveCount(3);
+  await snap(page, 'HOWCOMPUTER');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await snap(page, 'HOWPHONE');
+});
