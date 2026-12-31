@@ -1,15 +1,16 @@
+<%= render 'home/dashboard/plist_styles' %>
 <div class="partner-requests pb-4">
-<div style="background:#fff; border-radius:12px; border:0.5px solid #eee; overflow:hidden; box-shadow:1px 3px 9px rgba(0,0,0,0.07); margin:16px 12px 0;">
-    <div style="background:linear-gradient(135deg,#FFB627,#ffca5e); padding:12px 18px; display:flex; align-items:center; justify-content:space-between;">
-      <span style="font-size:14px; font-weight:700; color:#633806;"><%= t('dashboard.favourite_profiles') %></span>
+<div class="bk-plist" style="background:#fff; border-radius:12px; border:0.5px solid #eee; overflow:hidden; box-shadow:1px 3px 9px rgba(0,0,0,0.07); margin:16px 12px 0;">
+    <div class="bk-plist__head" style="background:linear-gradient(135deg,#FFB627,#ffca5e); padding:12px 18px; display:flex; align-items:center; justify-content:space-between;">
+      <span style="font-size:14px; font-weight:700; color:#633806;"><i class="fas fa-heart"></i><%= t('dashboard.favourite_profiles') %></span>
       <% if favourites.present? %>
         <span style="background:#633806; color:#FAC775; font-size:11px; padding:2px 10px; border-radius:20px; font-weight:600;"><%= favourites.count %></span>
       <% end %>
     </div>
     <% if favourites.present? %>
-      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap:12px; padding:14px;">
+      <div class="bk-plist__grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap:12px; padding:14px;">
         <% favourites.each do |profile| %>
-          <div style="border:0.5px solid #f0e8d0; border-radius:10px; overflow:hidden; background:#fffaf5; position:relative;" data-profile-card="true">
+          <div class="bk-plist__card" style="border:0.5px solid #f0e8d0; border-radius:10px; overflow:hidden; background:#fffaf5; position:relative;" data-profile-card="true">
             <div style="padding:14px; display:flex; align-items:center; gap:12px;">
               <div style="flex-shrink:0;">
                 <%= render 'shared/profile_photo', profile: profile %>

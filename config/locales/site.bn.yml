@@ -861,7 +861,7 @@ bn:
     confirm: '%{id} আনব্লক করবেন?'
   pending:
     title: পাঠানো অনুরোধ
-    kobul1: 🦋 কবুল অপেক্ষমাণ
+    kobul1: "উত্তরের অপেক্ষায় · বাতিল"
     cancel_confirm: এই কবুলের অনুরোধ বাতিল করবেন?
     remove_favourite: ফেভারিট থেকে সরাবেন?
   contact:

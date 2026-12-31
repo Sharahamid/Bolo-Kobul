@@ -668,7 +668,7 @@ en:
     confirm: Unblock %{id}?
   pending:
     title: Requests Sent
-    kobul1: 🦋 Kobul Pending
+    kobul1: "Waiting for reply · Cancel"
     cancel_confirm: Cancel this Kobul request?
     remove_favourite: Remove from favorites?
   contact:

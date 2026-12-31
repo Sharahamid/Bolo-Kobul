@@ -10,6 +10,10 @@
     <div class="bkp-body">
       <% if @saved_count.zero? %>
         <p style="text-align:center; color:#6b6255; font-size:14px; margin:6px 0;"><%= t('bkx.plus.saved_none') %></p>
+        <% unless @member %>
+          <div class="bkp-only"><b><i class="fas fa-crown"></i> <%= t('bkx.plus.plus_only') %></b><span><%= t('bkx.plus.plus_only_saved') %></span>
+            <% unless play_store_app? %><a href="<%= bk_plus_path %>"><%= t('bkx.plus.see_benefits') %> →</a><% end %></div>
+        <% end %>
       <% elsif @member %>
         <div class="bkp-list">
           <% @profiles.each do |p| %>
@@ -25,6 +29,7 @@
         </div>
       <% else %>
         <div class="bkp-blur"><% [@saved_count, 3].min.times do %><div><i class="fas fa-user"></i></div><% end %></div>
+        <p class="bkp-only-tag"><i class="fas fa-lock"></i> <%= t('bkx.plus.plus_only') %></p>
         <p style="text-align:center; color:#633806; font-size:14px; margin:0 0 14px; line-height:1.6;"><%= t('bkx.plus.saved_locked') %></p>
         <% unless play_store_app? %>
           <a class="bkp-btn" href="<%= bk_plus_path %>"><%= t('bkx.plus.see_benefits') %></a>

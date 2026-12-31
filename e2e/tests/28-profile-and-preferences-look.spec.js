@@ -199,3 +199,17 @@ test('settings, notifications and registration show the new design', async ({ pa
   await snap(p, 'JOINPHONE');
   await fresh.close();
 });
+
+// Requests sent, favorites and Who viewed you (BK+ note for non-members)
+test('requests, favorites and who viewed you show the new design', async ({ page }) => {
+  await login(page, 'carol@example.com');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/favourites?locale=en');
+  await expect(page.locator('.bk-plist')).toBeVisible();
+  await snap(page, 'FAVS');
+  await page.goto('/marriage_profiles/pending_profiles?locale=en');
+  await snap(page, 'SENT');
+  await page.goto('/bk-plus/viewed-you?locale=en');
+  await expect(page.getByText('BK+').first()).toBeVisible();
+  await snap(page, 'VIEWED');
+});
