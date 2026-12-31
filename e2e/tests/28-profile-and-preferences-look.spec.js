@@ -210,6 +210,6 @@ test('requests, favorites and who viewed you show the new design', async ({ page
   await page.goto('/marriage_profiles/pending_profiles?locale=en');
   await snap(page, 'SENT');
   await page.goto('/bk-plus/viewed-you?locale=en');
-  await expect(page.getByText('BK+').first()).toBeVisible();
+  await expect(page.locator('.bkp-only, .bkp-only-tag').first()).toBeVisible();
   await snap(page, 'VIEWED');
 });
