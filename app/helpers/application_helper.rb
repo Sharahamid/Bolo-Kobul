@@ -52,7 +52,10 @@ module ApplicationHelper
   # hold a space (left by the admin editor) are dropped, so there are no uneven blank gaps.
   def doc_html(html)
     text = html.to_s
-                .gsub(%r{<p[^>]*>(?:\s|&nbsp;|&#160;|\u00A0|<br\s*/?>)*</p>}i, '')
+    # Text typed or pasted into a plain box has no paragraph tags: keep its line
+    # breaks (blank line = new paragraph, single line break = new line)
+    text = simple_format(text, {}, sanitize: false) unless text.match?(%r{<(p|br|div|li|h[1-6]|table|ul|ol)\b}i)
+    text = text.gsub(%r{<p[^>]*>(?:\s|&nbsp;|&#160;|\u00A0|<br\s*/?>)*</p>}i, '')
                 .gsub(%r{(?:<br\s*/?>\s*){3,}}i, '<br><br>')
     safe_html(text)
   end

@@ -15,4 +15,17 @@ ActiveAdmin.register About do
     column('Updated') { |a| a.updated_at.in_time_zone('Asia/Dhaka').strftime('%-d %b %Y') }
     actions
   end
+
+  # Same Word-style editor as Terms and Privacy, so headings, bold and new lines are kept
+  form do |f|
+    f.semantic_errors
+    f.inputs do
+      input :content_type, as: :string, label: 'Section'
+      input :content, as: :ckeditor, label: false
+      input :content_type_bn, as: :string, label: 'Section (Bangla)', hint: 'Leave empty to show the English heading.'
+      input :content_bn, as: :ckeditor, label: 'Content (Bangla) — leave empty to show the English content'
+      input :display_order, as: :number
+    end
+    f.actions
+  end
 end
