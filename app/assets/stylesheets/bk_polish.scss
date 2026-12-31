@@ -1042,9 +1042,12 @@ body.bk-menu-open .sidebar {
 .bk-mhero__blur { position: absolute; inset: -24px; background-size: cover; background-position: center; filter: blur(18px) brightness(.85); transform: scale(1.1); }
 .bk-mhero .bk-hero-join, .mobile-registration .bk-mhero .bk-hero-join { text-shadow: none !important; }
 @media (max-width: 700px) {
-  .bk-mhero__photo { position: relative; z-index: 1; display: flex; justify-content: center; }
-  .bk-mhero__photo img { width: auto; max-width: 100%; height: clamp(130px, calc(100vh - 430px), 320px); height: clamp(130px, calc(100svh - 430px), 320px);
-    min-height: 0; max-height: none; object-fit: contain; object-position: center; }
+  /* Full-width photo, as tall as the screen allows with "Register free" still in view;
+     framed on the couple (they stand in the middle of the picture) */
+  .bk-mhero__blur { display: none; }
+  .bk-mhero__photo { position: relative; z-index: 1; display: block; }
+  .bk-mhero__photo img { width: 100%; max-width: none; height: clamp(190px, calc(100vh - 360px), 360px); height: clamp(190px, calc(100svh - 360px), 360px);
+    min-height: 0; max-height: none; object-fit: cover; object-position: center 52%; }
   .bk-mhero__body { position: relative; z-index: 2; margin-top: -16px; padding: 14px 14px 12px; border-radius: 20px 20px 0 0; }
   .bk-mhero .bk-hero-promise { font-size: 19px !important; line-height: 1.22; margin-bottom: 3px !important; max-width: 300px; }
   .bk-mhero .bk-hero-sub { font-size: 11px !important; margin-bottom: 10px !important; }
