@@ -25,7 +25,8 @@
   .left-sidebar-card .bk-report-link { display:inline-flex; align-items:center; gap:6px; margin-top:12px; background:none; border:none; color:#999; font-size:12px; cursor:pointer; padding:4px 8px; }
   .left-sidebar-card .bk-report-link:hover { color:#FF596C; }
   #bk-photo-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:9999; align-items:center; justify-content:center; flex-direction:column; gap:12px; }
-  #bk-photo-modal img { width:min(300px, 80vw); height:min(300px, 80vw); border-radius:50%; object-fit:cover; border:4px solid #FFB627; }
+  #bk-photo-modal .bk-wm { border-radius:14px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,.5); }
+  #bk-photo-modal img { display:block; width:auto; height:auto; max-width:92vw; max-height:80vh; object-fit:contain; border-radius:14px; }
   #bk-photo-modal p { color:rgba(255,255,255,0.5); font-size:12px; margin:0; }
   .bk-todo { text-align:left; margin:0 0 10px; }
   .bk-todo-title { font-size:11px; font-weight:700; color:#633806; margin:2px 0 6px; }
@@ -132,7 +133,7 @@
 
   <% else %>
     <div style="background:linear-gradient(135deg,#FFB627,#ffca5e); height:90px; position:relative; text-align:center;">
-      <div class="bk-photo-wrap" onclick="bkOpenPhoto('<%= marriage_profile.profile_image.large_profile_thumb.url rescue '' %>')">
+      <div class="bk-photo-wrap" onclick="bkOpenPhoto('<%= marriage_profile.profile_image.url rescue '' %>')">
         <%= render 'home/dashboard/profile_photo', marriage_profile: marriage_profile %>
         <div class="bk-photo-overlay">
           <i class="fas fa-search-plus" style="color:#fff; font-size:18px;"></i>
@@ -223,7 +224,7 @@
 </div>
 
 <div id="bk-photo-modal" onclick="bkClosePhoto()">
-  <span class="bk-wm" style="border-radius:50%;"><img id="bk-photo-modal-img" src="" alt=""></span>
+  <span class="bk-wm"><img id="bk-photo-modal-img" src="" alt=""></span>
   <p><%= t('dashboard.tap_to_close') %></p>
 </div>
 <script>
