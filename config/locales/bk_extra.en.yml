@@ -227,6 +227,17 @@ en:
       eyebrow: "About Bolo Kobul"
       tagline: "Every great marriage starts with a Kobul. We make each step safe, private and simple."
       jump: "On this page"
+    searchpg:
+      subtitle: "Find profiles by age, religion and hometown."
+      age: "Age"
+      to: "to"
+      religion: "Religion"
+      hometown: "Hometown"
+      adv_text: "Narrow your matches by height, education, occupation and blood group."
+      turn_on: "Turn on"
+      turn_off: "Turn off"
+      on: "On"
+      off: "Off"
     how:
       eyebrow: "The 3 Kobul journey"
       start_title: "Getting started"

@@ -102,3 +102,16 @@ test('about page shows all sections', async ({ page }) => {
   await page.reload();
   await snap(page, 'ABOUTPHONE');
 });
+
+// Search page: search panel, advanced search card and result cards
+test('search page shows the new design', async ({ page }) => {
+  const { members } = seed();
+  await login(page, 'carol@example.com');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`/marriage_profiles/${members.carol}/search?age_from=18&age_to=70&locale=en`);
+  await expect(page.locator('.bk-sp-fields')).toBeVisible();
+  await snap(page, 'SEARCHCOMPUTER');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await snap(page, 'SEARCHPHONE');
+});

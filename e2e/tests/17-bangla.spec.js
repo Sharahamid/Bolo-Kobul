@@ -44,7 +44,7 @@ test.describe('Bangla version', () => {
     await expect(page.getByText('আমি খুঁজছি...')).toBeVisible();
     await page.locator('#bk-search-form select[name="religion"]').selectOption({ label: 'ইসলাম' });
     await page.locator('#bk-search-form select[name="hometown"]').selectOption({ label: 'ঢাকা' });
-    await Promise.all([page.waitForNavigation(), page.getByRole('button', { name: '🔍 খুঁজুন' }).click()]);
+    await Promise.all([page.waitForNavigation(), page.getByRole('button', { name: 'খুঁজুন', exact: true }).click()]);
     expect(new URL(page.url()).searchParams.get('religion')).toBe('Islam');
     expect(new URL(page.url()).searchParams.get('hometown')).toBe('Dhaka');
 

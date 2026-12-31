@@ -1,84 +1,84 @@
 <% advanced = current_user.advanced_search == "enabled" %>
-<% adv_keys = %w[height education occupation blood_group] %>
-<%# Once Advanced Search is on, its filters show open; the member can fold them away %>
-<% adv_used = true %>
 <% adv_cost = ButterflyConfig.last&.adv_search_butterflies.to_i %>
-<div style="width:100%;">
-  <%= render 'marriage_profiles/saved_searches' %>
-
-  <!-- Search card -->
-  <div style="background:#fff; border-radius:14px; border:0.5px solid #eee; box-shadow:1px 3px 9px rgba(0,0,0,0.07); margin:16px 12px 0;">
-
-    <!-- Gold header: basic search -->
-    <div style="background:linear-gradient(135deg,#FFB627,#ffca5e); padding:16px 20px;">
-      <p style="font-size:15px; font-weight:700; color:#633806; margin:0 0 12px;"><%= t('search.looking_for') %></p>
-      <%= form_tag search_marriage_profile_path, method: :get, id: "bk-search-form" do %>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-          <input type="number" name="age_from" value="<%= params[:age_from] %>" placeholder="<%= t('search.age_from') %>"
-                 min="18" max="80"
-                 style="flex:1; min-width:100px; background:#fff8ee; border:0.5px solid #EF9F27; border-radius:8px; padding:8px 12px; font-size:13px; color:#633806;" />
-          <input type="number" name="age_to" value="<%= params[:age_to] %>" placeholder="<%= t('search.age_to') %>"
-                 min="18" max="80"
-                 style="flex:1; min-width:100px; background:#fff8ee; border:0.5px solid #EF9F27; border-radius:8px; padding:8px 12px; font-size:13px; color:#633806;" />
-          <select name="religion"
-                  style="flex:1; min-width:120px; background:#fff8ee; border:0.5px solid #EF9F27; border-radius:8px; padding:8px 12px; font-size:13px; color:#633806;">
+<% search_label = t('search.search').sub(/\A🔍\s*/, '') %>
+<div class="bk-sp">
+  <%# ---- Search panel ---- %>
+  <section class="bk-sp-hero">
+    <span class="bk-sp-hero__clip" aria-hidden="true"><%= image_tag 'weddingbusiness_mandala_right.svg', alt: '', class: 'bk-sp-hero__art' %></span>
+    <div class="bk-sp-hero__head">
+      <h1><%= t('search.looking_for') %></h1>
+      <p><%= t('bkx.searchpg.subtitle') %></p>
+    </div>
+    <%= form_tag search_marriage_profile_path, method: :get, id: "bk-search-form", class: 'bk-sp-form' do %>
+      <div class="bk-sp-fields">
+        <div class="bk-sp-field bk-sp-field--age">
+          <label><%= t('bkx.searchpg.age') %></label>
+          <div class="bk-sp-agepair">
+            <input type="number" name="age_from" value="<%= params[:age_from] %>" placeholder="<%= t('search.age_from') %>" min="18" max="80" />
+            <span><%= t('bkx.searchpg.to') %></span>
+            <input type="number" name="age_to" value="<%= params[:age_to] %>" placeholder="<%= t('search.age_to') %>" min="18" max="80" />
+          </div>
+        </div>
+        <div class="bk-sp-field">
+          <label for="bk-sp-religion"><%= t('bkx.searchpg.religion') %></label>
+          <select name="religion" id="bk-sp-religion">
             <option value=""><%= t('search.religion') %></option>
             <% MarriageProfile.religions.each do |k, v| %>
               <option value="<%= k.titleize %>" <%= 'selected' if params[:religion] == k.titleize %>><%= I18n.locale == :bn ? religion_label(k) : k.titleize %></option>
             <% end %>
           </select>
-          <select name="hometown" id="search_hometown_select"
-                  style="flex:1; min-width:130px; background:#fff8ee; border:0.5px solid #EF9F27; border-radius:8px; padding:8px 12px; font-size:13px; color:#633806;">
+        </div>
+        <div class="bk-sp-field">
+          <label for="search_hometown_select"><%= t('bkx.searchpg.hometown') %></label>
+          <select name="hometown" id="search_hometown_select">
             <option value=""><%= t('search.hometown') %></option>
             <% District.order(:name).pluck(:name).each do |d| %>
               <option value="<%= d %>" <%= 'selected' if params[:hometown] == d %>><%= I18n.locale == :bn ? district_label(d) : d %></option>
             <% end %>
           </select>
-          <button type="submit"
-                  style="background:#633806; color:#FAC775; border:none; border-radius:8px; padding:9px 20px; font-size:13px; font-weight:700; cursor:pointer;">
-            <%= t('search.search') %>
-          </button>
         </div>
-        <div id="search_hometown_abroad" style="display:none; gap:8px; margin-top:8px;">
-          <select name="hometown_country"
-                  style="flex:1; background:#fff8ee; border:0.5px solid #EF9F27; border-radius:8px; padding:8px 12px; font-size:13px; color:#633806;">
-            <option value=""><%= t('form.country_req') %></option>
-            <% Country.order(:name).pluck(:name).each do |c| %>
-              <option value="<%= c %>" <%= 'selected' if params[:hometown_country] == c %>><%= c %></option>
-            <% end %>
-          </select>
-          <input type="text" name="hometown_city" value="<%= params[:hometown_city] %>"
-                 placeholder="<%= t('form.city_req') %>"
-                 style="flex:1; background:#fff8ee; border:0.5px solid #EF9F27; border-radius:8px; padding:8px 12px; font-size:13px; color:#633806;" />
-        </div>
-        <script>
-        (function() {
-          var select = document.getElementById('search_hometown_select');
-          var abroad = document.getElementById('search_hometown_abroad');
-          if (!select || !abroad) return;
-          function toggle() {
-            abroad.style.display = select.value === 'Outside Bangladesh' ? 'flex' : 'none';
-          }
-          select.addEventListener('change', toggle);
-          toggle();
-        })();
-        </script>
+        <button type="submit" class="bk-sp-go"><i class="fas fa-search"></i> <%= search_label %></button>
+      </div>
+      <div id="search_hometown_abroad" class="bk-sp-abroad" style="display:none;">
+        <select name="hometown_country">
+          <option value=""><%= t('form.country_req') %></option>
+          <% Country.order(:name).pluck(:name).each do |c| %>
+            <option value="<%= c %>" <%= 'selected' if params[:hometown_country] == c %>><%= c %></option>
+          <% end %>
+        </select>
+        <input type="text" name="hometown_city" value="<%= params[:hometown_city] %>" placeholder="<%= t('form.city_req') %>" />
+      </div>
+      <script>
+      (function() {
+        var select = document.getElementById('search_hometown_select');
+        var abroad = document.getElementById('search_hometown_abroad');
+        if (!select || !abroad) return;
+        function toggle() { abroad.style.display = select.value === 'Outside Bangladesh' ? 'flex' : 'none'; }
+        select.addEventListener('change', toggle);
+        toggle();
+      })();
+      </script>
 
+      <%# ---- Advanced search: on/off card, and its filters when on ---- %>
+      <div class="bk-sp-adv<%= ' is-on' if advanced %>">
+        <div class="bk-sp-adv__row">
+          <span class="bk-sp-adv__icon"><i class="fas fa-sliders-h"></i></span>
+          <div class="bk-sp-adv__text">
+            <strong><%= t('settings.advanced_search') %>
+              <em class="bk-sp-adv__state"><%= advanced ? t('bkx.searchpg.on') : t('bkx.searchpg.off') %></em></strong>
+            <span><%= t('bkx.searchpg.adv_text') %></span>
+            <small>🦋 <%= t('settings.cost', cost: t('settings.butterflies', count: adv_cost).sub(adv_cost.to_s, local_digits(adv_cost))) %></small>
+          </div>
+          <%= button_tag type: 'submit', form: 'bk-adv-toggle-form', class: "bk-sp-adv__btn#{' is-on' if advanced}" do %>
+            <i class="fas fa-toggle-<%= advanced ? 'on' : 'off' %>"></i> <%= advanced ? t('bkx.searchpg.turn_off') : t('bkx.searchpg.turn_on') %>
+          <% end %>
+        </div>
         <% if advanced %>
-        <!-- Advanced filters: open by default; "Advanced filters" folds them away -->
-        <div style="margin-top:10px;">
-          <a href="#" id="bk-adv-toggle" aria-expanded="<%= adv_used %>"
-             style="display:inline-flex; align-items:center; gap:6px; color:#633806; font-size:13px; font-weight:700; text-decoration:none;">
-            <i class="fas fa-sliders-h"></i> <%= t('search.adv_filters') %> <span id="bk-adv-arrow" style="font-size:10px;"><%= adv_used ? '▲' : '▼' %></span>
-          </a>
-        </div>
-        <div id="bk-adv-panel" style="margin-top:10px; padding-top:12px; border-top:0.5px solid rgba(99,56,6,0.2); <%= 'display:none;' unless adv_used %>">
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start;">
-
+          <div id="bk-adv-panel" class="bk-sp-adv__filters">
             <!-- Height multi-select -->
-            <div class="bk-dropdown" style="position:relative; flex:1; min-width:120px;">
-              <div class="bk-dropdown-btn" style="background:#fff8ee; border:0.5px solid #EF9F27; border-radius:8px; padding:8px 12px; font-size:12px; color:#633806; cursor:pointer; display:flex; justify-content:space-between; align-items:center; white-space:nowrap;">
-                <span class="bk-dropdown-label"><%= t('search.height') %></span> ▾
+            <div class="bk-dropdown">
+              <div class="bk-dropdown-btn" >
+                <span class="bk-dropdown-label"><%= t('search.height') %></span><i class="fas fa-chevron-down"></i>
               </div>
               <div class="bk-dropdown-menu" style="display:none; position:absolute; top:100%; left:0; z-index:999; background:#fff; border:0.5px solid #EF9F27; border-radius:8px; padding:6px; min-width:120px; margin-top:3px; box-shadow:0 4px 12px rgba(0,0,0,0.1); max-height:220px; overflow-y:auto;">
                 <% (1..11).each do |inch| %>
@@ -97,9 +97,9 @@
             </div>
 
             <!-- Education multi-select -->
-            <div class="bk-dropdown" style="position:relative; flex:1; min-width:130px;">
-              <div class="bk-dropdown-btn" style="background:#fff8ee; border:0.5px solid #EF9F27; border-radius:8px; padding:8px 12px; font-size:12px; color:#633806; cursor:pointer; display:flex; justify-content:space-between; align-items:center; white-space:nowrap;">
-                <span class="bk-dropdown-label"><%= t('search.education') %></span> ▾
+            <div class="bk-dropdown">
+              <div class="bk-dropdown-btn" >
+                <span class="bk-dropdown-label"><%= t('search.education') %></span><i class="fas fa-chevron-down"></i>
               </div>
               <div class="bk-dropdown-menu" style="display:none; position:absolute; top:100%; left:0; z-index:999; background:#fff; border:0.5px solid #EF9F27; border-radius:8px; padding:6px; min-width:150px; margin-top:3px; box-shadow:0 4px 12px rgba(0,0,0,0.1); max-height:220px; overflow-y:auto;">
                 <% MarriageProfile.highest_education_levels.each do |type, v| %>
@@ -112,9 +112,9 @@
             </div>
 
             <!-- Occupation multi-select -->
-            <div class="bk-dropdown" style="position:relative; flex:1; min-width:130px;">
-              <div class="bk-dropdown-btn" style="background:#fff8ee; border:0.5px solid #EF9F27; border-radius:8px; padding:8px 12px; font-size:12px; color:#633806; cursor:pointer; display:flex; justify-content:space-between; align-items:center; white-space:nowrap;">
-                <span class="bk-dropdown-label"><%= t('search.occupation') %></span> ▾
+            <div class="bk-dropdown">
+              <div class="bk-dropdown-btn" >
+                <span class="bk-dropdown-label"><%= t('search.occupation') %></span><i class="fas fa-chevron-down"></i>
               </div>
               <div class="bk-dropdown-menu" style="display:none; position:absolute; top:100%; left:0; z-index:999; background:#fff; border:0.5px solid #EF9F27; border-radius:8px; padding:6px; min-width:180px; margin-top:3px; box-shadow:0 4px 12px rgba(0,0,0,0.1); max-height:200px; overflow-y:auto;">
                 <% Occupation.names.each do |type, v| %>
@@ -127,9 +127,9 @@
             </div>
 
             <!-- Blood group multi-select -->
-            <div class="bk-dropdown" style="position:relative; flex:1; min-width:120px;">
-              <div class="bk-dropdown-btn" style="background:#fff8ee; border:0.5px solid #EF9F27; border-radius:8px; padding:8px 12px; font-size:12px; color:#633806; cursor:pointer; display:flex; justify-content:space-between; align-items:center; white-space:nowrap;">
-                <span class="bk-dropdown-label"><%= t('search.blood_group') %></span> ▾
+            <div class="bk-dropdown">
+              <div class="bk-dropdown-btn" >
+                <span class="bk-dropdown-label"><%= t('search.blood_group') %></span><i class="fas fa-chevron-down"></i>
               </div>
               <div class="bk-dropdown-menu" style="display:none; position:absolute; top:100%; left:0; z-index:999; background:#fff; border:0.5px solid #EF9F27; border-radius:8px; padding:6px; min-width:130px; margin-top:3px; box-shadow:0 4px 12px rgba(0,0,0,0.1); max-height:220px; overflow-y:auto;">
                 <% MarriageProfile.blood_groups.each do |type, v| %>
@@ -140,69 +140,26 @@
                 <% end %>
               </div>
             </div>
-
-            <!-- Reset -->
-            <%= link_to search_page_marriage_profile_path,
-                        style: "background:rgba(99,56,6,0.15); color:#633806; border:0.5px solid rgba(99,56,6,0.3); border-radius:8px; padding:8px 14px; font-size:12px; font-weight:600; text-decoration:none; white-space:nowrap; display:flex; align-items:center;" do %>
-              <%= t('search.reset') %>
-            <% end %>
-
+            <%= link_to search_page_marriage_profile_path, class: 'bk-sp-reset' do %><i class="fas fa-undo"></i> <%= t('search.reset') %><% end %>
           </div>
-        </div>
-        <script>
-          (function () {
-            var link = document.getElementById('bk-adv-toggle');
-            var panel = document.getElementById('bk-adv-panel');
-            var arrow = document.getElementById('bk-adv-arrow');
-            if (!link || !panel) return;
-            link.addEventListener('click', function (e) {
-              e.preventDefault();
-              var open = panel.style.display === 'none';
-              panel.style.display = open ? '' : 'none';
-              arrow.textContent = open ? '▲' : '▼';
-              link.setAttribute('aria-expanded', open);
-            });
-          })();
-        </script>
-        <% end %>
-      <% end %>
-
-    </div>
-
-    <!-- Advanced Search on / off, the same card as in Account Settings -->
-    <div style="padding:12px 14px 0;">
-      <div style="border:0.5px solid #FAC775; border-radius:10px; background:#fff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-        <div style="display:flex; align-items:center; gap:10px; flex:1 1 220px; min-width:0;">
-          <div style="width:34px; height:34px; background:#FFF3CC; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-            <i class="fas fa-search" style="color:#854F0B; font-size:14px;"></i>
-          </div>
-          <div style="min-width:0;">
-            <p style="font-size:11px; color:#aaa; margin:0 0 2px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;"><%= t('settings.advanced_search') %></p>
-            <p style="font-size:13px; color:#412402; font-weight:600; margin:0 0 2px;">
-              <%= advanced ? t('settings.enabled') : t('settings.disabled') %>
-              <span style="font-weight:400; color:#888; font-size:12px;">· <%= %w[height education occupation blood_group].map { |k| t("search.#{k}") }.join(', ') %></span>
-            </p>
-            <p style="font-size:11px; color:#aaa; margin:0;"><%= t('settings.cost', cost: t('settings.butterflies', count: adv_cost).sub(adv_cost.to_s, local_digits(adv_cost))) %></p>
-          </div>
-        </div>
-        <%= button_to toggle_advanced_search_user_path(current_user, from: 'search'), method: :patch, form: { style: 'margin:0; flex-shrink:0;' },
-                      style: "background:#{advanced ? '#FFB627' : '#f5f5f5'}; color:#{advanced ? '#412402' : '#aaa'}; border:none; border-radius:8px; padding:7px 14px; font-size:12px; font-weight:600; cursor:pointer;" do %>
-          <i class="fas fa-toggle-<%= advanced ? 'on' : 'off' %>"></i>
-          <%= advanced ? t('settings.enabled') : t('settings.disabled') %>
         <% end %>
       </div>
-    </div>
+    <% end %>
+    <%= form_tag toggle_advanced_search_user_path(current_user, from: 'search'), method: :patch, id: 'bk-adv-toggle-form', class: 'd-none' do %><% end %>
+  </section>
 
-    <!-- Results -->
-    <div style="padding:14px;">
-      <%= content_for(:bk_save_search) %>
-      <% if @matches.present? %>
-        <p style="font-size:12px; color:#999; margin:0 0 12px;">
+  <%= render 'marriage_profiles/saved_searches' %>
+
+  <%# ---- Results ---- %>
+  <section class="bk-sp-results">
+    <%= content_for(:bk_save_search) %>
+    <% if @matches.present? %>
+        <p class="bk-sr-found">
           <%= t('search.found', count: local_digits((@matches.total_entries rescue @matches.count))) %>
         </p>
-        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:10px;">
+        <div class="bk-sr-grid">
           <% @matches.each do |match| %>
-            <div style="border:0.5px solid #f0e8d0; border-radius:10px; overflow:hidden; background:#fffaf5;">
+            <div class="bk-sr-card">
               <div style="padding:12px; display:flex; align-items:center; gap:10px;">
                 <div style="flex-shrink:0;">
                   <%= render 'shared/profile_photo', profile: match %>
@@ -265,9 +222,7 @@
           <p style="font-size:12px; color:#999; margin:0;"><%= t('search.use_filters') %></p>
         </div>
       <% end %>
-    </div>
-
-  </div>
+  </section>
 </div>
 
 <script>
@@ -298,12 +253,10 @@
         var checked = dd.querySelectorAll('input[type=checkbox]:checked');
         if (checked.length > 0) {
           label.textContent = originalLabel + ' (' + checked.length + ')';
-          dd.querySelector('.bk-dropdown-btn').style.background = '#FAEEDA';
-          dd.querySelector('.bk-dropdown-btn').style.borderColor = '#BA7517';
+          dd.querySelector('.bk-dropdown-btn').classList.add('is-set');
         } else {
           label.textContent = originalLabel;
-          dd.querySelector('.bk-dropdown-btn').style.background = '#fff8ee';
-          dd.querySelector('.bk-dropdown-btn').style.borderColor = '#EF9F27';
+          dd.querySelector('.bk-dropdown-btn').classList.remove('is-set');
         }
       }
 
@@ -312,3 +265,89 @@
     });
   });
 </script>
+
+<style>
+  .bk-sp { max-width: 1180px; margin: 0 auto; padding: 18px 16px 40px; font-family: 'Plus Jakarta Sans', Poppins, sans-serif; }
+  .bk-sp h1 { font-family: inherit; }
+
+  /* Search panel */
+  .bk-sp-hero { position: relative; border-radius: 24px; padding: 26px 28px 22px;
+    background: radial-gradient(120% 160% at 0% 0%, #6B3A06 0%, #412402 60%, #2E1901 100%); }
+  .bk-sp-hero__clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+  .bk-sp-hero__art { position: absolute; right: -40px; top: -30px; width: 190px; opacity: .12; pointer-events: none; }
+  .bk-sp-hero__head { position: relative; margin-bottom: 16px; }
+  .bk-sp-hero h1 { font-size: 26px; font-weight: 800; color: #fff; margin: 0 0 4px; }
+  .bk-sp-hero p { font-size: 14px; color: #F6DDAA; margin: 0; }
+  .bk-sp-form { position: relative; margin: 0; }
+  .bk-sp-fields { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 12px; align-items: end;
+    background: #fff; border-radius: 18px; padding: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  .bk-sp-field label { display: block; font-size: 12px; font-weight: 700; color: #633806; margin: 0 0 5px 2px; }
+  .bk-sp-field input, .bk-sp-field select, .bk-sp-abroad select, .bk-sp-abroad input { width: 100%; height: 44px; background: #FFFCF5; border: 1px solid #EBD9B0;
+    border-radius: 12px; padding: 0 12px; font-size: 14px; color: #412402; }
+  .bk-sp-field input:focus, .bk-sp-field select:focus { outline: none; border-color: #E8A317; box-shadow: 0 0 0 3px rgba(255,182,39,.18); }
+  .bk-sp-agepair { display: flex; align-items: center; gap: 8px; }
+  .bk-sp-agepair span { font-size: 12.5px; color: #8a7a66; flex: 0 0 auto; }
+  .bk-sp-go { height: 44px; border: 0; border-radius: 999px; padding: 0 26px; font-size: 15px; font-weight: 800; color: #412402; cursor: pointer; white-space: nowrap;
+    background: linear-gradient(135deg, #FFB627, #FFD06A); box-shadow: 0 6px 16px rgba(255,182,39,.35); }
+  .bk-sp-go:hover { filter: brightness(1.04); }
+  .bk-sp-abroad { gap: 10px; margin-top: 10px; background: #fff; border-radius: 14px; padding: 10px; }
+
+  /* Advanced search */
+  .bk-sp-adv { margin-top: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 14px 16px; }
+  .bk-sp-adv__row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .bk-sp-adv__icon { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; background: rgba(255,182,39,.18); color: #FFC94D;
+    display: inline-flex; align-items: center; justify-content: center; }
+  .bk-sp-adv__text { flex: 1 1 260px; min-width: 0; }
+  .bk-sp-adv__text strong { display: flex; align-items: center; gap: 8px; color: #fff; font-size: 14.5px; }
+  .bk-sp-adv__state { font-style: normal; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; background: rgba(255,255,255,.14); color: #E9CB8E; }
+  .bk-sp-adv.is-on .bk-sp-adv__state { background: #FFB627; color: #412402; }
+  .bk-sp-adv__text span { display: block; font-size: 12.5px; color: #F6DDAA; margin-top: 2px; }
+  .bk-sp-adv__text small { display: block; font-size: 11.5px; color: #C9AE7E; margin-top: 2px; }
+  .bk-sp-adv__btn { border: 0; border-radius: 999px; padding: 9px 16px; font-size: 13px; font-weight: 800; cursor: pointer; background: #FFB627; color: #412402; white-space: nowrap; }
+  .bk-sp-adv__btn.is-on { background: rgba(255,255,255,.12); color: #F6DDAA; }
+  .bk-sp-adv__filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); }
+  .bk-sp .bk-dropdown { position: relative; flex: 1 1 140px; min-width: 0; }
+  .bk-sp .bk-dropdown-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 42px; padding: 0 14px; background: #fff; border: 1px solid #EBD9B0;
+    border-radius: 12px; font-size: 13.5px; color: #412402; cursor: pointer; white-space: nowrap; }
+  .bk-sp .bk-dropdown-btn i { font-size: 11px; color: #A86E00; }
+  .bk-sp .bk-dropdown-btn.is-set { background: #FFF3D6; border-color: #E8A317; font-weight: 700; }
+  .bk-sp .bk-dropdown-menu { border-radius: 12px !important; border-color: #EBD9B0 !important; box-shadow: 0 12px 28px rgba(65,36,2,.16) !important; }
+  .bk-sp-reset { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 16px; border-radius: 12px; background: rgba(255,255,255,.1);
+    color: #F6DDAA !important; font-size: 13px; font-weight: 700; text-decoration: none !important; border: 1px solid rgba(255,255,255,.16); }
+
+  /* Saved searches sit between the panel and the results */
+  .bk-sp .bk-saved { margin: 16px 0 0; }
+
+  /* Results */
+  .bk-sp-results { margin-top: 16px; background: #fff; border: 1px solid #F1E6C8; border-radius: 22px; padding: 18px; }
+  .bk-sr-found { font-size: 13px; font-weight: 700; color: #8A5A00; margin: 0 0 14px; }
+  .bk-sr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .bk-sr-card { background: #fff; border: 1px solid #F1E6C8; border-radius: 18px; overflow: hidden; transition: transform .15s, box-shadow .15s; }
+  .bk-sr-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(65,36,2,.09); }
+  .bk-sr-card > div:first-child { padding: 14px !important; }
+  .bk-sr-card > div:last-child { padding: 0 14px 14px !important; }
+  .bk-sp-results > div[style*="text-align:center"] { padding: 46px 20px !important; }
+
+  @media (max-width: 991.98px) {
+    .bk-sp-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .bk-sp-field--age { grid-column: 1 / -1; }
+    .bk-sp-go { grid-column: 1 / -1; }
+  }
+  @media (max-width: 767.98px) {
+    .bk-sp { padding: 10px 10px 30px; }
+    .bk-sp-hero { padding: 18px 14px 14px; border-radius: 20px; }
+    .bk-sp-hero__art { display: none; }
+    .bk-sp-hero h1 { font-size: 20px; }
+    .bk-sp-hero p { font-size: 12.5px; }
+    .bk-sp-hero__head { margin-bottom: 12px; }
+    .bk-sp-fields { gap: 10px; padding: 12px; border-radius: 16px; }
+    .bk-sp-field label { font-size: 11.5px; }
+    .bk-sp-field input, .bk-sp-field select { height: 40px; font-size: 13.5px; border-radius: 10px; }
+    .bk-sp-go { height: 42px; }
+    .bk-sp-adv { padding: 12px; border-radius: 16px; }
+    .bk-sp-adv__btn { width: 100%; }
+    .bk-sp .bk-dropdown { flex: 1 1 calc(50% - 10px); }
+    .bk-sp-results { padding: 12px; border-radius: 18px; }
+    .bk-sr-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  }
+</style>
