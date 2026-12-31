@@ -20,14 +20,15 @@ class DocumentOcrService
     # Convert PDF to image if needed
     if ext == '.pdf'
       work_path = "/tmp/ocr_doc_#{SecureRandom.hex(6)}.png"
-      system("convert -density 200 '#{file_path}[0]' '#{work_path}' 2>/dev/null")
+      # Arguments are passed separately (never through a shell), so a file name can't run commands
+      system('convert', '-density', '200', "#{file_path}[0]", work_path, out: File::NULL, err: File::NULL)
       return '' unless File.exist?(work_path)
     end
 
     output_base = "/tmp/ocr_output_#{SecureRandom.hex(6)}"
 
     # Run tesseract with both English and Bengali
-    system("tesseract '#{work_path}' '#{output_base}' -l eng+ben --psm 3 quiet 2>/dev/null")
+    system('tesseract', work_path, output_base, '-l', 'eng+ben', '--psm', '3', 'quiet', out: File::NULL, err: File::NULL)
 
     text = File.exist?("#{output_base}.txt") ? File.read("#{output_base}.txt") : ''
 
