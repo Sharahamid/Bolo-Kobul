@@ -90,3 +90,15 @@ test('wedding shopping pages show the new design', async ({ page }) => {
   await page.reload();
   await snap(page, 'MPSHOWPHONE');
 });
+
+// About page: hero, jump links and every section shown one after another
+test('about page shows all sections', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/about?locale=en');
+  await expect(page.locator('.bk-ab-sec').first()).toBeVisible();
+  await expect(page.locator('.bk-ab-sec').nth(1)).toBeVisible();
+  await snap(page, 'ABOUTCOMPUTER');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await snap(page, 'ABOUTPHONE');
+});

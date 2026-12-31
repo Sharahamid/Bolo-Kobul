@@ -93,6 +93,13 @@ listing.image.attach(io: File.open(FIXTURES.join('test-id-card.png')), filename:
 listing.image2.attach(io: File.open(FIXTURES.join('test-id-card.png')), filename: 'listing2.png')
 listing.save!
 
+# About page sections, one plain-typed and one from the Word-style editor
+About.where("content_type LIKE 'E2E %' OR content_type IN ('Who we are','What we do')").destroy_all
+About.create!(content_type: 'Who we are', display_order: 1,
+  content: "Bolo Kobul is your all-in-one platform for finding your soulmate and planning your dream wedding.\n\nFinding your perfect partner is just the beginning.")
+About.create!(content_type: 'What we do', display_order: 2,
+  content: '<p><strong>Three Kobuls. One lifetime.</strong></p><ul><li>Kobul to Talk</li><li>Kobul to Commit</li><li>Kobul for Life</li></ul>')
+
 admin = AdminUser.find_or_initialize_by(email: 'admin@example.com')
 admin.password = admin.password_confirmation = PASSWORD
 admin.role = 'super_admin' if admin.respond_to?(:role=)

@@ -223,6 +223,10 @@ en:
       accept_note: "You also have %{n} Kobul request(s) waiting, and accepting uses butterflies too."
       button: "Get more butterflies"
       later: "Later"
+    about_pg:
+      eyebrow: "About Bolo Kobul"
+      tagline: "Every great marriage starts with a Kobul. We make each step safe, private and simple."
+      jump: "On this page"
     how:
       eyebrow: "The 3 Kobul journey"
       start_title: "Getting started"

@@ -1,20 +1,174 @@
 <% content_for :title, "About Us: The 3 Kobul Matrimony Site for Bangladesh" %>
 <% content_for :meta_description do %>Learn about Bolo Kobul — Bangladesh's all-in-one matchmaking platform with our unique 3 Kobul system, verified profiles, and wedding planning directory.<% end %>
-<div style="background:#f7f5f0; min-height:100vh; padding:24px 0;">
-  <div class="container">
-    <div class="bk-two-col" style="display:grid; grid-template-columns:<%= about_page_ad? ? "1fr 240px" : "1fr" %>; gap:20px; align-items:flex-start;">
-
-      <!-- Left: about content -->
-      <div>
-        <%= render 'shared/about_content', about_content: @about_content %>
-      </div>
-
-      <!-- Right: ad -->
-      <div class="bk-side-ad">
-        <%= render partial: 'shared/ad_for_about_page' %>
-      </div>
-
+<% icons = %w[fa-heart fa-hands-helping fa-cogs fa-star fa-shield-alt fa-users fa-gem fa-lightbulb] %>
+<div class="bk-ab">
+  <%# ---- Hero ---- %>
+  <section class="bk-ab-hero">
+    <%= image_tag 'weddingbusiness_mandala_left.svg', alt: '', class: 'bk-ab-hero__art bk-ab-hero__art--l', 'aria-hidden': true %>
+    <%= image_tag 'weddingbusiness_mandala_right.svg', alt: '', class: 'bk-ab-hero__art bk-ab-hero__art--r', 'aria-hidden': true %>
+    <div class="bk-ab-hero__text">
+      <span class="bk-ab-eyebrow"><%= t('bkx.about_pg.eyebrow') %></span>
+      <h1><%= t('nav.about_us') %></h1>
+      <p><%= t('bkx.about_pg.tagline') %></p>
     </div>
-    <%= render 'home/landing/campaign' unless user_signed_in? %>
+    <ol class="bk-ab-trio">
+      <% 1.upto(3) do |k| %>
+        <li><span><%= local_digits(k) %></span><strong><%= t("bkx.how.k#{k}") %></strong><small><%= t("bkx.how.k#{k}_sub") %></small></li>
+      <% end %>
+    </ol>
+  </section>
+
+  <% if @about_content.present? %>
+    <%# ---- Jump links (wrap onto more lines on phones, no sideways scrolling) ---- %>
+    <nav class="bk-ab-jump" aria-label="<%= t('bkx.about_pg.jump') %>">
+      <% @about_content.each_with_index do |about, i| %>
+        <a href="#bk-ab-<%= i %>" class="bk-ab-jump__link<%= ' is-on' if i.zero? %>" data-i="<%= i %>"><%= about.content_type %></a>
+      <% end %>
+    </nav>
+
+    <div class="bk-ab-split<%= ' bk-ab-split--ad' if about_page_ad? %>">
+      <%# ---- All sections, one after another ---- %>
+      <div class="bk-ab-sections">
+        <% @about_content.each_with_index do |about, i| %>
+          <section class="bk-ab-sec<%= ' bk-ab-sec--alt' if i.odd? %>" id="bk-ab-<%= i %>" data-i="<%= i %>">
+            <div class="bk-ab-sec__head">
+              <span class="bk-ab-sec__icon"><i class="fas <%= icons[i % icons.size] %>"></i></span>
+              <div>
+                <span class="bk-ab-sec__no"><%= local_digits(format('%02d', i + 1)) %></span>
+                <h2><%= about.content_type %></h2>
+              </div>
+            </div>
+            <div class="bk-ab-sec__body bk-rich-text"><%= doc_html(about.content) %></div>
+          </section>
+        <% end %>
+      </div>
+      <% if about_page_ad? %>
+        <aside class="bk-side-ad bk-ab-ad"><%= render partial: 'shared/ad_for_about_page' %></aside>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="bk-ab-sections"><%= render 'shared/default_content' %></div>
+  <% end %>
+
+  <div class="bk-ab-cta">
+    <div>
+      <strong><%= t('bkx.how.cta_title') %></strong>
+      <span><%= t('bkx.how.cta_text') %></span>
+    </div>
+    <% if current_user && current_active_profile %>
+      <%= link_to t('bkx.how.cta_member'), search_page_marriage_profile_path(current_active_profile), class: 'bk-ab-cta__btn' %>
+    <% else %>
+      <%= link_to t('bkx.how.cta'), new_user_registration_path, class: 'bk-ab-cta__btn' %>
+    <% end %>
   </div>
 </div>
+
+<script>
+  // Jump links scroll smoothly, and the link for the section on screen is highlighted
+  (function () {
+    var links = document.querySelectorAll('.bk-ab-jump__link');
+    if (!links.length) return;
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
+      });
+    });
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var i = en.target.getAttribute('data-i');
+        links.forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('data-i') === i); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('.bk-ab-sec').forEach(function (s) { io.observe(s); });
+  })();
+</script>
+
+<style>
+  .bk-ab { max-width: 1120px; margin: 0 auto; padding: 20px 16px 44px; font-family: 'Plus Jakarta Sans', Poppins, sans-serif; }
+  .bk-ab h1, .bk-ab h2 { font-family: inherit; }
+
+  /* Hero */
+  .bk-ab-hero { position: relative; overflow: hidden; border-radius: 24px; padding: 40px 32px 30px; text-align: center;
+    background: radial-gradient(120% 140% at 50% 0%, #6B3A06 0%, #412402 60%, #2E1901 100%); }
+  .bk-ab-hero__art { position: absolute; top: 50%; width: 170px; transform: translateY(-50%); opacity: .16; pointer-events: none; }
+  .bk-ab-hero__art--l { left: -40px; }
+  .bk-ab-hero__art--r { right: -40px; }
+  .bk-ab-hero__text { position: relative; max-width: 640px; margin: 0 auto; }
+  .bk-ab-eyebrow { display: inline-block; background: rgba(255,182,39,.16); color: #FFC94D; border: 1px solid rgba(255,182,39,.35);
+    border-radius: 999px; padding: 4px 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .bk-ab-hero h1 { font-size: 36px; font-weight: 800; color: #fff; margin: 14px 0 8px; }
+  .bk-ab-hero p { font-size: 15px; color: #F6DDAA; margin: 0; line-height: 1.6; }
+  .bk-ab-trio { position: relative; list-style: none; margin: 26px auto 0; padding: 0; max-width: 700px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .bk-ab-trio::before { content: ''; position: absolute; left: 16%; right: 16%; top: 21px; border-top: 2px dashed rgba(255,201,77,.45); }
+  .bk-ab-trio li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .bk-ab-trio span { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #FFB627, #FFD877); color: #412402; font-weight: 800; font-size: 17px;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px rgba(255,182,39,.18); margin-bottom: 6px; }
+  .bk-ab-trio strong { font-size: 14px; color: #fff; }
+  .bk-ab-trio small { font-size: 12px; color: #E9CB8E; }
+
+  /* Jump links */
+  .bk-ab-jump { position: sticky; top: 8px; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px auto 0;
+    padding: 8px; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); border: 1px solid #F1E6C8; border-radius: 999px; width: fit-content; max-width: 100%; }
+  .bk-ab-jump__link { color: #6b5b45 !important; text-decoration: none !important; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; transition: background .15s; }
+  .bk-ab-jump__link:hover { background: #FFF8E6; }
+  .bk-ab-jump__link.is-on { background: #412402; color: #FFB627 !important; }
+
+  /* Sections */
+  .bk-ab-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 18px; align-items: start; }
+  .bk-ab-split--ad { grid-template-columns: minmax(0, 1fr) 240px; }
+  .bk-ab-ad { position: sticky; top: 76px; }
+  .bk-ab-sections { display: flex; flex-direction: column; gap: 16px; }
+  .bk-ab-sec { background: #fff; border: 1px solid #F1E6C8; border-radius: 22px; padding: 26px 28px; scroll-margin-top: 90px; }
+  .bk-ab-sec--alt { background: linear-gradient(135deg, #FFF8E6, #FFFDF7); border-color: #F1D48A; }
+  .bk-ab-sec__head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .bk-ab-sec__icon { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #FFB627, #FFD877); color: #412402;
+    display: flex; align-items: center; justify-content: center; font-size: 19px; box-shadow: 0 6px 14px rgba(255,182,39,.3); }
+  .bk-ab-sec__no { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: #B08A45; }
+  .bk-ab-sec h2 { font-size: 22px; font-weight: 800; color: #412402; margin: 0; }
+  .bk-ab-sec__body { font-size: 14.5px; color: #5a4a35; line-height: 1.8; }
+  .bk-ab-sec__body p { margin: 0 0 12px; }
+  .bk-ab-sec__body p:last-child { margin-bottom: 0; }
+  .bk-ab-sec__body strong, .bk-ab-sec__body b { color: #412402; }
+  .bk-ab-sec__body ul { padding-left: 0; list-style: none; }
+  .bk-ab-sec__body ul li { position: relative; padding-left: 24px; margin-bottom: 6px; }
+  .bk-ab-sec__body ul li::before { content: '✓'; position: absolute; left: 0; color: #E8A317; font-weight: 800; }
+  .bk-ab-sec__body table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid #F1E6C8; border-radius: 14px; overflow: hidden; margin: 8px 0; font-size: 13.5px; }
+  .bk-ab-sec__body th { background: #412402; color: #FFB627; padding: 10px 12px; text-align: left; }
+  .bk-ab-sec__body td { padding: 10px 12px; border-top: 1px solid #F5EEDF; }
+
+  /* Call to action */
+  .bk-ab-cta { margin: 22px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #412402; border-radius: 20px; padding: 22px 26px; }
+  .bk-ab-cta strong { display: block; color: #FFB627; font-size: 18px; }
+  .bk-ab-cta span { display: block; color: #F6DDAA; font-size: 13.5px; margin-top: 2px; }
+  .bk-ab-cta__btn { flex: 0 0 auto; background: #FFB627; color: #412402 !important; font-weight: 800; font-size: 14px; border-radius: 999px; padding: 12px 24px; text-decoration: none !important; }
+  .bk-ab-cta__btn:hover { background: #FFC94D; }
+
+  @media (max-width: 991.98px) {
+    .bk-ab-split--ad { grid-template-columns: minmax(0, 1fr); }
+    .bk-ab-ad { position: static; }
+  }
+  @media (max-width: 767.98px) {
+    .bk-ab { padding: 12px 12px 30px; }
+    .bk-ab-hero { padding: 28px 16px 22px; border-radius: 20px; }
+    .bk-ab-hero__art { display: none; }
+    .bk-ab-hero h1 { font-size: 26px; }
+    .bk-ab-hero p { font-size: 13.5px; }
+    .bk-ab-trio { gap: 6px; margin-top: 20px; }
+    .bk-ab-trio span { width: 36px; height: 36px; font-size: 15px; }
+    .bk-ab-trio::before { top: 18px; }
+    .bk-ab-trio strong { font-size: 12.5px; text-align: center; }
+    .bk-ab-trio small { font-size: 11px; text-align: center; }
+    .bk-ab-jump { position: static; border-radius: 16px; width: 100%; }
+    .bk-ab-jump__link { font-size: 12px; padding: 5px 11px; }
+    .bk-ab-sec { padding: 18px; border-radius: 18px; }
+    .bk-ab-sec__icon { flex-basis: 40px; width: 40px; height: 40px; font-size: 16px; }
+    .bk-ab-sec h2 { font-size: 18px; }
+    .bk-ab-sec__body { font-size: 14px; }
+    .bk-ab-cta { flex-direction: column; align-items: stretch; text-align: center; }
+  }
+</style>
