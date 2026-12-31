@@ -167,3 +167,16 @@ test('chats page shows the new design', async ({ page }) => {
   await expect(page.locator('#message_text')).toBeVisible();
   await snap(page, 'CHATPHONE');
 });
+
+// Dashboard: dark banner with greeting and counts, section icons, chat cards styled
+test('dashboard shows the new design', async ({ page }) => {
+  const { members } = seed();
+  await login(page, 'alice@example.com');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`/marriage_profiles/${members.alice}/dashboard?locale=en`);
+  await expect(page.locator('.bk-dash-hero')).toBeVisible();
+  await snap(page, 'DASHCOMPUTER');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await snap(page, 'DASHPHONE');
+});

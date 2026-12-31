@@ -10,22 +10,26 @@
 <% part = hour < 12 ? 'morning' : (hour < 17 ? 'afternoon' : 'evening') %>
 <% first_name = current_user.name.to_s.split.first.presence || me.name.to_s.split.first %>
 <%= render 'home/dashboard/dash_styles' %>
+<%= render 'messages/chat_page_styles' %>
 <div class="right-section bk-dash">
   <%= render 'home/dashboard/low_butterflies' %>
   <%= render 'home/dashboard/biodata_card' %>
   <%= render 'home/dashboard/dashboard_tabs', marriage_profile: @marriage_profile %>
   <div class="bk-dash-body">
-    <div class="bk-dash-hello">
-      <h2><%= t("bkx.dash.hello_#{part}", name: first_name) %></h2>
-      <p><%= t('bkx.dash.lead') %></p>
-    </div>
-
-    <div class="bk-dash-stats">
-      <a href="#bk-recommendations" class="bk-dash-stat bk-dash-stat--hl"><b><%= local_digits(recs.size) %></b><span><%= t('bkx.dash.stat_matches') %></span></a>
-      <a href="#bk-kobul-requests" class="bk-dash-stat"><b><%= local_digits(requested.size) %></b><span><%= t('bkx.dash.stat_kobuls') %></span></a>
-      <a href="<%= messages_path %>" class="bk-dash-stat"><b><%= local_digits(chats.size) %></b><span><%= t('bkx.dash.stat_chats') %></span></a>
-      <a href="<%= bk_plus_viewed_you_path %>" class="bk-dash-stat"><b><%= local_digits(views) %></b><span><%= t('bkx.dash.stat_views') %></span></a>
-    </div>
+    <%# Dark banner: greeting and the four counts %>
+    <section class="bk-dash-hero">
+      <%= image_tag 'weddingbusiness_mandala_right.svg', alt: '', class: 'bk-dash-hero__art', 'aria-hidden': true %>
+      <div class="bk-dash-hello">
+        <h2><%= t("bkx.dash.hello_#{part}", name: first_name) %></h2>
+        <p><%= t('bkx.dash.lead') %></p>
+      </div>
+      <div class="bk-dash-stats">
+        <a href="#bk-recommendations" class="bk-dash-stat bk-dash-stat--hl"><i class="fas fa-heart"></i><b><%= local_digits(recs.size) %></b><span><%= t('bkx.dash.stat_matches') %></span></a>
+        <a href="#bk-kobul-requests" class="bk-dash-stat"><i class="fas fa-hand-holding-heart"></i><b><%= local_digits(requested.size) %></b><span><%= t('bkx.dash.stat_kobuls') %></span></a>
+        <a href="<%= messages_path %>" class="bk-dash-stat"><i class="fas fa-comments"></i><b><%= local_digits(chats.size) %></b><span><%= t('bkx.dash.stat_chats') %></span></a>
+        <a href="<%= bk_plus_viewed_you_path %>" class="bk-dash-stat"><i class="fas fa-eye"></i><b><%= local_digits(views) %></b><span><%= t('bkx.dash.stat_views') %></span></a>
+      </div>
+    </section>
 
     <% pct = me.profile_completeness.to_i %>
 
@@ -42,7 +46,7 @@
     <% end %>
     <section id="bk-recommendations" class="bk-dash-matches" style="scroll-margin-top:90px;">
       <div class="bk-dash-sec">
-        <h3><%= t('bkx.dash.matches_title') %></h3>
+        <h3><span class="bk-dash-sec__ic"><i class="fas fa-heart"></i></span><%= t('bkx.dash.matches_title') %></h3>
         <div class="bk-dash-sec__r">
           <% if recs.size > 2 %>
             <button type="button" class="bk-dash-seeall" data-all="<%= t('bkx.dash.see_all_n', n: local_digits(recs.size)) %>" data-fewer="<%= t('bkx.dash.show_fewer') %>"><%= t('bkx.dash.see_all_n', n: local_digits(recs.size)) %></button>
@@ -96,12 +100,12 @@
 
     <div class="bk-dash-two">
       <section id="bk-dash-kobuls" class="bk-dash-panel bk-dash-kobuls" style="scroll-margin-top:90px;">
-        <div class="bk-dash-sec"><h3><%= t('bkx.dash.kobuls_title') %></h3></div>
+        <div class="bk-dash-sec"><h3><span class="bk-dash-sec__ic"><i class="fas fa-hand-holding-heart"></i></span><%= t('bkx.dash.kobuls_title') %></h3></div>
         <%# Always shown: it carries #bk-kobul-requests (the phone bar's Kobuls link) and its own empty message %>
         <%= render 'home/dashboard/partner_requests' %>
       </section>
       <section class="bk-dash-panel bk-dash-chats">
-        <div class="bk-dash-sec"><h3 id="bk-target-chats"><%= t('dashboard.chats') %></h3><%= link_to t('bkx.dash.view_all'), messages_path if chats.any? %></div>
+        <div class="bk-dash-sec"><h3 id="bk-target-chats"><span class="bk-dash-sec__ic"><i class="fas fa-comments"></i></span><%= t('dashboard.chats') %></h3><%= link_to t('bkx.dash.view_all'), messages_path if chats.any? %></div>
         <% if chats.any? %>
           <div class="bk-dash-chatlist">
             <% chats.first(4).each do |chat_room| %>
