@@ -246,6 +246,13 @@ en:
       stories: "Stories and tips"
       contact: "Get in touch"
       refer: "Invite friends"
+    chatpg:
+      title: "Chats"
+      search: "Search chats"
+      back: "All chats"
+      pick: "Choose a chat to start talking"
+      pick_text: "Your conversations appear on the left."
+      no_msgs: "Say hello! This is the start of your chat."
     how:
       eyebrow: "The 3 Kobul journey"
       start_title: "Getting started"

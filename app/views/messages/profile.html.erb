@@ -1,23 +1,12 @@
 <%= render 'messages/chat_page_styles' %>
-<div class="container-fluid p-0">
-  <div class="dashboard p-0">
-    <div class="containerx">
-      <div class="bk-chat-container">
-        <div class="d-sm-flex flex-sm-row message-page" style="align-items:flex-start; gap:10px;">
-          <div class="left-sidebar-section message-left-sidebar" style="align-self:flex-start;">
-            <%= render 'messages/chat_profile_list', chat_rooms: @chat_rooms %>
-          </div>
-          <div class="right-section message-right-sidebar p-0">
-            <%= render 'home/dashboard/dashboard_tabs', marriage_profile: current_active_profile %>
-            <div class="profile-chat-window">
-              <%= render 'profile_chat_window',
-                         profile: @chat_room.connected_profile(current_active_profile),
-                         chat_room: @chat_room,
-                         message: @message %>
-            </div>
-          </div>
-        </div>
-      </div>
+<div class="bk-chatpg<%= ' bk-chatpg--list' if false %>">
+  <%= render 'home/dashboard/dashboard_tabs', marriage_profile: current_active_profile %>
+  <div class="bk-chat-container">
+    <div class="bk-chatpg__panes">
+      <aside class="bk-chatpg__list"><%= render 'messages/chat_profile_list', chat_rooms: @chat_rooms %></aside>
+      <section class="bk-chatpg__window profile-chat-window">
+        <%= render 'profile_chat_window', profile: @chat_room.connected_profile(current_active_profile), chat_room: @chat_room, message: @message %>
+      </section>
     </div>
   </div>
 </div>

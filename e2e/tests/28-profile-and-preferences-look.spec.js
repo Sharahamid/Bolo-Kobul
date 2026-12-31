@@ -151,3 +151,19 @@ test('help and legal pages show the new design', async ({ page }) => {
   await page.reload();
   await snap(page, 'KITFAQPHONE');
 });
+
+// Chats: list beside the open chat on computers; on phones the list, then a chat full width
+test('chats page shows the new design', async ({ page }) => {
+  await login(page, 'alice@example.com');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/messages?locale=en');
+  await expect(page.locator('.bk-chat-card').first()).toBeVisible();
+  await expect(page.locator('#message_text')).toBeVisible();
+  await snap(page, 'CHATCOMPUTER');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/messages?locale=en');
+  await snap(page, 'CHATLISTPHONE');
+  await page.locator('.bk-chat-card').first().click();
+  await expect(page.locator('#message_text')).toBeVisible();
+  await snap(page, 'CHATPHONE');
+});

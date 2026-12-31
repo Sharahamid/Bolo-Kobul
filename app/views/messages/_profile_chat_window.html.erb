@@ -1,20 +1,32 @@
-<div style="display:flex; flex-direction:column; height:auto; background:#fff;">
-  <div style="background:#fffaf0; border-bottom:0.5px solid #FAC775; padding:10px 16px; display:flex; align-items:center; gap:8px; flex-shrink:0;">
-    <i class="fas fa-comment-dots" style="color:#854F0B; font-size:14px;"></i>
+<% if profile %>
+  <% last_seen = profile.user.last_seen_at || profile.user.last_sign_in_at; days_ago = last_seen ? ((Time.now - last_seen) / 86400).to_i : nil %>
+<% end %>
+<div class="bk-chatwin">
+  <div class="bk-chatwin__head">
+    <%= link_to messages_path, class: 'bk-chatwin__back', 'aria-label': t('bkx.chatpg.back') do %><i class="fas fa-arrow-left"></i><% end %>
     <% if profile %>
-      <%= link_to profile_info_marriage_profile_path(profile), title: t('chat.view_profile'), style: "font-size:14px; font-weight:700; color:#412402; text-decoration:underline; text-decoration-color:#FAC775; text-underline-offset:3px;" do %>
-        <%= profile.unique_id %><% if (made_by = created_by_label(profile.user)).present? %><span style="font-size:11px; font-weight:500; color:#8a7a66; text-decoration:none; margin-left:4px;">· <%= made_by %></span><% end %>
-      <% end %>
-      <% if match_percent(profile).to_i > 0 %>
-        <span style="background:#FFB627; color:#412402; font-size:11px; font-weight:700; padding:2px 8px; border-radius:20px;"><%= local_digits(match_percent(profile)) %>%</span>
-      <% end %>
-      <%= link_to t('chat.view_profile'), profile_info_marriage_profile_path(profile), style: "margin-left:auto; font-size:12px; font-weight:700; background:#FFB627; color:#412402; border-radius:999px; padding:4px 12px; text-decoration:none; white-space:nowrap;" %>
+      <span class="bk-chatwin__photo"><%= render 'shared/chat_profile_photo', profile: profile %></span>
+      <span class="bk-chatwin__who">
+        <%= link_to profile_info_marriage_profile_path(profile), class: 'bk-chatwin__name', title: t('chat.view_profile') do %>
+          <%= profile.unique_id %><% if profile.verified %> <i class="fas fa-check-circle"></i><% end %>
+          <% if match_percent(profile).to_i > 0 %><b class="bk-chatwin__match"><%= local_digits(match_percent(profile)) %>%</b><% end %>
+        <% end %>
+        <small>
+          <i class="bk-chat-card__dot bk-chat-card__dot--<%= days_ago && days_ago < 1 ? 'on' : (days_ago && days_ago < 7 ? 'recent' : 'off') %>"></i>
+          <%= days_ago.nil? ? t('chat.inactive') : (days_ago < 1 ? t('chat.active_today') : (days_ago < 7 ? t('chat.active_days_ago', days: local_digits(days_ago)) : t('chat.inactive'))) %><% if (made_by = created_by_label(profile.user)).present? %> · <%= made_by %><% end %>
+        </small>
+      </span>
+      <%= link_to profile_info_marriage_profile_path(profile), class: 'bk-chatwin__view' do %><i class="fas fa-user"></i><span> <%= t('chat.view_profile') %></span><% end %>
     <% end %>
   </div>
-  <div class="conversation-list chat_screen" id="messageBody" style="max-height:100px; overflow-y:auto; padding:8px 16px;">
-    <%= render 'messages/conversation_list', messages: (@messages || chat_room.messages.includes(:marriage_profile, reply_to: :marriage_profile).order(:created_at)) %>
+  <div class="conversation-list chat_screen bk-chatwin__msgs" id="messageBody">
+    <% msgs = (@messages || chat_room.messages.includes(:marriage_profile, reply_to: :marriage_profile).order(:created_at)) %>
+    <% if msgs.blank? %>
+      <div class="bk-chatwin__hello"><span>👋</span><%= t('bkx.chatpg.no_msgs') %></div>
+    <% end %>
+    <%= render 'messages/conversation_list', messages: msgs %>
   </div>
-  <div class="bk-chat-compose" style="border-top:0.5px solid #FAC775; padding:10px 12px; background:#fffaf0; flex-shrink:0;">
+  <div class="bk-chat-compose">
     <%= render 'messages/icebreakers' if chat_room && current_active_profile && !chat_room.messages.where(sender_id: current_active_profile.id).exists? %>
     <%= render 'messages/chat_form', profile: profile, chat_room: chat_room, message: message %>
   </div>

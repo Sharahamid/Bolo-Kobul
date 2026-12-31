@@ -1,13 +1,26 @@
-<div style="border-radius:12px; overflow:hidden; box-shadow:1px 3px 9px rgba(0,0,0,0.07);">
-  <div style="background:linear-gradient(135deg,#FFB627,#ffca5e); padding:12px 16px; display:flex; align-items:center; gap:8px;">
-    <i class="fas fa-comments" style="color:#412402; font-size:15px;"></i>
-    <span style="font-size:14px; font-weight:700; color:#412402;"><%= t('dashboard.chats') %></span>
+<% rooms = (chat_rooms || []).select { |room| room.connected_profile(current_active_profile) } %>
+<div class="bk-chat-list">
+  <div class="bk-chat-list__head">
+    <span><i class="fas fa-comments"></i> <%= t('bkx.chatpg.title') %></span>
+    <b><%= local_digits(rooms.size) %></b>
   </div>
-  <div class="bk-chat-list-scroll" style="max-height:200px; overflow-y:auto;">
-    <% chat_rooms&.each do |chat_room| %>
-      <% profile = chat_room.connected_profile(current_active_profile) %>
-      <% next unless profile %>
-      <%= render 'messages/single_chat_profile', profile: profile, chat_room: chat_room %>
+  <% if rooms.size > 4 %>
+    <div class="bk-chat-list__search">
+      <i class="fas fa-search"></i>
+      <input type="search" placeholder="<%= t('bkx.chatpg.search') %>" oninput="bkChatFilter(this.value)" aria-label="<%= t('bkx.chatpg.search') %>">
+    </div>
+  <% end %>
+  <div class="bk-chat-list-scroll">
+    <% rooms.each do |chat_room| %>
+      <%= render 'messages/single_chat_profile', profile: chat_room.connected_profile(current_active_profile), chat_room: chat_room %>
     <% end %>
   </div>
 </div>
+<script>
+  function bkChatFilter(q) {
+    q = (q || '').toLowerCase().trim();
+    document.querySelectorAll('.bk-chat-list .bk-chat-card').forEach(function (c) {
+      c.style.display = !q || (c.getAttribute('data-chat-search') || '').indexOf(q) !== -1 ? '' : 'none';
+    });
+  }
+</script>

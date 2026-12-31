@@ -1,55 +1,33 @@
 <% message = chat_room&.messages&.last %>
 <% unread = chat_room && current_active_profile ? chat_room.unread_count_for(current_active_profile) : 0 %>
-<%# The whole card opens the chat; links and buttons inside it (View Profile, the menu) keep their own action %>
-<div class="bk-chat-card" data-chat-href="<%= profile_message_path(profile) %>" role="link" tabindex="0"
-     style="padding:10px 12px; border-bottom:0.5px solid #FAC775; background:<%= unread > 0 ? '#FFF8E7' : '#fff' %>; cursor:pointer; position:relative;">
-  <div style="display:flex; align-items:flex-start; gap:10px;">
-    <div style="flex-shrink:0;">
-      <%= render 'shared/chat_profile_photo', profile: profile %>
-    </div>
-    <div style="flex:1; min-width:0;">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:6px;">
-        <%= link_to profile_info_marriage_profile_path(profile), title: t('chat.view_profile'), style: "font-size:14px; font-weight:700; min-width:0; overflow-wrap:anywhere; color:#854F0B; text-decoration:none;" do %>
-          <%= profile&.unique_id %><% if (made_by = created_by_label(profile.user)).present? %><span style="display:block; font-size:11px; font-weight:500; color:#8a7a66; margin-top:1px;"><%= made_by %></span><% end %>
-          <% if profile.verified %>
-            <i class="fas fa-check-circle" style="color:#FFB627; font-size:10px;"></i>
-          <% end %>
-        <% end %>
-        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:2px;">
-          <%= render 'shared/profile_actions', profile: profile %>
-          <small style="color:#b5a68f; font-size:10px; white-space:nowrap;"><%= message.present? ? format_date_chat(message.created_at) : '' %></small>
-        </div>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px;">
-        <% if match_percent(profile).to_i > 0 %>
-          <span style="background:#FFB627; color:#412402; font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; white-space:nowrap;"><%= local_digits(match_percent(profile)) %>%</span>
-        <% end %>
-        <span style="background:#FFF3CC; color:#854F0B; font-size:11px; padding:2px 7px; border-radius:5px; white-space:nowrap;"><%= years_label(profile.age) %></span>
-        <span style="background:#FFF3CC; color:#854F0B; font-size:11px; padding:2px 7px; border-radius:5px; white-space:nowrap;"><%= local_digits(profile.height_ft) %>'<%= local_digits(profile.height_inch) %>"</span>
-        <span style="background:#FFF3CC; color:#854F0B; font-size:11px; padding:2px 7px; border-radius:5px; white-space:nowrap;"><i class="fas fa-map-marker-alt" style="font-size:9px;"></i> <%= district_label(profile&.hometown) %></span>
-      </div>
+<% last_seen = profile.user.last_seen_at || profile.user.last_sign_in_at; days_ago = last_seen ? ((Time.now - last_seen) / 86400).to_i : nil %>
+<% active = @chat_room && chat_room && @chat_room.id == chat_room.id %>
+<% preview = message ? "#{message.sender_id == current_active_profile.id ? t('chat.you') + ': ' : ''}#{message.body.to_s.squish}" : '' %>
+<%# The whole card opens the chat; links and buttons inside it (the photo, the menu) keep their own action %>
+<div class="bk-chat-card<%= ' is-unread' if unread > 0 %><%= ' is-active' if active %>" data-chat-href="<%= profile_message_path(profile) %>" role="link" tabindex="0"
+     data-chat-search="<%= [profile.unique_id, district_label(profile&.hometown)].join(' ').downcase %>">
+  <span class="bk-chat-card__photo">
+    <%= render 'shared/chat_profile_photo', profile: profile %>
+    <i class="bk-chat-card__dot bk-chat-card__dot--<%= days_ago && days_ago < 1 ? 'on' : (days_ago && days_ago < 7 ? 'recent' : 'off') %>"
+       title="<%= days_ago.nil? ? t('chat.inactive') : (days_ago < 1 ? t('chat.active_today') : (days_ago < 7 ? t('chat.active_days_ago', days: local_digits(days_ago)) : t('chat.inactive'))) %>"></i>
+  </span>
+  <span class="bk-chat-card__main">
+    <span class="bk-chat-card__top">
+      <strong class="bk-chat-card__id"><%= profile&.unique_id %><% if profile.verified %> <i class="fas fa-check-circle"></i><% end %></strong>
+      <small class="bk-chat-card__time"><%= message.present? ? format_date_chat(message.created_at) : '' %></small>
+    </span>
+    <span class="bk-chat-card__facts">
+      <% if match_percent(profile).to_i > 0 %><b><%= local_digits(match_percent(profile)) %>%</b><% end %>
+      <%= years_label(profile.age) %> · <%= local_digits(profile.height_ft) %>'<%= local_digits(profile.height_inch) %>" · <%= district_label(profile&.hometown) %>
+    </span>
+    <span class="bk-chat-card__bottom">
+      <span class="bk-chat-card__preview"><%= preview.presence || created_by_label(profile.user) %></span>
       <% if unread > 0 %>
-      <div style="display:flex; align-items:center; gap:6px; margin-top:4px;">
-          <span class="bk-new-message" style="display:inline-flex; align-items:center; gap:5px; background:#FFB627; color:#412402; font-size:11px; font-weight:700; padding:3px 10px; border-radius:20px; white-space:nowrap;">
-            <i class="fas fa-envelope" style="font-size:9px;"></i>
-            <%= unread == 1 ? 'New message' : "#{unread > 99 ? '99+' : unread} new messages" %>
-          </span>
-      </div>
+        <span class="bk-new-message" title="<%= unread == 1 ? 'New message' : "#{unread} new messages" %>"><%= local_digits(unread > 99 ? '99+' : unread) %></span>
       <% end %>
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:4px;">
-        <% last_seen = profile.user.last_seen_at || profile.user.last_sign_in_at; days_ago = last_seen ? ((Time.now - last_seen) / 86400).to_i : nil %>
-        <span style="display:inline-flex; align-items:center; gap:4px; font-size:11px; color:#8a7a66; white-space:nowrap;">
-          <span style="width:7px; height:7px; border-radius:50%; background:<%= days_ago && days_ago < 1 ? '#21BA45' : (days_ago && days_ago < 7 ? '#FFB627' : '#ccc') %>; display:inline-block;"></span>
-          <%= days_ago.nil? ? t('chat.inactive') : (days_ago < 1 ? t('chat.active_today') : (days_ago < 7 ? t('chat.active_days_ago', days: local_digits(days_ago)) : t('chat.inactive'))) %>
-        </span>
-        <%= link_to profile_info_marriage_profile_path(profile),
-                    target: '_blank',
-                    style: "font-size:11px; background:#FFB627; color:#412402; border-radius:999px; padding:4px 12px; text-decoration:none; font-weight:700; white-space:nowrap; flex-shrink:0;" do %>
-          <%= t('chat.view_profile') %>
-        <% end %>
-      </div>
-    </div>
-  </div>
+    </span>
+  </span>
+  <span class="bk-chat-card__menu"><%= render 'shared/profile_actions', profile: profile %></span>
 </div>
 <% unless @bk_chat_card_script %>
   <% @bk_chat_card_script = true %>
