@@ -4,10 +4,14 @@
   <div class="bk-mhero">
     <%# Marked "load first" (the biggest thing on a phone screen). Computers, which do not
         show this part, get an empty dot. %>
-    <picture class="bk-mhero__photo">
-      <source media="(min-width: 701px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-      <img src="<%= asset_path('header-image_mobile.webp') %>" alt="" fetchpriority="high" decoding="async" width="418" height="680">
-    </picture>
+    <%# The whole photo is shown (never cropped); a soft blurred copy fills the space at the sides %>
+    <div class="bk-mhero__frame">
+      <span class="bk-mhero__blur" style="background-image:url('<%= asset_path('header-image_mobile.webp') %>')" aria-hidden="true"></span>
+      <picture class="bk-mhero__photo">
+        <source media="(min-width: 701px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+        <img src="<%= asset_path('header-image_mobile.webp') %>" alt="" fetchpriority="high" decoding="async" width="418" height="680">
+      </picture>
+    </div>
     <div class="bk-mhero__body">
       <h1 class="bk-hero-promise"><%= t('bkx.hero_title') %></h1>
       <p class="bk-hero-sub"><%= t('bkx.hero_sub') %></p>

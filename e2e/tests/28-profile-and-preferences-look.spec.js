@@ -58,3 +58,20 @@ test('assisted service page shows the new design', async ({ page }) => {
   await page.reload();
   await snap(page, 'ASPHONE');
 });
+
+// Phone home: whole photo, headline, search with "Show my matches" and "Register free" on one screen
+for (const [label, height] of [['HOMEBROWSER', 664], ['HOMEAPP', 780]]) {
+  test(`phone home fits one screen (${label})`, async ({ browser, baseURL }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height }, isMobile: true, hasTouch: true, baseURL, ignoreHTTPSErrors: true });
+    const page = await ctx.newPage();
+    await page.goto('/?locale=en');
+    const go = page.locator('.bk-mhero .bk-lookfor__go');
+    const join = page.locator('.bk-mhero .bk-hero-join');
+    await expect(go).toBeVisible();
+    const box = await join.boundingBox();
+    expect(box.y + box.height).toBeLessThanOrEqual(height);
+    const shot = await page.screenshot({ type: 'jpeg', quality: 60 });
+    console.log(`PREVIEW-${label} ${shot.toString('base64')} END-PREVIEW`);
+    await ctx.close();
+  });
+}

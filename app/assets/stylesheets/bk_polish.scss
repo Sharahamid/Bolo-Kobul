@@ -1035,17 +1035,29 @@ body.bk-menu-open .sidebar {
 .bk-pricing-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; margin-left: auto; margin-right: auto; }
 @media (max-width: 700px) { .bk-pricing-grid--two { grid-template-columns: minmax(0, 1fr); } }
 
-/* Phone home: photo, headline, search and "Register free" all fit on one screen */
+/* Phone home: photo, headline, search and "Register free" all fit on one screen.
+   The photo area takes whatever height is left on the screen (svh = the screen
+   without the browser's own bars) and shows the whole photo, never cropped. */
+.bk-mhero__frame { position: relative; overflow: hidden; background: #2E1901; }
+.bk-mhero__blur { position: absolute; inset: -24px; background-size: cover; background-position: center; filter: blur(18px) brightness(.85); transform: scale(1.1); }
+.bk-mhero .bk-hero-join, .mobile-registration .bk-mhero .bk-hero-join { text-shadow: none !important; }
 @media (max-width: 700px) {
-  .bk-mhero__photo img { height: 24vh; min-height: 140px; max-height: 210px; object-position: center 30%; }
-  .bk-mhero__body { margin-top: -18px; padding: 16px 14px 14px; border-radius: 20px 20px 0 0; }
-  .bk-mhero .bk-hero-promise { font-size: 20px !important; line-height: 1.22; margin-bottom: 4px !important; max-width: 290px; }
-  .bk-mhero .bk-hero-sub { font-size: 11.5px !important; margin-bottom: 10px !important; }
-  .bk-mhero .bk-lookfor { padding: 12px 12px 14px; border-radius: 14px; }
+  .bk-mhero__photo { position: relative; z-index: 1; display: flex; justify-content: center; }
+  .bk-mhero__photo img { width: auto; max-width: 100%; height: clamp(130px, calc(100vh - 430px), 320px); height: clamp(130px, calc(100svh - 430px), 320px);
+    min-height: 0; max-height: none; object-fit: contain; object-position: center; }
+  .bk-mhero__body { position: relative; z-index: 2; margin-top: -16px; padding: 14px 14px 12px; border-radius: 20px 20px 0 0; }
+  .bk-mhero .bk-hero-promise { font-size: 19px !important; line-height: 1.22; margin-bottom: 3px !important; max-width: 300px; }
+  .bk-mhero .bk-hero-sub { font-size: 11px !important; margin-bottom: 10px !important; }
+  .bk-mhero .bk-lookfor { padding: 12px 12px 12px; border-radius: 14px; }
+  /* Two rows of two: "Looking for" next to "Aged", then "Religion" next to "Living in" */
   .bk-mhero .bk-lookfor__form { gap: 8px 10px; }
+  .bk-mhero .bk-lookfor__field:first-child, .bk-mhero .bk-lookfor__ages { grid-column: auto; }
   .bk-mhero .bk-lookfor__field { gap: 2px; }
   .bk-mhero .bk-lookfor__field label { font-size: 11.5px; }
-  .bk-mhero .bk-lookfor__field select { height: 38px; font-size: 13.5px; border-radius: 9px; }
+  .bk-mhero .bk-lookfor__field select { height: 38px; font-size: 13.5px; border-radius: 9px; padding-left: 10px; padding-right: 22px; background-position: right 6px center; }
+  .bk-mhero .bk-lookfor__agepair { gap: 4px; }
+  .bk-mhero .bk-lookfor__agepair select { min-width: 0; padding-left: 8px; padding-right: 18px; }
+  .bk-mhero .bk-lookfor__agepair span { font-size: 12px; }
   .bk-mhero .bk-lookfor__go { height: 42px; font-size: 15px; margin-top: 2px; }
   .bk-mhero .bk-hero-join { margin-top: 10px; font-size: 13px; }
 }
