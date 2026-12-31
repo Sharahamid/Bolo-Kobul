@@ -216,3 +216,13 @@ test('requests, favorites and who viewed you show the new design', async ({ page
   await expect(page.locator('.bkp-only, .bkp-only-tag').first()).toBeVisible();
   await snap(page, 'VIEWED');
 });
+
+// Profile menu fits a short screen and Log out stays visible
+test('profile menu shows Log out on a short screen', async ({ page }) => {
+  await login(page, 'bob@example.com');
+  await page.setViewportSize({ width: 1280, height: 640 });
+  await page.goto('/users/notifications?locale=en');
+  await page.locator('.navbar #navbarDropdownMenuLink:has(img)').click();
+  await expect(page.locator('.dashboard-nav .bk-nav-logout')).toBeInViewport();
+  await snap(page, 'MENUSHORT');
+});

@@ -127,6 +127,18 @@
     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
       <%= image_tag current_active_profile.present? && current_active_profile.profile_image.present? ? current_active_profile.profile_image.url(:header_small_thumb) : 'bk.png', width: '21', height: '21', class: 'rounded-circle' %>
     </a>
+    <%# Fits the screen: compact rows, scrolls if still too tall, Log out always visible at the bottom %>
+    <style>
+      .dashboard-nav { max-height: calc(100vh - 90px); overflow-y: auto; padding: 6px 0 0 !important; border-radius: 16px !important; border: 1px solid #F1E6C8 !important;
+        box-shadow: 0 16px 36px rgba(65,36,2,.16) !important; min-width: 240px; }
+      .dashboard-nav .dropdown-item { padding: 4px 14px !important; font-size: 13.5px; color: #412402; }
+      .dashboard-nav .dropdown-item .p-1 { padding: 3px 0 !important; }
+      .dashboard-nav .dropdown-item i { color: #C99A16; width: 18px; text-align: center; }
+      .dashboard-nav .dropdown-item:hover { background: #FFF8E6; }
+      .dashboard-nav .bk-nav-logout { position: sticky; bottom: 0; background: #fff; border-top: 1px solid #F1E6C8; margin-top: 4px; padding-top: 8px !important; padding-bottom: 8px !important; color: #B42318 !important; font-weight: 700; }
+      .dashboard-nav .bk-nav-logout i { color: #B42318; }
+      .dashboard-nav .bk-nav-logout:hover { background: #FDF0EE; }
+    </style>
     <div class="dropdown-menu dashboard-nav" aria-labelledby="navbarDropdownMenuLink">
 
       <%= link_to root_path, class: 'dropdown-item' do %>
@@ -278,7 +290,7 @@
           </div>
         </div>
       <% end %>
-      <%= link_to destroy_user_session_path, method: :delete, class: 'dropdown-item' do %>
+      <%= link_to destroy_user_session_path, method: :delete, class: 'dropdown-item bk-nav-logout' do %>
         <div class="col-12 p-1">
           <div class="row">
             <div class="col-2 p-0">
