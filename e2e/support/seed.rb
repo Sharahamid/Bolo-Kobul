@@ -72,6 +72,16 @@ Ad.where("title LIKE 'E2E %'").destroy_all
   ad.save!
 end
 
+# Two assisted services, written the way Admin's editor saves them
+AssistedService.where("name LIKE 'E2E %'").destroy_all
+service = AssistedService.create!(name: 'E2E Personalized Matchmaking', page_title: 'Personalized Matchmaking Services', price: 100_000, display_order: 1,
+  page_content: '<p>Enjoy a service made just for you. From the moment you join, we help you set up your profile and connect with the right people.</p>' \
+                '<p><strong>1. Profile Setup</strong><br>We help you create a clear and attractive profile that shows who you are.</p>' \
+                '<p><strong>2. Managing Opportunities</strong><br>Your matchmaker shortlists suitable profiles and arranges introductions.</p>' \
+                '<ul><li>Dedicated matchmaker</li><li>Verified badge</li></ul>')
+AssistedService.create!(name: 'E2E Profile Verification', page_title: 'Profile Verification', price: 2_000, display_order: 2,
+  page_content: '<p>We check your identity documents and add a Verified badge.</p>')
+
 admin = AdminUser.find_or_initialize_by(email: 'admin@example.com')
 admin.password = admin.password_confirmation = PASSWORD
 admin.role = 'super_admin' if admin.respond_to?(:role=)
@@ -82,6 +92,6 @@ puts({
              dave: dave_profile.slug, erin: erin_profile.slug },
   unique_ids: { carol: carol_profile.unique_id, erin: erin_profile.unique_id },
   bob_family_member_id: bob_family.id, bob_academic_information_id: bob_education.id,
-  alice_user_slug: alice.slug,
+  alice_user_slug: alice.slug, assisted_service_id: service.id,
   password: PASSWORD, admin: admin.email
 }.to_json)

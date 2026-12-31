@@ -44,3 +44,17 @@ test('how it works page shows the three Kobul journey', async ({ page }) => {
   await page.reload();
   await snap(page, 'HOWPHONE');
 });
+
+// Assisted service page: hero, numbered sections, purchase card and other services
+test('assisted service page shows the new design', async ({ page }) => {
+  const { assisted_service_id } = seed();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`/assisted_services/${assisted_service_id}?locale=en`);
+  await expect(page.locator('.bk-as-hero h1')).toHaveText('Personalized Matchmaking Services');
+  await expect(page.locator('.bk-as-num')).toHaveCount(2);
+  await expect(page.locator('.bk-as-other')).toHaveCount(1);
+  await snap(page, 'ASCOMPUTER');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await snap(page, 'ASPHONE');
+});

@@ -326,6 +326,22 @@ en:
       listings: "listings"
 
     service:
+
+      eyebrow: "Assisted Service"
+
+      chip1: "Personal matchmaker"
+
+      chip2: "Verified badge"
+
+      chip3: "Private and confidential"
+
+      one_time: "One-time payment"
+
+      questions: "Questions? Write to"
+
+      others: "Other assisted services"
+
+      see: "See details"
       by_team: "Professional assistance by the Bolo Kobul team"
       price: "Service Price"
       secure: "Secure payment · Instant activation"
