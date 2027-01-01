@@ -25,7 +25,9 @@ RULES = [
   [/আর#{S}একে#{S}অপরের#{S}বাকি#{S}ছবি#{S}ও#{S}পরিবারের#{S}সদস্যদের#{S}নাম#{S}দেখতে#{S}পান।/,
    'আর একে অপরের বাকি ছবি ও প্রতিষ্ঠানের নাম দেখতে পান। ঠিকানা ও পরিবারের সদস্যদের নাম কখনো দেখানো হয় না।'],
   [/আর#{S}একে#{S}অপরের#{S}বাকি#{S}ছবি,#{S}প্রতিষ্ঠানের#{S}নাম#{S}ও#{S}পরিবারের#{S}সদস্যদের#{S}নাম#{S}দেখতে#{S}পান।/,
-   'আর একে অপরের বাকি ছবি ও প্রতিষ্ঠানের নাম দেখতে পান। ঠিকানা ও পরিবারের সদস্যদের নাম কখনো দেখানো হয় না।']
+   'আর একে অপরের বাকি ছবি ও প্রতিষ্ঠানের নাম দেখতে পান। ঠিকানা ও পরিবারের সদস্যদের নাম কখনো দেখানো হয় না।'],
+  # Search filters by present location (city), not by address
+  [/পেশা#{S}ও#{S}বর্তমান#{S}ঠিকানার#{S}মতো/, 'পেশা ও বর্তমান অবস্থানের (শহর) মতো']
 ].freeze
 
 # Sentences that may still need hand wording after the rules above
@@ -37,7 +39,7 @@ LOOK = [
 ].freeze
 
 # Sentences already worded the new way are not listed again
-DONE_WORDING = /never shown|কখনো দেখানো হয় না|email address|ই-মেইল ঠিকানা|ইমেইল ঠিকানা|IP address/i
+DONE_WORDING = /never shown|কখনো দেখানো হয় না|e-?mail address|ই-?মেইল|@bolokobul\.com|IP\)? address|আইপি|notification address|নোটিফিকেশন ঠিকানা|ঠিকানা মুছে|its address|Iqbal Road|ইকবাল রোড|home address|বাসার ঠিকানা|আপনার ঠিকানা চা|Asks for your addres|internet address|তার ঠিকানা আমরা|mailing address|full addresses in it|বর্তমান অবস্থানের/i
 
 MODELS = [Faq, TermsOfUse, PrivacyPolicy, PrecautionaryMeasure, About].freeze
 apply = ENV['APPLY'] == '1'
