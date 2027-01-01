@@ -337,7 +337,7 @@
       var multi = { noneSelectedText: none, doneButton: true, doneButtonText: <%= raw t('preference.done').to_json %>,
                     liveSearchPlaceholder: <%= raw t('preference.search').to_json %> };
       var districts = '#pref_hometown_select, #pref_except_hometown_select, #pref_present_location_select';
-      $(districts).selectpicker($.extend({}, multi, { liveSearch: true }));
+      $(districts).selectpicker($.extend({}, multi, { liveSearch: true, liveSearchNormalize: true }));
       $('.selectpicker[multiple]').not(districts).selectpicker(multi);
     })();
     $('.selectpicker:not([multiple])').selectpicker({ noneSelectedText: <%= raw t('preference.nothing_selected').to_json %> });

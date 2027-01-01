@@ -123,7 +123,8 @@ module LocaleHelper
 
   # District dropdown options; English names stay exactly as stored
   def district_options(names)
-    names.map { |name| [I18n.locale == :bn ? district_label(name) : name, name] }
+    # data-tokens: the English name too, so a search box finds "Khulna" on the Bangla site
+    names.map { |name| [I18n.locale == :bn ? district_label(name) : name, name, { 'data-tokens' => name }] }
   end
 
   # Number options such as heights (feet, inches) with Bangla digits in Bangla

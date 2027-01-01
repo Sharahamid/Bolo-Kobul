@@ -146,3 +146,47 @@ test('addresses and family names stay private', async ({ page, browser, baseURL 
   expect(mine).toContain('Bob Test Senior');
   await ctx.close();
 });
+
+// City and country fields: type to search, best matches first
+test('city and country fields search as you type', async ({ page }) => {
+  const { members } = seed();
+  await login(page, 'carol@example.com');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`/marriage_profiles/${members.carol}/search_page?locale=en`);
+  const form = page.locator('#bk-search-form');
+
+  // Home town: "khu" puts Khulna first; choosing it sets the real field
+  const town = form.locator('select[name="hometown"]').locator('xpath=preceding-sibling::input[contains(@class,"bkps-input")]');
+  await town.click();
+  await town.fill('khu');
+  const first = form.locator('.bkps-list.open li').first();
+  await expect(first).toHaveText('Khulna');
+  await snap(page, 'PLACESEARCH');
+  await first.click();
+  await expect(form.locator('select[name="hometown"]')).toHaveValue('Khulna');
+  await expect(town).toHaveValue('Khulna');
+
+  // Abroad: pick the country by typing, then the city box suggests that country's cities
+  await town.fill('outside');
+  await town.press('Enter');
+  await expect(form.locator('select[name="hometown"]')).toHaveValue('Outside Bangladesh');
+  const country = form.locator('select[name="hometown_country"]').locator('xpath=preceding-sibling::input[contains(@class,"bkps-input")]');
+  await expect(country).toBeVisible();
+  await country.click();
+  await country.fill('cana');
+  await country.press('Enter');
+  await expect(form.locator('select[name="hometown_country"]')).toHaveValue('Canada');
+  const city = form.locator('input[name="hometown_city"]');
+  await city.fill('tor');
+  await expect(form.locator('.bkps-list.open li').first()).toHaveText('Toronto');
+  await snap(page, 'CITYSEARCH');
+  await city.press('Enter');
+  await expect(city).toHaveValue('Toronto');
+
+  // Bangla site: typing the English name still finds the district
+  await page.goto(`/marriage_profiles/${members.carol}/search_page?locale=bn`);
+  const townBn = page.locator('#bk-search-form select[name="hometown"]').locator('xpath=preceding-sibling::input[contains(@class,"bkps-input")]');
+  await townBn.click();
+  await townBn.fill('dhak');
+  await expect(page.locator('#bk-search-form .bkps-list.open li').first()).toHaveText('ঢাকা');
+});
