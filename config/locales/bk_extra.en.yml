@@ -195,7 +195,7 @@ en:
       strangers: "No messages from strangers"
       strangers_text: "Chat opens only after a Kobul is accepted"
       photos: "Photos stay private"
-      photos_text: "Your other photos, family names and company open only after you accept a Kobul"
+      photos_text: "Your other photos and company name open only after you accept a Kobul. Your address and family members' names are never shown"
       contact: "Your number stays hidden"
       contact_text: "Phone numbers are never shown — share yours only when you're ready"
 
@@ -272,6 +272,9 @@ en:
       wa_button: "Share with a parent on WhatsApp"
       wa_note: "Private link: it opens only for logged-in members."
       wa_text: "Assalamu alaikum, please have a look at this profile on Bolo Kobul (Profile ID: %{id}). Log in to view it: %{url}"
+    private:
+      address: "Only you can see this. Other members see only your city and country."
+      family_name: "Only you can see family members' names. They are never shown to other members."
     how:
       eyebrow: "The 3 Kobul journey"
       start_title: "Getting started"
@@ -301,7 +304,7 @@ en:
         s4_title: "1st Kobul — Kobul to Talk"
         s4_text: "Like someone? Send them a Kobul. It uses %{b1}, held until they reply. It is used if they decline, and comes back if you cancel or it expires unanswered."
         s5_title: "Kobul accepted — chat opens"
-        s5_text: "Accepting uses %{b1} from them too. Once they accept, a private chat opens straight away, and you can see each other's other photos, company name and family members' names."
+        s5_text: "Accepting uses %{b1} from them too. Once they accept, a private chat opens straight away, and you can see each other's other photos and company name."
         s6_title: "Get to know each other"
         s6_text: "Chat safely on Bolo Kobul. Names and phone numbers stay hidden — share your number only when you trust each other."
         s7_title: "2nd Kobul — Kobul to Commit"
@@ -501,7 +504,7 @@ en:
       send1:
         title: "Send a Kobul to %{id}?"
         back: "↩️ You get it back if you cancel or it expires unanswered (not if they decline)"
-        then: "💬 If they accept, a private chat opens and you can see each other's other photos and family names"
+        then: "💬 If they accept, a private chat opens and you can see each other's other photos"
         ok: "Send Kobul"
       send2:
         title: "Ask %{id} to chat?"
@@ -511,7 +514,7 @@ en:
       accept1:
         title: "Accept %{id}'s Kobul?"
         back: "↩️ Not ready? You can decline instead, at no cost"
-        then: "💬 A private chat opens, and you can see each other's other photos and family names"
+        then: "💬 A private chat opens, and you can see each other's other photos"
         ok: "Accept and chat"
       accept2:
         title: "Accept %{id}'s chat request?"
@@ -522,7 +525,7 @@ en:
     bf_help:
       title: "What are butterflies? 🦋"
       l1: "Butterflies are how you send and accept Kobuls on Bolo Kobul."
-      l2: "A Kobul uses %{n1}. If they accept, a private chat opens and you can see each other's other photos and family names. It is used if they decline, and comes back if you cancel or it expires unanswered."
+      l2: "A Kobul uses %{n1}. If they accept, a private chat opens and you can see each other's other photos. It is used if they decline, and comes back if you cancel or it expires unanswered."
       l3: "Accepting a Kobul uses butterflies too. Chatting has no extra cost."
       l4: "Balance = butterflies you can use now. In process = butterflies on hold for Kobuls waiting for a reply."
       l5: "Members who register for themselves (Self) get %{free} free butterflies."

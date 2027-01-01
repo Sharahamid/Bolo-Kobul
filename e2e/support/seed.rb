@@ -43,8 +43,10 @@ ChatFriendship.create!(marriage_profile_id: erin_profile.id, chat_friend_id: dav
 # Records on Bob's profile, used to check other members can't change them
 bob_family = bob_profile.family_members.create!(
   name: 'Bob Test Senior', relation: FamilyMember.relations.keys.first,
-  occupation: :business, residence_type: :owned
+  occupation: :business, residence_type: :owned, permanent_address: 'E2E Village Secret Road'
 )
+# Private details: only Bob may ever see these
+bob_profile.update_columns(present_address: 'House 12, E2E Secret Lane')
 bob_education = bob_profile.academic_informations.create!(degree: 'BSc', institution: 'Test University')
 
 # Alice and Bob are already connected so they can chat

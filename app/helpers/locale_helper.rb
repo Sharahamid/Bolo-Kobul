@@ -50,6 +50,19 @@ module LocaleHelper
     I18n.t("districts.#{name.to_s.downcase.gsub(/[^a-z]+/, '_').delete_suffix('_')}", default: name.to_s)
   end
 
+  # A place as other members see it: "City, Country" only, never a street address.
+  # In Bangladesh that is "District, Bangladesh"; abroad, the city and country given.
+  def place_label(district, abroad_city, abroad_country)
+    return '' if district.blank?
+
+    if district.to_s == 'Outside Bangladesh'
+      parts = [abroad_city.to_s.strip.presence, abroad_country.to_s.strip.presence].compact
+      parts.any? ? parts.join(', ') : t('bkx.wizard.outside_bd', default: 'Outside Bangladesh')
+    else
+      [district_label(district), t('districts.bangladesh', default: I18n.locale == :bn ? 'বাংলাদেশ' : 'Bangladesh')].join(', ')
+    end
+  end
+
   # Occupation names, e.g. "private_service" => "Private Service / Corporate"
   def occupation_label(name)
     return '' if name.blank?

@@ -50,6 +50,7 @@
                         style: "width: 100%",
                         rows: 3,
                         required: true %>
+        <small class="bk-private-note">🔒 <%= t('bkx.private.address') %></small>
         <small class="text-danger"> <%= f.object.errors[:present_address].present? ? f.object.errors.full_messages_for(:present_address).first : '' %> </small>
       </div>
 

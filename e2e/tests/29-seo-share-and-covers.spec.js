@@ -124,3 +124,25 @@ test('a cancelled Kobul returns the butterfly once only', async ({ page }) => {
   expect(after.held).toBe(0);
   expect(after.balance).toBe(before.balance + before.held); // back once, not twice
 });
+
+// Full addresses and family members' names are private: other members never see them,
+// not even after a Kobul is accepted (Alice and Bob are connected). Bob still sees his own.
+test('addresses and family names stay private', async ({ page, browser, baseURL }) => {
+  const { members } = seed();
+  await login(page, 'alice@example.com');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`/marriage_profiles/${members.bob}/profile_info?locale=en`);
+  const html = await page.content();
+  expect(html).not.toContain('E2E Secret Lane');
+  expect(html).not.toContain('E2E Village Secret Road');
+  expect(html).not.toContain('Bob Test Senior');
+
+  const ctx = await browser.newContext({ baseURL, ignoreHTTPSErrors: true });
+  const own = await ctx.newPage();
+  await login(own, 'bob@example.com');
+  await own.goto(`/marriage_profiles/${members.bob}/profile_info?locale=en`);
+  const mine = await own.content();
+  expect(mine).toContain('E2E Secret Lane');
+  expect(mine).toContain('Bob Test Senior');
+  await ctx.close();
+});

@@ -64,7 +64,7 @@
               <tr>
                 <td> <%= t('profile.basic.hometown') %></td>
                 <td>:</td>
-                <td> <%= marriage_profile.hometown.present? ? district_label(marriage_profile&.hometown) : '' %></td>
+                <td> <%= place_label(marriage_profile.hometown, marriage_profile.hometown_city, marriage_profile.hometown_country) %></td>
               </tr>
             <% end %>
 
@@ -72,10 +72,11 @@
               <tr>
                 <td> <%= t('profile.basic.present_location') %></td>
                 <td>:</td>
-                <td><%= marriage_profile.present_location.present? ? district_label(marriage_profile&.present_location) : '' %></td>
+                <td><%= place_label(marriage_profile.present_location, marriage_profile.present_location_city, marriage_profile.present_location_country) %></td>
               </tr>
             <% end %>
 
+            <%# The full address is private: other members see only the city and country above %>
             <% if current_active_profile.id == marriage_profile.id %>
               <tr>
                 <td> <%= t('profile.basic.present_address') %></td>

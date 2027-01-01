@@ -58,7 +58,8 @@
               <div class="d-sm-flex flex-sm-row info-alignment">
                 <table class=" flex-fill pr-3 table table-borderless table-responsive">
                   <tbody>
-                  <% if bk_connected_with?(marriage_profile) %>
+                  <%# Family members' names and addresses are kept private: only the member sees them %>
+                  <% if marriage_profile.id == current_active_profile.id %>
                   <tr>
                     <td> <%= t('profile.family.name') %></td>
                     <td>:</td>
@@ -88,7 +89,8 @@
                     <td><%= family_member.residence_type.present? ? enum_label(:family_member, :residence_type, family_member.residence_type) : '' %> </td>
                   </tr>
 
-                  <% if bk_connected_with?(marriage_profile) %>
+                  <%# Family members' names and addresses are kept private: only the member sees them %>
+                  <% if marriage_profile.id == current_active_profile.id %>
                   <tr>
                     <td> <%= t('profile.family.permanent_address') %></td>
                     <td>:</td>

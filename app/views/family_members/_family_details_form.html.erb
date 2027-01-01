@@ -5,6 +5,7 @@
       <div class="form-group">
         <%= f.text_field :name, placeholder: t('section_form.name_req'), required: true, class: 'form-control sign_up-input-field' %>
         <small class="text-danger"> <%= f.object.errors[:name].present? ? f.object.errors.full_messages_for(:name).first : '' %> </small>
+        <small class="bk-private-note">🔒 <%= t('bkx.private.family_name') %></small>
       </div>
       <div class="form-group">
         <%= f.select :occupation, FamilyMember::occupations.map { |k, v| [I18n.t("occupations.#{k}", default: FamilyMember::FAMILY_OCCUPATION_LABELS[k] || k.humanize), k] },
@@ -57,6 +58,7 @@
                         title: t('section_form.permanent_address'), data: {toggle: 'tooltip', placement: 'top'},
                         class: 'form-control sign_up-input-field' %>
         <small class="text-danger"> <%= f.object.errors[:permanent_address].present? ? f.object.errors.full_messages_for(:permanent_address).first : '' %> </small>
+        <small class="bk-private-note">🔒 <%= t('bkx.private.address') %></small>
       </div>
     </div>
   </div>

@@ -84,7 +84,7 @@ module MarriageProfilesHelper
   end
 
   # The signed-in member may see private details of this profile: it is their own, or a
-  # Kobul between them was accepted (the other photos, company name, family names/addresses)
+  # Kobul between them was accepted (the other photos and company name)
   def bk_connected_with?(profile)
     me = current_active_profile
     return false unless me && profile
