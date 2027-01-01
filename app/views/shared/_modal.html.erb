@@ -101,3 +101,10 @@
   }
   .bk-private-note { display:block; margin-top:5px; font-size:12px; color:#6b5a3e; line-height:1.4; }
 </style>
+<% if params[:login].present? && !user_signed_in? %>
+<script>
+  // Opened from a link that needs a login (an email button, an SMS link): show the login
+  // box straight away; after logging in the member goes on to the page they wanted
+  bkReady(function () { $('#loginModal').modal('show'); });
+</script>
+<% end %>

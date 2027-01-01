@@ -869,8 +869,8 @@ en:
     team: The Bolo Kobul Team
     kobul1_sent:
       title: Your Kobul is on its way!
-      p1: Your Kobul has been sent successfully! The other person can now view your profile and respond.
-      p2: We will notify you as soon as they respond. Keep your fingers crossed!
+      p1: "Your Kobul has been sent! They can now look at your profile and accept or decline."
+      p2: "It stays open for %{days} days, and we'll let you know as soon as they reply. If there is no reply in time, your butterfly comes back to you."
       tip: While you wait, why not explore more profiles and send more Kobuls to increase your chances of finding the right match?
       button: Browse More Profiles
     tip: 'Tip:'
@@ -878,12 +878,12 @@ en:
       title: A Kobul is waiting for your answer
       p1: Someone sent you a Kobul a few days ago and is still waiting to hear from you. It expires in 2 days.
       p2: Have a look at their profile and accept or decline before then. If you do nothing, it closes on its own and they will not be able to reach you through it.
-      tip: Your privacy is always protected. No personal contact details are shared until both of you are ready.
+      tip: "Your privacy is always protected. Phone numbers, addresses and family members' names are never shown to other members."
     kobul1_received:
       title: Someone sent you a Kobul!
       p1: Exciting news! Someone on Bolo Kobul has noticed your profile and sent you a Kobul — a sign that they are interested in getting to know you better.
-      p2: Log in to your account to view their profile and decide if you would like to accept or decline. Take your time — there is no rush!
-      tip: Your privacy is always protected. No personal contact details are shared until both of you are ready.
+      p2: "Log in to see their profile and choose to accept or decline. You have %{days} days to reply."
+      tip: "Your privacy is always protected. Phone numbers, addresses and family members' names are never shown to other members."
     remember: 'Remember:'
     view_profile: View Their Profile
     kobul1_you_accepted:
@@ -1100,18 +1100,18 @@ en:
       button: Start Your Journey
       privacy: Your privacy is our priority.
       privacy_text: Your personal information is never shared with anyone without your permission. You are always in control.
-      help: If you have any questions or need help getting started, simply email to support@bolokobul.com. We are always here for you.
+      help: "If you have any questions or need help getting started, just email support@bolokobul.com. We are always here for you."
       friend: Friend
     reset:
       title: Reset your password
       p1: We received a request to reset the password for your Bolo Kobul account. Click the button below to set a new password.
       button: Reset My Password
-      expires_html: This link will expire in <strong>2 hours</strong> for your security.
+      expires_html: "This link will expire in <strong>%{hours} hours</strong> for your security."
       not_you_html: <strong style="color:#333333;">Did not request this?</strong> If you did not ask to reset your password, please ignore this email. Your password will remain unchanged. If you are concerned,
         contact us at %{email}
     weekly:
       complete: Complete my profile
-      privacy_html: <strong style="color:#333333;">Your privacy is protected.</strong> Your name and contact details are never shown to other members.
+      privacy_html: "<strong style=\"color:#333333;\">Your privacy is protected.</strong> Your name, phone number and address are never shown to other members."
       footer_html: You get this email every other week while you're away. %{unsubscribe}
       unsubscribe: Unsubscribe
     follow_html: Follow us &nbsp;&middot;&nbsp; Connect with us &nbsp;&middot;&nbsp; We are here for you

@@ -9,8 +9,12 @@ class Users::SessionsController < Devise::SessionsController
   # before_action :configure_sign_in_params, only: [:create]
 
   # GET /resource/sign_in
+  # There is no separate login page: the home page opens its login box (login=1). The
+  # page the member wanted (e.g. the dashboard from an email button) is remembered, so
+  # after logging in they go straight there.
   def new
-    redirect_to root_path
+    flash.keep
+    redirect_to root_path(login: 1)
   end
 
   # POST /resource/sign_in

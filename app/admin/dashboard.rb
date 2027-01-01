@@ -176,7 +176,7 @@ ActiveAdmin.register_page "Dashboard" do
         <div class="bk-stat">
           <div class="val">#{number_with_delimiter(kobul2_accepted)}</div>
           <div class="lbl">Open chats (pairs)</div>
-          <div class="sub">#{number_with_delimiter(kobul2_pending)} pending &nbsp;|&nbsp; #{number_with_delimiter(kobul2_total)} total sent</div>
+          <div class="sub">Members who can chat with each other</div>
         </div>
         <div class="bk-stat">
           <div class="val">৳#{number_with_delimiter(total_revenue.to_i)}</div>
@@ -187,11 +187,6 @@ ActiveAdmin.register_page "Dashboard" do
           <div class="val">#{number_with_delimiter(total_orders)}</div>
           <div class="lbl">Total orders</div>
           <div class="sub">Successful payments</div>
-        </div>
-        <div class="bk-stat">
-          <div class="val">#{number_with_delimiter(kobul2_total)}</div>
-          <div class="lbl">2nd Kobul pairs</div>
-          <div class="sub">#{kobul2_pending} pending &nbsp;|&nbsp; #{kobul2_accepted} accepted</div>
         </div>
         <div class="bk-stat">
           <div class="val #{open_tickets > 0 ? 'down' : 'up'}">#{open_tickets}</div>

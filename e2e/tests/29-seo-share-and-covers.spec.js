@@ -190,3 +190,34 @@ test('city and country fields search as you type', async ({ page }) => {
   await townBn.fill('dhak');
   await expect(page.locator('#bk-search-form .bkps-list.open li').first()).toHaveText('ঢাকা');
 });
+
+// An email button (e.g. "Browse More Profiles") opened while logged out: the login box
+// opens straight away, and after logging in the member lands on the dashboard
+test('email links open the login box, then the right page', async ({ page }) => {
+  const { members, password } = seed();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`/marriage_profiles/${members.carol}/dashboard?locale=en`);
+  await expect(page).toHaveURL(/login=1/);
+  const form = page.locator('form[action="/users/sign_in"]');
+  await expect(form.locator('input[name="user[login]"]')).toBeVisible();
+  await form.locator('input[name="user[login]"]').fill('carol@example.com');
+  await form.locator('input[name="user[password]"]').fill(password);
+  await Promise.all([page.waitForNavigation(), form.locator('input[type="submit"]').click()]);
+  await expect(page).toHaveURL(new RegExp(`/marriage_profiles/${members.carol}/dashboard`));
+});
+
+// The member emails: readable header (dark band), buttons with dark text, the right links
+test('member emails look right and link to the dashboard', async ({ page }) => {
+  await page.setViewportSize({ width: 700, height: 900 });
+  const names = { kobul_sent: 'EMAILSENT', kobul_received: 'EMAILRECEIVED', kobul_declined: 'EMAILDECLINED', welcome: 'EMAILWELCOME' };
+  for (const [email, shot] of Object.entries(names)) {
+    const res = await page.goto(`/rails/mailers/member_emails/${email}?part=text%2Fhtml&locale=en`);
+    expect(res.status()).toBe(200);
+    await snap(page, shot);
+  }
+  await page.goto('/rails/mailers/member_emails/kobul_sent?part=text%2Fhtml&locale=en');
+  await expect(page.getByText(/stays open for \d+ days/)).toBeVisible();
+  const browse = page.getByRole('link', { name: 'Browse More Profiles' });
+  await expect(browse).toHaveAttribute('href', /\/marriage_profiles\/[^/]+\/dashboard/);
+  await expect(browse).toHaveCSS('color', 'rgb(58, 32, 3)');
+});
