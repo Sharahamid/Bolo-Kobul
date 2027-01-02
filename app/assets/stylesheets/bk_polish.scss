@@ -879,8 +879,10 @@ body.bk-menu-open .sidebar {
 
 // Butterflies card title: tap for "What are butterflies?"
 .bk-bf-help-btn {
-  display: block; width: 100%; background: none; border: 0; padding: 0; color: inherit; cursor: pointer;
-  i { font-size: 12px; opacity: .8; margin-left: 2px; }
+  // Laid out side by side with a gap, so the info icon never sits on the text (large phone fonts too)
+  display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+  width: 100%; background: none; border: 0; padding: 0; color: inherit; cursor: pointer;
+  .bk-info-i { flex: 0 0 auto; width: 16px; height: 16px; }
 }
 
 
