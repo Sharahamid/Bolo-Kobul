@@ -316,3 +316,41 @@ test('admin page corrections script, Bangla section numbers, BK+ questions', asy
   await expect(page.locator('details.bk-faq-item[open] .bk-faq-answer', { hasText: 'optional paid membership' })).toBeVisible();
   await expect(page.locator('summary', { hasText: 'Can I share a profile with my family?' })).toHaveCount(1);
 });
+
+// Inside the Google Play app nothing can be bought (Play's payments policy)
+test('Play Store app: no buying, no prices (butterflies, BK+, Assisted Services)', async ({ browser }) => {
+  seed();
+  const ctx = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36',
+  });
+  const page = await ctx.newPage();
+  await login(page, 'bob@example.com');
+  await page.goto('/?source=app');
+  await expect.poll(async () => (await ctx.cookies()).some((c) => c.name === 'bk_play' && c.value === '1')).toBe(true);
+  await expect(page.locator('html')).toHaveClass(/bk-play/);
+
+  await page.goto('/orders/new');
+  expect(new URL(page.url()).pathname).not.toBe('/orders/new');
+
+  await page.goto('/bk-plus');
+  await expect(page.locator('text=৳')).toHaveCount(0);
+
+  const link = page.locator('a[href^="/assisted_services/"]').first();
+  const href = await link.getAttribute('href');
+  await page.goto(href);
+  await expect(page.locator('.bk-as-buy')).toContainText('Purchases are not available in the app.');
+  await expect(page.locator('.bk-as-buy form')).toHaveCount(0);
+  await expect(page.locator('.bk-as-buy')).not.toContainText('৳');
+  await expect(page.locator('.bk-as-other__price')).toHaveCount(0);
+  await snap(page, 'PLAYNOBUY');
+  await ctx.close();
+
+  // A normal browser still sees the purchase page
+  const ctx2 = await browser.newContext();
+  const p2 = await ctx2.newPage();
+  await login(p2, 'bob@example.com');
+  await p2.goto('/orders/new');
+  expect(new URL(p2.url()).pathname).toBe('/orders/new');
+  await ctx2.close();
+});

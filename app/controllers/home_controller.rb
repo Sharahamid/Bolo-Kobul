@@ -14,7 +14,7 @@ class HomeController < ApplicationController
     if user_signed_in?
       flash.keep
       # Keep the Play Store app marker (see the layout) on the way to the dashboard
-      return redirect_to(params[:source] == 'play' ? "#{user_homepage(current_user)}?source=play" : user_homepage(current_user))
+      return redirect_to(%w[play app].include?(params[:source]) ? "#{user_homepage(current_user)}?source=#{params[:source]}" : user_homepage(current_user))
     end
 
     @user = User.new

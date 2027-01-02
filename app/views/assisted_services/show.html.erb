@@ -21,7 +21,15 @@
       <%= safe_html(@assisted_service.page_content) %>
     </article>
 
-    <%# ---- Price and purchase ---- %>
+    <%# ---- Price and purchase (not inside the Google Play app: Play's payments policy) ---- %>
+    <% if play_store_app? %>
+    <aside class="bk-as-buy">
+      <div class="bk-as-buy__body">
+        <p class="bk-as-help"><%= t('bkx.play.no_purchase') %></p>
+        <p class="bk-as-help"><%= t('bkx.service.questions') %> <a href="mailto:support@bolokobul.com">support@bolokobul.com</a></p>
+      </div>
+    </aside>
+    <% else %>
     <aside class="bk-as-buy">
       <div class="bk-as-buy__top">
         <span><%= t('bkx.service.price') %></span>
@@ -54,6 +62,7 @@
         <p class="bk-as-help"><%= t('bkx.service.questions') %> <a href="mailto:support@bolokobul.com">support@bolokobul.com</a></p>
       </div>
     </aside>
+    <% end %>
   </div>
 
   <%# ---- Other services ---- %>
@@ -65,7 +74,7 @@
           <%= link_to assisted_service_path(s), class: 'bk-as-other' do %>
             <span class="bk-as-other__icon"><i class="fas fa-heart"></i></span>
             <strong><%= s.name.presence || s.page_title %></strong>
-            <span class="bk-as-other__price">৳ <%= local_digits(number_with_delimiter(s.price.to_i)) %></span>
+            <% unless play_store_app? %><span class="bk-as-other__price">৳ <%= local_digits(number_with_delimiter(s.price.to_i)) %></span><% end %>
             <span class="bk-as-other__go"><%= t('bkx.service.see') %> →</span>
           <% end %>
         <% end %>

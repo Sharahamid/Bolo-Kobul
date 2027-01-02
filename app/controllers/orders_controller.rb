@@ -231,12 +231,12 @@ class OrdersController < ApplicationController
     redirect_to advertise_path
   end
 
-  # Google Play's payments policy: no butterfly purchases inside the Play Store app
-  # (assisted services are real-world services and may still be paid with aamarPay)
+  # Google Play's payments policy: nothing is bought inside the Play Store app (butterflies,
+  # BK+ and Assisted Services). Members buy on the website; the app never points there.
   def no_butterfly_purchases_in_play_app
     return unless play_store_app?
-    return if action_name == 'create' && params.dig(:order, :product) == 'assisted_service'
 
+    flash[:info] = t('bkx.play.no_purchase')
     redirect_to root_path
   end
 

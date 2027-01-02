@@ -8,20 +8,34 @@
   <%= favicon_link_tag 'bk.png' %>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
-  <%# Google Play app: the Play Store app opens /?source=play (and Android marks pages it
-      opens with an android-app:// referrer). That browsing session then hides butterfly
+  <%# Google Play app: the Play Store app opens /?source=play or /?source=app, marks the
+      first page with an android-app:// referrer, and runs as an installed (standalone) app. That browsing session then hides butterfly
       purchases (Google Play's payments policy); normal browser tabs are never affected. %>
   <script>
     (function () {
       var store = null;
       try { store = window.sessionStorage; } catch (e) {}
-      var fromPlay = /[?&]source=play(&|$)/.test(location.search) || document.referrer.indexOf('android-app://') === 0;
+      // The Play Store app: opened with ?source=play or ?source=app, an android-app://
+      // referrer, or running as an installed app (standalone) on an Android phone
+      var standalone = false;
+      try { standalone = window.matchMedia('(display-mode: standalone)').matches; } catch (e) {}
+      var fromPlay = /[?&]source=(play|app)(&|$)/.test(location.search) ||
+                     document.referrer.indexOf('android-app://') === 0 ||
+                     (standalone && /Android/i.test(navigator.userAgent));
       if (fromPlay && store) { try { store.setItem('bk_play', '1'); } catch (e) {} }
       var inPlayApp = fromPlay || (store && store.getItem('bk_play') === '1');
+      var hadCookie = document.cookie.indexOf('bk_play=1') !== -1;
       if (inPlayApp) {
         document.documentElement.classList.add('bk-play');
         document.cookie = 'bk_play=1; path=/; SameSite=Lax';
-      } else if (document.cookie.indexOf('bk_play=1') !== -1) {
+        // The server didn't know yet (first page of the visit): load the page again once,
+        // so purchase pages and prices are left out by the server too
+        if (!hadCookie && document.cookie.indexOf('bk_play=1') !== -1 && store && store.getItem('bk_play_reloaded') !== '1') {
+          try { store.setItem('bk_play_reloaded', '1'); } catch (e) {}
+          location.reload();
+        }
+        if (hadCookie && store) { try { store.removeItem('bk_play_reloaded'); } catch (e) {} }
+      } else if (hadCookie) {
         document.cookie = 'bk_play=; path=/; max-age=0; SameSite=Lax';
       }
     })();
