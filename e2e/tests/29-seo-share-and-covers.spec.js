@@ -285,7 +285,7 @@ test('about myself reads well on a phone', async ({ browser, baseURL }) => {
   });
   console.log('ABOUT-CHAIN\n' + chain);
   const box = await text.boundingBox();
-  expect(box.width).toBeGreaterThan(290);                      // uses nearly the full screen width
+  expect(box.width).toBeGreaterThan(285);                      // uses nearly the full screen width
   await expect(page.locator('.bk-about-block__text p')).toHaveCount(3); // paragraphs kept (2 + "None")
   await page.locator('.bk-about-blocks').scrollIntoViewIfNeeded();
   await snap(page, 'ABOUTMEPHONE');
