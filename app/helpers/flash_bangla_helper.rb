@@ -64,7 +64,7 @@ module FlashBanglaHelper
     'No pending request' => 'কোনো অপেক্ষমাণ অনুরোধ নেই',
     'Your Kobul has been accepted successfully' => 'আপনি কবুল গ্রহণ করেছেন',
     'Kobul rejected' => 'কবুল প্রত্যাখ্যান করা হয়েছে',
-    'Kobul canceled, but you got your butterfly back!' => 'কবুল বাতিল হয়েছে, আপনার বাটারফ্লাই ফেরত পেয়েছেন!',
+    'Kobul canceled, but you got your butterfly back!' => 'কবুল বাতিল হয়েছে, আপনার প্রজাপতি ফেরত পেয়েছেন!',
     "Blocked successfully. You won't see each other any more." => 'ব্লক করা হয়েছে। আপনারা আর একে অপরকে দেখতে পাবেন না।',
     'Unblocked Successfully' => 'আনব্লক করা হয়েছে',
     'Only the member who blocked this profile can unblock it' => 'যিনি ব্লক করেছেন, শুধু তিনিই আনব্লক করতে পারবেন',

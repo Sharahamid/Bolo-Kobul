@@ -13,9 +13,9 @@ en:
       locked: "Your account is locked"
       last_attempt: "Warning: You have one more attempt before your account is locked"
       not_found_in_database: "Invalid %{authentication_keys} or password. Please try again"
-      timeout: "Your session has expired. Please login again"
-      unauthenticated: "Please login or sign up to continue"
-      unconfirmed: "Please confirm your email address before signing up"
+      timeout: "Your session has expired. Please log in again."
+      unauthenticated: "Please log in or sign up to continue."
+      unconfirmed: "Please confirm your email address to continue."
     mailer:
       confirmation_instructions:
         subject: "Confirm Your Email Address"
@@ -39,21 +39,21 @@ en:
     registrations:
       destroyed: "Bye! Your account has been successfully deleted"
       signed_up: "Welcome! Your account has been created successfully"
-      signed_up_but_inactive: "Your account has been created, but it’s not activated yet. Please complete the activation to login"
+      signed_up_but_inactive: "Your account has been created, but it's not activated yet. Please complete the activation to log in."
       signed_up_but_locked: "Your account has been created, but it is currently locked"
       signed_up_but_unconfirmed: "A confirmation email has been sent to your address. Please follow the link to activate your account"
       update_needs_confirmation: "Your account was updated successfully, but we need to verify your new email. Please check your inbox"
       updated: "Your account has been updated successfully"
-      updated_but_not_signed_in: "Your account was updated. Please login again since your password has changed"
+      updated_but_not_signed_in: "Your account was updated. Please log in again, since your password has changed."
       custom_password_mismatch: "There was a problem with your signup. Make sure your password and confirmation match"
     sessions:
       signed_in: "You have logged in successfully"
       signed_out: "You have logged out successfully"
-      already_signed_out: "You are logged out successfully"
+      already_signed_out: "You have logged out."
     unlocks:
       send_instructions: "You will receive an email shortly with instructions to unlock your account"
       send_paranoid_instructions: "If your account exists in our system, you will receive an email shortly with instructions to unlock it"
-      unlocked: "Your account has been unlocked successfully. Please login to continue"
+      unlocked: "Your account has been unlocked. Please log in to continue."
   errors:
     messages:
       already_confirmed: "This account was already confirmed. Please login"

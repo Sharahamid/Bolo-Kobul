@@ -291,3 +291,28 @@ test('about myself reads well on a phone', async ({ browser, baseURL }) => {
   await snap(page, 'ABOUTMEPHONE');
   await ctx.close();
 });
+
+// The content-check script for the Admin pages, the Bangla section numbers and the
+// BK+ questions opening like the other FAQ questions
+test('admin page corrections script, Bangla section numbers, BK+ questions', async ({ page }) => {
+  seed();
+  const { execSync } = require('child_process');
+  const seedCommand = process.env.E2E_SEED_COMMAND || 'bundle exec rails runner e2e/support/seed.rb';
+  const out = execSync(seedCommand.replace('e2e/support/seed.rb', 'e2e/support/content_pages_check.rb'),
+                       { cwd: require('path').join(__dirname, '..', '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  console.log('CONTENT-CHECK', out.trim().split('\n').slice(-4).join(' | '));
+  expect(out.trim().split('\n').pop()).toBe('RESULT ok');
+
+  await page.goto('/terms_of_uses?locale=bn');
+  const sec = page.locator('.bk-doc2__sec', { hasText: 'E2E CA BK+' });
+  await expect(sec.locator('.bk-doc2__num')).toHaveText('৩.৭');
+  await expect(sec.locator('h2')).not.toContainText('৩.৭');
+
+  await page.goto('/faqs?locale=en');
+  const q = page.locator('details.bk-faq-item > summary', { hasText: 'What is BK+?' });
+  await expect(q).toHaveCount(1);
+  await q.scrollIntoViewIfNeeded();
+  await q.click();
+  await expect(page.locator('details.bk-faq-item[open] .bk-faq-answer', { hasText: 'optional paid membership' })).toBeVisible();
+  await expect(page.locator('summary', { hasText: 'Can I share a profile with my family?' })).toHaveCount(1);
+});

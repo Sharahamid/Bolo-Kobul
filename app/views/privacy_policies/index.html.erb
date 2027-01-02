@@ -2,8 +2,8 @@
 <% content_for :meta_description do %>Learn how Bolo Kobul collects, uses, and protects your personal data. Your privacy is our priority — read our full Privacy Policy here.<% end %>
 <% changed = @privacy_policies.map(&:updated_at).compact.max %>
 <% sections = @privacy_policies.each_with_index.map do |policy, i|
-     num = policy.title.to_s[/\A\d+(\.\d+)?/] || (i + 1).to_s
-     { num: local_digits(num), title: policy.title.to_s.sub(/\A\d+\.?\d*\.?\s*/, ''), html: doc_html(policy.content) }
+     num, name = doc_section(policy.title, i)
+     { num: num, title: name, html: doc_html(policy.content) }
    end %>
 <div class="bk-kit">
   <%= render 'shared/bk_hero', eyebrow: t('bkx.kit.legal'), icon: 'fa-user-shield', title: t('pages.privacy.title'), sub: t('pages.privacy.sub'), pill: (changed ? t('pages.last_updated', date: local_date(changed.in_time_zone('Asia/Dhaka').to_date)) : nil) %>

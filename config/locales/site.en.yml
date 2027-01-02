@@ -72,7 +72,7 @@ en:
     password_rule: "At least 8 characters, with an uppercase letter, a lowercase letter, a number and a symbol (e.g. @ # ! %)."
     confirm_password: Confirm Password*
     created_for: Created For*
-    terms_html: Have you read the %{terms} & %{privacy} of Bolo Kobul?
+    terms_html: "I have read the %{terms} and %{privacy} of Bolo Kobul"
     terms_of_use: Terms of Use
     privacy_policy: Privacy Policy
     register_free: Register Free
@@ -93,21 +93,21 @@ en:
         other_as_matchmaker: Other As Matchmaker
   landing:
     campaign_title: Don't wait for love to find you!
-    campaign_text: A trusted matchmaking platform with FREE Registration to connect you with the right life partner, maintaining privacy and security! - Bolo Kobul
+    campaign_text: "A trusted matchmaking platform with free registration, helping you find the right life partner while keeping your privacy safe."
     find_special: Find Your Special Someone
     connect: Connect
     connect_text: Register for free and complete your profile
     choose: Choose
     choose_text: Filter, view, and select matches that you like
     communicate: Communicate
-    communicate_text: Start a Conversation and Get to Know Each Other
+    communicate_text: "Start a conversation and get to know each other"
     cherish: Cherish
     cherish_text: Find all wedding vendors and special offers!
     success_stories: Success Stories
     see_more_button: More success stories
     see_more: See More
     business_title: "Do you have a wedding-related business?"
-    business_text: We have the customers who need your services. Wait no more, reach your potential clients
+    business_text: "Families planning weddings are looking for services like yours. List your business and reach them today."
     join_us: Join Us
   report:
     menu: Report & Block
@@ -205,7 +205,7 @@ en:
     chat_butterfly: 🦋 Chat
     chat_bubble: 💬 Chat
     chat: Chat
-    reject: Reject
+    reject: "Decline"
     remove: Remove
     favourite: Favorite
     block: Block
@@ -228,7 +228,7 @@ en:
     confirm:
       cancel_kobul_1: Cancel your Kobul request?
       cancel_kobul_2: Cancel your 2nd Kobul request?
-      reject_1: "Reject this Kobul request?"
+      reject_1: "Decline this Kobul?"
       cancel_kobul_2_req: Cancel this 2nd Kobul request?
       remove_favourite: Remove from favorites?
   profile:
@@ -341,7 +341,7 @@ en:
       title: About Myself
       sub: Personal description
       special_circumstances: Special Circumstances
-      family_lines: Few Line About My family
+      family_lines: "A few lines about my family"
       about_myself: About Myself
   verify:
     title_phone: Phone number verification
@@ -388,7 +388,7 @@ en:
       action_taken: Action taken
       dismissed: Reviewed, no action needed
   payment:
-    gateway_down: "The payment service (AamarPay) isn't responding right now. No money was taken. Please try again in a few minutes."
+    gateway_down: "The payment service (aamarPay) isn't responding right now. No money was taken. Please try again in a few minutes."
   social_signup:
     title: Almost there
     lead_html: You're signing up with %{provider} as %{email}.
@@ -426,7 +426,7 @@ en:
     send_message: Send message...
     connecting: Connecting...
   thanks:
-    contacted: You will be contacted soon for completing the registration!
+    contacted: "We'll contact you soon to complete your registration."
     choosing: Thank you for choosing Bolo Kobul
     back_home: Back To Home
   settings:
@@ -507,11 +507,11 @@ en:
     pref_heading: "Who are you looking for?"
     heading: "Great! Let's create your profile"
     candidate:
-      pref_heading: "Preferences of Candidate"
+      pref_heading: "The candidate's partner preferences"
       about_yourself: "About the Candidate"
       about_myself: "About the candidate"
       about_placeholder: "Write about the candidate"
-      about_family: "A Few Lines About the Candidate's Family"
+      about_family: "A few lines about the candidate's family"
       name: "Candidate's Name"
       name_req: "Candidate's Name*"
       heading: "Great! Let's create the candidate's profile"
@@ -541,7 +541,7 @@ en:
     under_21_male: Men must be at least 21 years old to create a profile (Bangladesh's legal age for marriage)
     under_18: You must be at least 18 years old to create a profile
     basics: Basics
-    privacy_note: Your personal info is safe with us — Name and NID will not be shown to others
+    privacy_note: "Your personal info is safe with us — your name and NID will not be shown to others"
     full_name: Full Name
     registered_name: The name you registered with
     nid: NID or Passport No.
@@ -594,7 +594,7 @@ en:
     name: Name
     name_req: Name*
     basic_information: Basic Information
-    willing_to_relocate: Willing to relocate ?
+    willing_to_relocate: "Willing to relocate?"
     about_yourself: About Yourself
     about_placeholder: Type About Myself
     about_myself: About myself
@@ -604,7 +604,7 @@ en:
   search:
     adv_disabled: Advanced Search is off.
     adv_title: Advanced Search
-    adv_subtitle: find exactly who you're looking for
+    adv_subtitle: "Find exactly who you're looking for"
     adv_activate: "Activate for 🦋 %{n}"
     adv_activate_free: Activate
     adv_filters: Advanced filters
@@ -627,7 +627,7 @@ en:
     found: '%{count} profiles found'
   referral:
     title: Referral Code
-    sub: Share and earn a free butterfly for each signup!
+    sub: "Share your code and earn a free butterfly for each friend who joins!"
     your_code: Your Code
     copy: Copy
     note: Share this code with friends or family who are looking for a soulmate. When they register using your code, you earn one free butterfly!
@@ -780,7 +780,7 @@ en:
     attend_religious_events_lc: Attend religious events
     attend_religious_events: Attend Religious Events
     appearance: Appearance
-    any_specific_habits_you_want_to_share: Any Specific Habits You want to share?
+    any_specific_habits_you_want_to_share: "Any specific habits you'd like to share?"
     niqab: Niqab
     hijab: Hijab
     country_req: Country*
@@ -1196,8 +1196,7 @@ en:
         we want you to play yours too.
       end: End of Precautionary Measures
       notice: Important Notice
-      never_html: Bolo Kobul will <strong>NEVER</strong> ask you for money outside of the platform. If someone claims to be from Bolo Kobul and asks you to send money via any mobile finance service or in
-        person, please know it is not us. We accept debit/credit card and MFS payments made through the platform only.
+      never_html: "Bolo Kobul will <strong>NEVER</strong> ask you for money outside the platform. If someone claims to be from Bolo Kobul and asks you to send money by bKash, Nagad or any other mobile banking service, or in person, it is not us. We only accept card and mobile banking payments made on the platform itself."
       suspicious_html: If you observe anything suspicious, %{link}.
       write_to_us: write to us
   saved_search:

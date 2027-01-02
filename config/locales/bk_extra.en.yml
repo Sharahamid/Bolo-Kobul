@@ -160,7 +160,7 @@ en:
       register: "Register free"
     preview:
       page_title: "Matches for you"
-      meta: "See real Bolo Kobul members who match what you are looking for. Photos stay private until a Kobul."
+      meta: "See real Bolo Kobul members who match what you are looking for. Photos are shown to registered members only."
       title: "Matches for you"
       brides: "Brides"
       grooms: "Grooms"
@@ -169,13 +169,12 @@ en:
       years: "%{n} years"
       a_bride: "Bride"
       a_groom: "Groom"
-      photo_hidden: "Photo hidden until both say Kobul"
+      photo_hidden: "Photo visible after you register"
       none: "We couldn't find members for this search yet. Register free and we'll show you new matches as they join."
       cta_title: "For better and more matches, register free"
       cta_text: "See full profiles, send a Kobul, and get new matches every day."
       cta_button: "Register free"
-      privacy_note: "Photos and phone numbers stay private. Photos open only after both sides say Kobul."
-
+      privacy_note: "Phone numbers always stay private. Main photos are shown to registered members; other photos open after a Kobul is accepted."
     marriages:
       line: "successful marriages arranged so far"
       sub: "Real families who found their match on Bolo Kobul"
@@ -241,7 +240,7 @@ en:
       off: "Off"
     kit:
       legal: "Legal"
-      help: "Help centre"
+      help: "Help center"
       safety: "Your safety"
       support: "Customer support"
       stories: "Stories and tips"
@@ -276,6 +275,11 @@ en:
     private:
       address: "Only you can see this. Other members see only your city and country."
       family_name: "Only you can see family members' names. They are never shown to other members."
+    about_default:
+      lead: "Does marriage mean family pressure, stress and the fear of not finding the right person? Not any more."
+      p1: "Bolo Kobul helps you find your life partner while keeping your details private. Browse profiles that match what you are looking for and send a Kobul to someone you like."
+      p2: "When they accept, a private chat opens and you can get to know each other safely on Bolo Kobul. Phone numbers, addresses and family members' names are never shown to other members."
+      p3: "Once you have found the one, our Wedding Shopping List helps you find venues, photographers, caterers, make-up artists and more for your big day. Every decision stays yours."
     how:
       eyebrow: "The 3 Kobul journey"
       start_title: "Getting started"
@@ -535,7 +539,7 @@ en:
 
     welcome:
       c1_title: "Kobul — show you're interested"
-      c1_text: "Like someone? Send a Kobul. If they accept, a private chat opens and you both see each other's photos, education, work and family."
+      c1_text: "Like someone? Send a Kobul. If they accept, a private chat opens and you can see each other's other photos and company name."
       c2_title: "Chat safely"
       c2_text: "Your name and phone number always stay hidden. Share your number only when you're ready."
       c3_title: "Butterflies — how Kobuls work"

@@ -14,7 +14,7 @@ en:
     failed: "Something went wrong while reading the file. Please try again or fill in the form below."
     wrong_type: "Please upload a PDF, a Word file (.docx) or a photo (JPG or PNG)."
     no_file: "Please choose a file."
-    too_many: "Too many biodatas uploaded. Please wait a few minutes and try again."
+    too_many: "Too many uploads in a short time. Please wait a few minutes and try again."
     kept: "Your biodata is attached."
     note: "Your biodata is kept privately with your ID document. Only the Bolo Kobul team can see it — never other members. Phone numbers and addresses are not copied."
     card_title: "From your biodata"

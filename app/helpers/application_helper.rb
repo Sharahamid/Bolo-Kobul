@@ -109,6 +109,17 @@ module ApplicationHelper
     safe_html(text)
   end
 
+  # Section number and title for the Terms, Privacy and Safety pages, from a title such
+  # as "3.7 BK+ Membership" or "৩.৭ BK+ মেম্বারশিপ" (English or Bangla digits). Titles
+  # without a number get their place in the list.
+  def doc_section(title, index)
+    title = title.to_s.strip
+    ascii = title.tr('০১২৩৪৫৬৭৮৯', '0123456789')
+    num = ascii[/\A\d+(\.\d+)?/]
+    name = num ? title.sub(/\A[\d০-৯]+(?:\.[\d০-৯]+)?\.?\s*/, '') : title
+    [local_digits(num || (index + 1).to_s), name]
+  end
+
   # Stories typed in a plain text box: blank lines become paragraphs and single line
   # breaks are kept. Stories already written as HTML (paragraph/line-break tags) keep
   # their own layout.
