@@ -262,3 +262,23 @@ test('opened photos keep their uploaded shape', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(page.locator('#bk-gallery')).toBeHidden();
 });
+
+// About Myself: long text reads as a full-width block on a phone (not a narrow column)
+test('about myself reads well on a phone', async ({ browser, baseURL }) => {
+  const { members } = seed();
+  const ctx = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, ignoreHTTPSErrors: true });
+  const page = await ctx.newPage();
+  await login(page, 'alice@example.com');
+  await page.goto(`/marriage_profiles/${members.bob}/profile_info?locale=en`);
+  const block = page.locator('.bk-about-block').first();
+  await block.scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.querySelectorAll('#collapse_about').forEach((c) => c.classList.add('show')));
+  await expect(block).toBeVisible();
+  const text = page.locator('.bk-about-block__text').first();
+  const box = await text.boundingBox();
+  expect(box.width).toBeGreaterThan(280);                      // uses the full card width
+  await expect(page.locator('.bk-about-block__text p')).toHaveCount(3); // paragraphs kept (2 + "None")
+  await page.locator('.bk-about-blocks').scrollIntoViewIfNeeded();
+  await snap(page, 'ABOUTPHONE');
+  await ctx.close();
+});

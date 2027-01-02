@@ -24,51 +24,33 @@
 
       <div class="panel-body border-top ">
 
-        <div class="d-sm-flex flex-sm-row info-alignment">
-          <table class=" flex-fill pr-3 tablex table-borderlessx">
-            <tbody>
-              <% if marriage_profile.about_my_self? || marriage_profile.id == current_active_profile.id %>
-                <tr class="p-2">
-                  <td class="special-td"> <%= t('profile.about.about_myself') %></td>
-                  <td>:</td>
-                  <td class="text-left pr-5" style="word-break: break-word;">
-                    <%= marriage_profile.about_my_self? ? marriage_profile.about_my_self : '' %>
-                  </td>
-                </tr>
+        <%# Long free text: each item is a full-width block (not squeezed into a column) %>
+        <% own = marriage_profile.id == current_active_profile.id %>
+        <% items = [[:about_myself, marriage_profile.about_my_self], [:special_circumstances, marriage_profile.special_circumstances], [:family_lines, marriage_profile.description]] %>
+        <div class="bk-about-blocks">
+          <% items.each do |key, value| %>
+            <% next unless value.present? || own %>
+            <div class="bk-about-block">
+              <div class="bk-about-block__label"><%= t("profile.about.#{key}") %></div>
+              <% if value.present? %>
+                <div class="bk-about-block__text"><%= simple_format(h(value.to_s.strip), {}, sanitize: false) %></div>
+              <% else %>
+                <div class="bk-about-block__empty">—</div>
               <% end %>
-
-              <% if marriage_profile.special_circumstances? || marriage_profile.id == current_active_profile.id %>
-                <tr class="p-2">
-                  <td class="special-td"> <%= t('profile.about.special_circumstances') %></td>
-                  <td>:</td>
-                  <td class="text-left pr-5" style="word-break: break-word;">
-                    <%= marriage_profile.special_circumstances? ? marriage_profile.special_circumstances : '' %>
-                  </td>
-                </tr>
-              <% end %>
-
-              <% if marriage_profile.description? || marriage_profile.id == current_active_profile.id %>
-                <tr class="p-2">
-                  <td class="special-td"> <%= t('profile.about.family_lines') %></td>
-                  <td>:</td>
-                  <td class="text-left pr-5" style="word-break: break-word;">
-                    <%= marriage_profile.description? ? marriage_profile.description : '' %>
-                  </td>
-                </tr>
-              <% end %>
-            </tbody>
-          </table>
-            <tbody>
-            <tr>
-              <td></td>
-              <td></td>
-              <td></td>
-            </tr>
-
-            </tbody>
-          </table>
+            </div>
+          <% end %>
         </div>
-
+        <style>
+          .bk-about-blocks { display: flex; flex-direction: column; gap: 12px; padding: 4px 2px 2px; }
+          .bk-about-block { background: #FFFCF5; border: 1px solid #F1E6CF; border-radius: 12px; padding: 12px 14px; }
+          .bk-about-block__label { font-size: 12.5px; font-weight: 600; color: #8A7452; margin-bottom: 6px; letter-spacing: .2px; }
+          .bk-about-block__text { font-size: 14.5px; line-height: 1.65; color: #2B2016; word-break: break-word; }
+          .bk-about-block__text p { margin: 0 0 8px; }
+          .bk-about-block__text p:last-child { margin-bottom: 0; }
+          .bk-about-block__empty { font-size: 14px; color: #B9A98C; }
+          .detail-info:has(.edit-info-btn) .bk-about-block:first-child { margin-right: 50px; } /* room for the edit pencil */
+          @media (max-width: 600px) { .bk-about-block__text { font-size: 14px; line-height: 1.6; } }
+        </style>
       </div>
     </div>
   </div>

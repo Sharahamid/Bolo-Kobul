@@ -47,6 +47,7 @@ bob_family = bob_profile.family_members.create!(
 )
 # Private details: only Bob may ever see these
 bob_profile.update_columns(present_address: 'House 12, E2E Secret Lane')
+bob_profile.update_columns(about_my_self: "I am a simple, positive-minded and ambitious person who believes in honesty, mutual respect and strong family values. I enjoy learning new things and exploring different perspectives.\n\nI value kindness and a good sense of humour.", special_circumstances: 'None')
 bob_education = bob_profile.academic_informations.create!(degree: 'BSc', institution: 'Test University')
 
 # Alice and Bob are already connected so they can chat
