@@ -270,9 +270,9 @@ en:
       couple: "A bride and groom on their wedding day"
       story: "A couple who met on Bolo Kobul"
     share:
-      wa_button: "Share with a parent on WhatsApp"
-      wa_note: "Private link: it opens only for logged-in members."
-      wa_text: "Assalamu alaikum, please have a look at this profile on Bolo Kobul (Profile ID: %{id}). Log in to view it: %{url}"
+      wa_button: "Share with someone you trust"
+      wa_note: "Sends a one-page biodata on WhatsApp, without name, photos, phone number or address."
+      wa_text: "Have a look at this profile on Bolo Kobul (Profile ID: %{id}). One-page biodata: %{url}"
     private:
       address: "Only you can see this. Other members see only your city and country."
       family_name: "Only you can see family members' names. They are never shown to other members."

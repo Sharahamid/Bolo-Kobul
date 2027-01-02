@@ -44,19 +44,40 @@ test('faq page carries the FAQ details for Google', async ({ page }) => {
   expect(faq.mainEntity.find((e) => e.name === 'Who can I chat with?')).toBeTruthy();
 });
 
-// Someone else's profile: share privately with a parent on WhatsApp
-test('profile can be shared with a parent on WhatsApp', async ({ page }) => {
+// Someone else's profile: share a one-page mini biodata on WhatsApp. The link opens
+// without login, as a PDF that is one picture (no text to copy); a changed code fails.
+test('profile shares a mini biodata that opens without login', async ({ page, browser, baseURL }) => {
   const { members } = seed();
   await login(page, 'alice@example.com');
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`/marriage_profiles/${members.bob}/profile_info?locale=en`);
   const share = page.locator('a.bk-wa-share').first();
   await expect(share).toBeVisible();
-  const href = await share.getAttribute('href');
-  expect(href).toContain('https://wa.me/?text=');
-  expect(decodeURIComponent(href)).toContain(`/marriage_profiles/${members.bob}`);
-  await expect(page.locator('.bk-wa-note').first()).toContainText('logged-in members');
+  await expect(share).toContainText('Share with someone you trust');
+  const text = decodeURIComponent((await share.getAttribute('href')).replace('https://wa.me/?text=', ''));
+  expect(text).not.toMatch(/salam|alaikum/i);
+  expect(text).toContain(members.bob);
+  const link = text.match(/https?:\/\/\S+\/b\/[\w-]+/)[0];
+  await expect(page.locator('.bk-wa-note').first()).toContainText('without name, photos, phone number or address');
   await snap(page, 'WASHARE');
+
+  // Opens for someone who is not logged in
+  const guest = await browser.newContext({ baseURL, ignoreHTTPSErrors: true });
+  const path = new URL(link).pathname;
+  const res = await guest.request.get(path);
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('application/pdf');
+  const body = await res.body();
+  expect(body.subarray(0, 5).toString()).toBe('%PDF-');
+  const raw = body.toString('latin1');
+  expect(raw).toContain('/DCTDecode');     // the page is one picture
+  expect(raw).not.toContain('/Font');      // no text in the file to copy
+  expect(raw).not.toContain('Bob Test');   // no name anywhere
+  // A changed code is refused
+  const bad = await guest.request.get(path.slice(0, -1) + (path.endsWith('0') ? '1' : '0'));
+  expect(bad.status()).toBe(410);
+  await guest.close();
+
   // Not on your own profile
   await page.goto(`/marriage_profiles/${members.alice}/profile_info?locale=en`);
   await expect(page.locator('a.bk-wa-share')).toHaveCount(0);

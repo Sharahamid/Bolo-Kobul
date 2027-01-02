@@ -25,6 +25,8 @@ Rails.application.routes.draw do
   # Short addresses for sharing the site in one language: bolokobul.com/bn and /en
   get '/bn', to: redirect('/?locale=bn')
   get '/en', to: redirect('/?locale=en')
+  # A shared one-page biodata (no login needed; the link expires after 30 days)
+  get '/b/:token', to: 'biodata_shares#show', as: :biodata_share
   get '/about', to: 'home#about', as: 'about'
   get '/matches-preview', to: 'home#preview_matches', as: 'preview_matches'
   get '/matches-preview/photo/:token.jpg', to: 'home#preview_photo', as: 'preview_photo', constraints: { token: /[0-9a-f]{24}/ }, format: false
