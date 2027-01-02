@@ -25,11 +25,14 @@ privacy = PrivacyPolicy.create!(title: 'E2E CA 7 Notifications', display_order: 
   content: '<p>You can turn notifications off. When a device stops accepting notifications, we delete its address.</p>',
   content_bn: '<p>কোনো ডিভাইস নোটিফিকেশন নেওয়া বন্ধ করলে আমরা তার ঠিকানা মুছে ফেলি।</p>')
 
-def run_script
+unblock = Faq.create!(title: 'E2E CA Block', display_order: 952,
+  content: '<p>Log in and go to <strong>Privacy Settings → Block List</strong>, then tap "Unblock" next to the profile.</p><p>Keep this line.</p>')
+
+def run_script(file = 'script/content_audit_pages_update.rb')
   ENV['APPLY'] = '1'
   old = $stdout
   $stdout = StringIO.new
-  load Rails.root.join('script/content_audit_pages_update.rb').to_s
+  load Rails.root.join(file).to_s
   $stdout.string
 ensure
   $stdout = old
@@ -37,6 +40,9 @@ end
 
 first = run_script
 second = run_script
+third = run_script('script/content_audit_pages_update2.rb')
+fourth = run_script('script/content_audit_pages_update2.rb')
+unblock.reload
 [faq, bkplus, terms, bn_numbered, privacy].each(&:reload)
 
 fails = []
@@ -58,5 +64,8 @@ check.(privacy.content_bn.scan('শেয়ার করা মিনি বা
 check.(first.include?('Backup saved:'), 'no backup on first run')
 check.(second.include?('0 section(s) would change'), "second run changed things again: #{second.lines.grep(/CHANGE|ADD|LAYOUT/).first(3).join(' | ')}")
 
+check.(unblock.content.include?('open Blocked Profiles from the menu') && !unblock.content.include?('Block List'), 'unblock paragraph not rewritten')
+check.(unblock.content.include?('<p>Keep this line.</p>'), 'other paragraph touched')
+check.(third.include?('Done:') && fourth.include?('Nothing to change.'), 'second script not done once')
 puts first.lines.grep(/section\(s\)|Backup/).join
 puts "RESULT #{fails.empty? ? 'ok' : "fail: #{fails.join('; ')}"}"
