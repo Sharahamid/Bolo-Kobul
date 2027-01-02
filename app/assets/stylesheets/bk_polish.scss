@@ -987,6 +987,10 @@ body.bk-menu-open .sidebar {
 .bk-lookfor__field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .bk-lookfor__field label { font-size: 12.5px; font-weight: 600; color: #5A3A0A; margin: 0; }
 .bk-lookfor__field select { height: 44px; border: 1px solid #E3D3B5; border-radius: 10px; background: #fff; padding: 0 10px; font-size: 14px; color: #412402; width: 100%; }
+/* "Living in" becomes a type-to-search box: same look as the dropdowns next to it */
+.bk-lookfor__field input.bkps-input { height: 44px; border: 1px solid #E3D3B5; border-radius: 10px; padding-left: 10px; font-size: 14px; font-family: inherit; color: #412402; width: 100%; box-shadow: none; outline: none; -webkit-appearance: none; appearance: none; }
+.bk-lookfor__field input.bkps-input::placeholder { color: #412402; opacity: 1; }
+.bk-lookfor__field input.bkps-input:focus { border-color: #E8A317; box-shadow: 0 0 0 3px rgba(255, 182, 39, 0.2); }
 .bk-lookfor__field:first-child, .bk-lookfor__ages, .bk-lookfor__go { grid-column: 1 / -1; }
 .bk-lookfor__agepair { display: flex; align-items: center; gap: 8px; }
 .bk-lookfor__agepair select { flex: 1 1 0; }
@@ -1060,6 +1064,7 @@ body.bk-menu-open .sidebar {
   .bk-mhero .bk-lookfor__field { gap: 2px; }
   .bk-mhero .bk-lookfor__field label { font-size: 11.5px; }
   .bk-mhero .bk-lookfor__field select { height: 38px; font-size: 13.5px; border-radius: 9px; padding-left: 10px; padding-right: 22px; background-position: right 6px center; }
+  .bk-mhero .bk-lookfor__field input.bkps-input { height: 38px; font-size: 13.5px; border-radius: 9px; padding-left: 10px; padding-right: 22px !important; background-position: right 8px center !important; }
   .bk-mhero .bk-lookfor__agepair { gap: 4px; }
   .bk-mhero .bk-lookfor__agepair select { min-width: 0; padding-left: 8px; padding-right: 18px; }
   .bk-mhero .bk-lookfor__agepair span { font-size: 12px; }
