@@ -360,10 +360,10 @@ test('home search: Living in box matches the other boxes (phone)', async ({ brow
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.goto('/');
-  const input = page.locator('.bk-lookfor input.bkps-input').first();
+  const input = page.locator('.bk-lookfor input.bkps-input:visible').first();
   await expect(input).toBeVisible();
   const look = (el) => el.evaluate((e) => { const s = getComputedStyle(e); return [s.borderTopColor, s.borderTopWidth, s.borderRadius, s.height, s.fontSize].join(' '); });
-  const rel = page.locator('.bk-lookfor select[name="religion"]').first();
+  const rel = page.locator('.bk-lookfor select[name="religion"]:visible').first();
   expect(await look(input)).toBe(await look(rel));
   await page.locator('.bk-lookfor').first().scrollIntoViewIfNeeded();
   await snap(page, 'LOOKFORPHONE');
