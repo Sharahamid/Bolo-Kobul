@@ -2,9 +2,9 @@ require 'openssl'
 
 # The short code in a shared biodata link (/b/<code>): which profile, who shared it and
 # on which day, protected by a secret signature so nobody can make or change one. Nothing
-# is stored: the code itself carries the details. Links stop working after VALID_FOR.
+# is stored: the code itself carries the details. Links stop working after VALID_FOR (3 days).
 module BiodataLink
-  VALID_FOR = 30.days
+  VALID_FOR = 3.days
   EPOCH = Date.new(2026, 1, 1)
 
   module_function

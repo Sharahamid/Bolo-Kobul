@@ -271,7 +271,7 @@ en:
       story: "A couple who met on Bolo Kobul"
     share:
       wa_button: "Share with someone you trust"
-      wa_note: "Sends a one-page biodata on WhatsApp, without name, photos, phone number or address."
+      wa_note: "Sends a one-page biodata on WhatsApp, without name, photos, phone number or address. The link works for 3 days."
       wa_text: "Have a look at this profile on Bolo Kobul (Profile ID: %{id}). One-page biodata: %{url}"
     private:
       address: "Only you can see this. Other members see only your city and country."
