@@ -221,3 +221,23 @@ test('member emails look right and link to the dashboard', async ({ page }) => {
   await expect(browse).toHaveAttribute('href', /\/marriage_profiles\/[^/]+\/dashboard/);
   await expect(browse).toHaveCSS('color', 'rgb(58, 32, 3)');
 });
+
+// A tapped photo opens whole, in the shape it was uploaded (not cropped to a square)
+test('opened photos keep their uploaded shape', async ({ page }) => {
+  const { members } = seed();
+  await login(page, 'alice@example.com');
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`/marriage_profiles/${members.alice}/profile_info?locale=en`);
+  await page.setInputFiles('#js-photo-upload-1', require('path').join(__dirname, '..', 'fixtures', 'tall-photo.jpg'));
+  await page.waitForTimeout(2500);
+  await page.goto(`/marriage_profiles/${members.alice}/profile_info?locale=en`);
+  await page.locator('.bk-pphotos__open').first().click();
+  const img = page.locator('#bk-gallery-img');
+  await expect(img).toBeVisible();
+  await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
+  const box = await img.boundingBox();
+  expect(box.height / box.width).toBeGreaterThan(1.8); // the 1:2 photo stays tall
+  await snap(page, 'PHOTOVIEWER');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#bk-gallery')).toBeHidden();
+});
