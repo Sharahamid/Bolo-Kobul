@@ -275,10 +275,19 @@ test('about myself reads well on a phone', async ({ browser, baseURL }) => {
   await page.evaluate(() => document.querySelectorAll('#collapse_about').forEach((c) => c.classList.add('show')));
   await expect(block).toBeVisible();
   const text = page.locator('.bk-about-block__text').first();
+  const chain = await text.evaluate((el) => {
+    const out = [];
+    for (let n = el; n && n !== document.body; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      out.push(`${n.tagName.toLowerCase()}.${[...n.classList].slice(0, 3).join('.')} w=${Math.round(n.getBoundingClientRect().width)} pad=${cs.paddingLeft}/${cs.paddingRight} mar=${cs.marginLeft}/${cs.marginRight}`);
+    }
+    return out.join('\n');
+  });
+  console.log('ABOUT-CHAIN\n' + chain);
   const box = await text.boundingBox();
-  expect(box.width).toBeGreaterThan(280);                      // uses the full card width
+  expect(box.width).toBeGreaterThan(290);                      // uses nearly the full screen width
   await expect(page.locator('.bk-about-block__text p')).toHaveCount(3); // paragraphs kept (2 + "None")
   await page.locator('.bk-about-blocks').scrollIntoViewIfNeeded();
-  await snap(page, 'ABOUTPHONE');
+  await snap(page, 'ABOUTMEPHONE');
   await ctx.close();
 });
