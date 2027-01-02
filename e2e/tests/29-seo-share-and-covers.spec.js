@@ -365,7 +365,7 @@ test('home search: Living in box matches the other boxes (phone)', async ({ brow
   const look = (el) => el.evaluate((e) => { const s = getComputedStyle(e); return [s.borderTopColor, s.borderTopWidth, s.borderRadius, s.height, s.fontSize].join(' '); });
   const rel = page.locator('.bk-lookfor select[name="religion"]:visible').first();
   expect(await look(input)).toBe(await look(rel));
-  await page.locator('.bk-lookfor').first().scrollIntoViewIfNeeded();
+  await input.scrollIntoViewIfNeeded();
   await snap(page, 'LOOKFORPHONE');
   await ctx.close();
 });
